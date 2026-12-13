@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.31
+
+### Added
+- `chatup setup` creates or reuses a uv-managed Python environment with pip. It accepts ChatUV setup options, including an explicit uv path and an offline preview. The existing `chatup uv` command remains available.
+- `chatup linux` selects and verifies common Ubuntu and Debian APT packages. Preview the catalog offline, choose individual packages or use the full QuickSetup-Ubuntu selection. The default selection leaves nginx, openssh-server and network-manager unchecked.
+- `chatup all` filters Linux software by distribution, passes through explicit sudo and confirmation flags, and runs the Python bootstrap once if both setup commands are selected.
+
 ## 0.2.30
 
 ### Added

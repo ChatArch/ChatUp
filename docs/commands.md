@@ -4,11 +4,12 @@
 
 ## CLI 树
 
-ChatUp 当前采用一级命令结构，没有 `chatup setup ...` 子树。所有安装、初始化和配置能力都直接挂在 `chatup` 下：
+运行 `chatup setup` 可直接准备 Python 环境。`linux`、`workspace` 和其他安装命令都与 `setup` 同级。
 
 ```text
 chatup
 |-- doctor      # 检查 ChatUp 是否可调用
+|-- setup       # 安装或复用 uv，准备带 pip 的 Python 环境
 |-- uv          # 安装 uv，并创建默认 ChatArch Python 运行环境
 |-- workspace   # 初始化 ChatArch workspace scaffold
 |-- nodejs      # 安装默认 LTS Node.js（POSIX 使用 nvm，Windows 使用 ChatArch 便携 ZIP）
@@ -21,6 +22,7 @@ chatup
 |-- doubao              # 安装豆包电脑版（仅限 macOS）
 |-- uuremote            # 安装 UU 远程（仅限 macOS）
 |-- all                 # 复选当前系统支持的完整命令树
+|-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
@@ -54,7 +56,7 @@ chatup
 
 - **基础环境**
 
-    `doctor`、`uv`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` 负责机器级运行环境准备和检查。
+    `doctor`、`setup`、`uv`、`linux`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` 负责机器级运行环境准备和检查。
 
 - **本地服务**
 
@@ -72,7 +74,7 @@ chatup
 
 ## Windows 兼容性
 
-- `chatup uv` 在 Windows 使用官方 PowerShell installer，并输出 `Scripts/Activate.ps1` 激活提示。
+- `chatup setup` 和 `chatup uv` 在 Windows 使用官方 PowerShell installer，并输出 `Scripts/Activate.ps1` 激活提示。
 - `chatup nodejs` 先在 Windows 的当前 PATH 中回读 `node`/`npm`；缺失或版本不足时，会从 Node.js 官方 LTS release 下载便携 ZIP，并以官方 `SHASUMS256.txt` 的 SHA-256 校验后安全解压到 `$CHATARCH_HOME/nodejs`。它不写 nvm shell init、不改系统 Node/PATH；npm 子进程通过检测到的 `node.exe` 与 `npm-cli.js` 的 argv 列表执行，可保留空格、Unicode 和 shell 元字符路径。由受管 runtime 执行的 npm 全局安装固定在 `$CHATARCH_HOME/nodejs/npm`，并仅对该子进程加入 PATH。
 - `chatup docker` 在 Windows 检查 Docker Desktop 提供的 `docker`/`docker compose`，跳过 Unix group 和 systemd 检查。
 - `chatup mysql` 会选择 MySQL Windows ZIP asset、`.exe` 二进制名和 TCP client config；`gitea`/`mysql`/`twikoo`/`nginx` 的 `--service` 仍依赖 user-level systemd，在 Windows 会给出明确错误。
@@ -83,6 +85,8 @@ chatup
 | 命令 | 当前能力 |
 |---|---|
 | `chatup doctor` | 检查 ChatUp 是否可调用。 |
+| `chatup setup` | [准备 Python 环境](#setup)，支持指定 uv 路径及离线预览。 |
+| `chatup linux` | [安装 Ubuntu 或 Debian 常用软件](#linux)，可选择清单或单个包。 |
 | `chatup uv` | 安装 `uv` 并创建 ChatArch Python 运行环境；`--activate / --no-activate` 控制已有 Bash/Zsh 启动配置更新，默认开启。见[快速开始](quickstart.md)。 |
 | `chatup nodejs` | POSIX 使用 nvm 安装默认 LTS Node.js；Windows 复用合格 PATH runtime，或在 ChatArch home 内 bootstrap 经官方 SHA-256 校验的便携 LTS ZIP。 |
 | `chatup docker` | 检查 Docker 环境，并在需要时给出 sudo 相关建议。 |
@@ -92,6 +96,46 @@ chatup
 | `chatup playwright` | 安装精确 Playwright package 与其管理的 Chromium，并输出可复用 descriptor。 |
 | `chatup frp` | 安装 FRP Client/Server。 |
 | `chatup computer-use` | 规划同用户 Linux X11 Computer Use；仅 `--sudo` 应用。 |
+
+## Python 环境 {#setup}
+
+```bash
+chatup setup --dry-run
+chatup setup
+chatup setup --venv ~/.chatarch/venvs/example --python 3.12 --no-activate
+chatup setup --uv-path uv --venv-path ~/.chatarch/venvs/example --python-version 3.12 --dry-run
+```
+
+`chatup setup` 兼容 `chatuv setup` 的环境选项，复用 `chatup uv` 的安装流程。默认安装或复用 uv，在 `$CHATARCH_HOME/venv`（未设置时为 `~/.chatarch/venv`）准备 Python 3.12 和 pip。
+
+- 用 `--venv` 或 `--venv-path` 指定环境目录，用 `--python` 或 `--python-version` 指定 Python 版本，例如 `3.12` 或 `3.12.13`。`--uv-path` 指定的程序须可执行，预览时也会检查。
+- `--dry-run` 输出计划，不执行命令或修改文件。已有环境符合版本要求时会复用。版本不匹配时可另选目录，或在退出该虚拟环境后用 `-f` / `--force` 清空并重建。重建会删除该环境中已安装的包。
+- 默认更新已有 Bash/Zsh 启动文件的自动激活块。`--no-activate` 和 `--no-shell-activate` 都会跳过更新。Windows 跳过这一步。详见[快速开始](quickstart.md)。
+
+## Ubuntu 和 Debian 常用软件 {#linux}
+
+```bash
+chatup linux --list
+chatup linux --profile quicksetup --dry-run
+chatup linux --sudo -i
+chatup linux --app git --package jq --sudo --yes -I
+```
+
+`--list` 显示清单和当前勾选项，`--dry-run` 预览安装命令。两者均可跨平台使用，其他系统显示 Ubuntu 清单。实际安装仅支持 Ubuntu 和 Debian，使用本机配置的 APT 软件源。
+
+| 选择 | 预选内容 |
+| --- | --- |
+| `--profile common`（默认） | 27 个常用包，含 Git、Vim、tmux、编译工具、文档转换和磁盘工具。 |
+| `--profile quicksetup` | 30 个包，额外包含 `nginx`、`openssh-server` 和 `network-manager`，可能启动服务或改变网络配置。 |
+| `--app NAME` 或 `--package NAME` | 只选清单中指定的包。两个选项都可重复使用，替代预选清单。 |
+
+清单取自 [RexWzh/QuickSetup-Ubuntu 的 APT 基础脚本](https://github.com/RexWzh/QuickSetup-Ubuntu/blob/f8273600afb29c1ecd54166c00478c85d5d5ec2b/scripts/apts/basic.sh)。Ubuntu 使用 `openjdk-11-jdk`，Debian 使用 `default-jdk`。ChatUp 不执行远程脚本，也不会顺带下载第三方桌面安装包或安装 Conda、Docker 和 Node.js。
+
+在终端中用 `-i` 打开复选框，空格切换，回车后确认，清空选择会直接退出。`-I` 禁用提示，非交互安装须加 `-y` / `--yes`。普通用户安装缺失包还需加 `--sudo`，root 可直接安装。
+
+ChatUp 先用 `dpkg-query` 检查已安装的包。全部已安装时跳过 APT 操作。否则默认运行 `apt-get update`，再安装缺失包并复查结果。若已刷新软件包索引，可用 `--no-update` 跳过刷新。
+
+安装磁盘工具（如 `smartmontools`、`lvm2`）可能启用系统监控服务。
 
 ## Linux Computer Use {#computer-use}
 
@@ -116,13 +160,14 @@ chatup
 ```bash
 chatup all
 chatup all --list
+chatup all --only setup --only uv --dry-run -I
 chatup all --only uv --only chrome --dry-run -I
 chatup all --only 'chrome-for-testing install' -i
 ```
 
-`chatup all` 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；三组命令显示实际子命令，例如 `chrome-for-testing install`。仅 `all` 本身和不可执行的组标题不作为选项。`--list` 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：`Space` 勾选、`Enter` 运行、`Ctrl-C` 取消；空选择不写入。无 TTY 必须重复 `--only 'COMMAND PATH'` 显式指定；不支持或未注册的选项在运行前报错。`--dry-run` 对所有命令都只列出将执行的路径，不运行其内部安装器（部分原命令没有自己的 dry-run）。
+`chatup all` 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；命令组显示实际子命令，例如 `chrome-for-testing install`。仅 `all` 本身和不可执行的组标题不作为选项。`--list` 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：`Space` 勾选、`Enter` 运行、`Ctrl-C` 取消；空选择不写入。无 TTY 必须重复 `--only 'COMMAND PATH'` 显式指定；不支持或未注册的选项在运行前报错。`--dry-run` 对所有命令都只列出将执行的路径，不运行其内部安装器（部分原命令没有自己的 dry-run）。
 
-选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。`remove`/`gc` 等管理操作会显示在树中，但 `all --yes` 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。`--sudo` 只传给被选中的 Chrome、UU 远程、Docker 或 Linux Computer Use；`--yes` 只传给 Chrome、Snipaste、ChatGPT 的安装协议。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 `macos` 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。
+选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。`remove`/`gc` 等管理操作会显示在树中，但 `all --yes` 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 `setup` 和 `uv` 时只准备一次环境。仅 Ubuntu 和 Debian 提供 `linux`。选中 `linux` 时会透传 `--sudo` 和 `--yes`。`--sudo` 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，`--yes` 也可传给 Chrome、Snipaste 和 ChatGPT。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 `macos` 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。
 
 ## macOS 常用应用 {#macos}
 

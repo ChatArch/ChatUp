@@ -9,6 +9,7 @@ For complete options, default paths, and command contracts, see [Command Referen
 ```text
 chatup
 |-- doctor      # Check that ChatUp is callable
+|-- setup       # Prepare Python with uv and pip
 |-- uv          # Install uv and create the default ChatArch Python runtime
 |-- workspace   # Initialize the ChatArch workspace scaffold
 |-- nodejs      # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
@@ -21,6 +22,7 @@ chatup
 |-- doubao              # Install Doubao desktop (macOS only)
 |-- uuremote            # Install UU Remote (macOS only)
 |-- all                 # Filter and select the complete command tree for this host
+|-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
 |-- remotion            # Initialize a locked local video project
 |-- chrome-for-testing # Manage Google Chrome for Testing browsers
@@ -30,7 +32,10 @@ chatup
 |-- frp         # Install FRP Client/Server
 |-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
 |-- glance      # Install a verified loopback ChatArch Glance runtime
+|-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
+|-- zulip       # Prepare Zulip Compose and ChatEnv-managed admin credentials
 |-- mysql       # Install ChatData-compatible MySQL runtime/instance/service
+|-- twikoo      # Install multi-instance Twikoo runtime/instance/service
 |-- nginx       # Prepare user-level NGINX runtime and entry templates
 |-- crs         # Install local Claude Relay Service + Redis + smoke check
 |-- cc-connect  # Install CC Connect CLI and runtime dependencies
@@ -39,6 +44,7 @@ chatup
 |-- claude      # Configure Claude Code CLI and config files
 |-- chatgpt     # Install the new ChatGPT desktop app (includes Codex)
 |-- codex       # Configure Codex CLI and config files (uses CODEX_HOME when set)
+|-- cursor-agent # Configure Cursor Agent CLI auth and config files
 |-- opencode    # Configure OpenCode CLI and config files
 |-- hermes      # Install Hermes Agent and optional WebUI
 `-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
@@ -50,7 +56,7 @@ chatup
 
 - **Base Runtime**
 
-    `uv`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, and `frp` prepare common dependencies for a new machine. `doctor` is the minimum health check.
+    `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, and `frp` prepare common dependencies for a new machine. `doctor` is the minimum health check.
 
 - **Linux X11 Computer Use**
 
@@ -58,11 +64,11 @@ chatup
 
 - **Local Services**
 
-    `gitea`, `glance`, `mysql`, `nginx`, and `crs` prepare common ChatArch local services with user-level defaults under `~/.chatarch/...`.
+    `gitea`, `glance`, `discourse`, `zulip`, `mysql`, `twikoo`, `nginx`, and `crs` prepare common ChatArch local services with user-level defaults under `~/.chatarch/...`.
 
 - **Agent Toolchains**
 
-    `claude`, `codex`, `opencode`, `hermes`, `cc-connect`, and `lark-cli` configure model CLIs, agent runtimes, and Feishu/Lark tooling.
+    `claude`, `codex`, `cursor-agent`, `opencode`, `hermes`, `cc-connect`, and `lark-cli` configure model CLIs, agent runtimes, and Feishu/Lark tooling.
 
 - **Workspace Scaffold**
 
@@ -74,7 +80,9 @@ chatup
 
 ```text
 chatup doctor              # Check that the CLI is callable
-chatup uv                  # Install/reuse uv and create ~/.chatarch/venv
+chatup setup --dry-run     # Preview Python 3.12, pip and uv installation
+chatup uv                  # Prepare the same Python environment
+chatup linux --list        # List common Ubuntu and Debian packages
 chatup nodejs              # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
 chatup docker              # Check Docker daemon and current-user permissions
 chatup zsh                 # Configure zsh / oh-my-zsh / plugins / aliases
@@ -83,6 +91,8 @@ chatup chromedriver        # Manage ChromeDriver WebDriver servers
 chatup playwright          # Manage Playwright packages and Chromium browsers
 chatup frp                 # Install FRP Client/Server
 ```
+
+[`chatup setup`](commands.en.md#setup) prepares Python in `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`). [`chatup linux`](commands.en.md#linux) installs missing packages through APT. The default `common` profile preselects 27 packages. The `quicksetup` profile adds `nginx`, `openssh-server` and `network-manager`. Preview on any platform with `chatup linux --dry-run`.
 
 These commands only prepare the dependencies ChatArch commonly needs. They are not a general-purpose OS package-management layer. On Windows, `chatup nodejs` first reads a suitable Node/npm runtime from the current PATH; otherwise it installs an official Node.js LTS portable ZIP verified against the official SHA-256 manifest under `$CHATARCH_HOME/nodejs`, and npm runs through the detected `node.exe` and `npm-cli.js` argv list. Global packages installed through that managed runtime use `$CHATARCH_HOME/nodejs/npm`, not a system npm prefix. Running `chatup nodejs` or directly setting up Codex/OpenCode and other npm tools de-duplicates and saves the managed Node and npm directories in the current-user PATH, reads them back, and prepends them to the current process without dropping its Python/system entries; it does not modify system PATH. Fresh terminals can resolve the corresponding tools directly. A suitable existing Node installation is reused instead of forcibly replaced. `chatup chrome-for-testing` exposes a machine-readable browser descriptor for extension/CDP consumers such as ChatPost; `chatup chromedriver` exposes an independent driver descriptor for WebDriver consumers. `chatup playwright` pins the Playwright package, browser revision/version, and executable path. Profiles, accounts, and cookies remain consumer-owned.
 

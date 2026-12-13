@@ -26,13 +26,14 @@ chatup --version
 chatup --tree
 chatup --tree-brief
 chatup doctor
-chatup uv
+chatup setup --dry-run
+chatup setup
 chatup chrome-for-testing install --channel stable -I
 chatup playwright install 1.61.1 -I
 chatup workspace ~/Playground
 ```
 
-`chatup uv` 默认更新已有 `~/.bashrc`、`~/.zshrc` 的自动激活块；使用 `chatup uv --no-activate` 可保持启动配置不变。不会创建缺失的 rc 文件，Windows 跳过此项。
+`chatup setup` 沿用 `chatup uv` 的安装逻辑，默认准备带 pip 的 Python 3.12 环境，位置为 `$CHATARCH_HOME/venv`（默认 `~/.chatarch/venv`）。它会更新已有 `~/.bashrc` 和 `~/.zshrc` 中的自动激活块。使用 `chatup setup --no-activate` 可保留启动配置。Windows 跳过此步骤。
 
 Linux Debian/Ubuntu x86_64 X11 执行端可运行 `chatup computer-use` 只读预览；明确使用 `chatup computer-use --sudo` 才应用。支持显式选择同用户桌面并复用普通 Chrome 默认 profile，生成独立 MCP/Chrome/terminal/status 入口。它不修改 Agent 配置，也不修复 Hermes 按话题 SSH 绑定的默认截图路由。详见 [Computer Use](docs/computer-use.md)。
 
@@ -49,6 +50,16 @@ chatup nginx
 chatup nginx proxy-pass ./gitea-local.conf --set SERVER_NAME=gitea.local.example.invalid --set PROXY_PASS=http://127.0.0.1:3000
 chatup crs --install-dir ~/.chatarch/crs/local --port 12392 --redis-port 6379
 ```
+
+## Ubuntu 和 Debian 常用软件
+
+```bash
+chatup linux --list
+chatup linux --dry-run
+chatup linux --app git --app jq --sudo --yes -I
+```
+
+前两条命令可在任意平台查看清单和预览计划。第三条只在 Ubuntu 和 Debian 上安装 Git 和 jq。终端中运行 `chatup linux --sudo -i` 可更改默认勾选的 27 项。若需要包含 `nginx`、`openssh-server` 和 `network-manager` 的 30 项清单，先用 `chatup linux --profile quicksetup --dry-run` 检查可能影响服务和网络的变更。详见[命令参考](https://arch.gh.wzhecnu.cn/ChatUp/commands/#linux)。
 
 ## macOS 常用应用
 
@@ -161,7 +172,7 @@ chatup chatgpt --yes  # Windows 首次安装时接受 Store 协议
 
 | 能力组 | 命令 |
 | --- | --- |
-| 基础运行环境 | `doctor`、`uv`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
+| 基础运行环境 | `doctor`、`setup`、`uv`、`linux`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
 | 工作区脚手架 | `workspace` |
 | 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选）、`chrome`、`snipaste`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`gemini desktop`（Apple Silicon macOS 15+） |
 | Linux X11 Computer Use | `computer-use`（默认只读预览，`--sudo` 应用） |

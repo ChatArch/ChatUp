@@ -9,6 +9,7 @@
 ```text
 chatup
 |-- doctor      # 检查 ChatUp 是否可调用
+|-- setup       # 安装或复用 uv，准备带 pip 的 Python 环境
 |-- uv          # 安装 uv，并创建默认 ChatArch Python 运行环境
 |-- workspace   # 初始化 ChatArch workspace scaffold
 |-- nodejs      # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
@@ -21,6 +22,7 @@ chatup
 |-- doubao              # 安装豆包电脑版（仅限 macOS）
 |-- uuremote            # 安装 UU 远程（仅限 macOS）
 |-- all                 # 按系统筛选并复选完整命令树
+|-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
@@ -33,6 +35,7 @@ chatup
 |-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
 |-- zulip       # 准备 Zulip Docker Compose 配置和 ChatEnv 管理的管理员凭据
 |-- mysql       # 安装 ChatData-compatible MySQL runtime/instance/service
+|-- twikoo      # 安装多实例 Twikoo 评论服务 runtime/instance/service
 |-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
 |-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
 |-- cc-connect  # 安装 CC Connect CLI 和运行依赖
@@ -41,6 +44,7 @@ chatup
 |-- claude      # 配置 Claude Code CLI 和配置文件
 |-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
 |-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
+|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
 |-- opencode    # 配置 OpenCode CLI 和配置文件
 |-- hermes      # 安装 Hermes Agent 和可选 WebUI
 `-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
@@ -52,7 +56,7 @@ chatup
 
 - **基础运行环境**
 
-    `uv`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
+    `setup`、`uv`、`linux`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
 
 - **Linux X11 Computer Use**
 
@@ -60,11 +64,11 @@ chatup
 
 - **本地服务安装**
 
-    `gitea`、`glance`、`discourse`、`zulip`、`mysql`、`nginx`、`crs` 负责 ChatArch 常用本地服务的 user-level/ChatArch-contained 安装和初始化，默认路径收敛到 `~/.chatarch/...`。Discourse/Zulip 的管理员凭据由 ChatEnv profile 或 env 文件提供。
+    `gitea`、`glance`、`discourse`、`zulip`、`mysql`、`twikoo`、`nginx`、`crs` 负责 ChatArch 常用本地服务的 user-level/ChatArch-contained 安装和初始化，默认路径收敛到 `~/.chatarch/...`。Discourse/Zulip 的管理员凭据由 ChatEnv profile 或 env 文件提供。
 
 - **Agent 工具链**
 
-    `claude`、`codex`、`opencode`、`hermes`、`cc-connect`、`lark-cli` 负责模型 CLI、Agent runtime 和飞书工具链配置。
+    `claude`、`codex`、`cursor-agent`、`opencode`、`hermes`、`cc-connect`、`lark-cli` 负责模型 CLI、Agent runtime 和飞书工具链配置。
 
 - **工作区脚手架**
 
@@ -76,7 +80,9 @@ chatup
 
 ```text
 chatup doctor              # 检查 CLI 当前是否可调用
-chatup uv                  # 安装/复用 uv，创建 ~/.chatarch/venv
+chatup setup --dry-run     # 预览 Python 3.12、pip 和 uv 的安装
+chatup uv                  # 准备相同的 Python 环境
+chatup linux --list        # 查看 Ubuntu 和 Debian 常用软件清单
 chatup nodejs              # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
 chatup docker              # 检查 Docker daemon 和当前用户权限
 chatup zsh                 # 配置 zsh / oh-my-zsh / 插件 / alias
@@ -85,6 +91,8 @@ chatup chromedriver        # 管理 ChromeDriver WebDriver server
 chatup playwright          # 管理 Playwright package 与 Chromium browser
 chatup frp                 # 安装 FRP Client/Server
 ```
+
+[`chatup setup`](commands.md#setup) 默认在 `$CHATARCH_HOME/venv`（未设置时为 `~/.chatarch/venv`）准备 Python 环境。[`chatup linux`](commands.md#linux) 使用系统 APT 安装缺失包。默认 `common` 预选 27 项，`quicksetup` 再加入 `nginx`、`openssh-server` 和 `network-manager`。使用 `chatup linux --dry-run` 可在任何平台预览。
 
 这些命令只承诺把 ChatArch 常用基础依赖准备好；它们不是通用系统包管理器，也不替代发行版的软件源策略。Windows 上，`chatup nodejs` 优先回读当前 PATH 中合格的 Node/npm；否则会把经 Node.js 官方 SHA-256 清单校验的便携 LTS ZIP 安装到 `$CHATARCH_HOME/nodejs`，并通过检测到的 `node.exe` 与 `npm-cli.js` 的 argv 列表运行 npm。由该受管 runtime 全局安装的 npm 包放在 `$CHATARCH_HOME/nodejs/npm`，不会写入系统 npm prefix。运行 `chatup nodejs` 或直接安装 Codex/OpenCode 等 npm 工具时，还会把受管 Node 和 npm prefix 去重保存到当前用户 PATH，读回注册环境，并在当前进程保留既有 Python/系统路径的同时前置受管目录；不会修改系统 PATH。新开终端后可直接使用相应命令；若已有合格 Node 则复用，不强制替换。`chatup chrome-for-testing` 提供机器可读浏览器 descriptor，供 ChatPost 等扩展/CDP 消费方复用；`chatup chromedriver` 为 WebDriver 消费方独立提供 driver descriptor。`chatup playwright` 则固定 Playwright package、browser revision/version 和 executable path。Profile、账号和 Cookie 始终由消费方管理。
 

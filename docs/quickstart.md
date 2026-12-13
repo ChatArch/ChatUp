@@ -6,7 +6,7 @@
 
 - **基础环境**
 
-    先安装 ChatUp，再用 `chatup doctor`、`chatup uv` 检查 CLI 和 Python 运行环境；需要浏览器自动化时，按消费方选择精确的 Chrome for Testing 或 Playwright backend。
+    先安装 ChatUp，再用 `chatup doctor`、`chatup setup` 检查 CLI 和 Python 运行环境；需要浏览器自动化时，按消费方选择精确的 Chrome for Testing 或 Playwright backend。
 
 - **工作区**
 
@@ -19,6 +19,10 @@
 </div>
 
 ## 安装
+
+```bash
+python -m pip install chatup
+```
 
 从源码开发或本地验证时，使用 editable install：
 
@@ -38,21 +42,22 @@ chatup doctor
 ## 初始化 Python 运行环境
 
 ```bash
-chatup uv
+chatup setup --dry-run
+chatup setup
 ```
 
-默认行为：
+预览只列出计划。运行 `chatup setup` 时会沿用 `chatup uv` 的安装流程。
 
 - 安装或复用 `uv`。
-- 创建 `~/.chatarch/venv`。
+- 在 `$CHATARCH_HOME/venv`（默认 `~/.chatarch/venv`）创建或复用带 pip 的虚拟环境。
 - 默认使用 Python 3.12。
-- `--activate` 默认开启：新建或复用环境成功后，在已有 `~/.bashrc`、`~/.zshrc` 中更新自动激活块。下次启动相应 shell 时生效；当前 shell 仍需手动 `source <venv>/bin/activate`。
+- 自动激活默认开启。新建或复用环境成功后，在已有 `~/.bashrc`、`~/.zshrc` 中更新自动激活块。下次启动相应 shell 时生效；当前 shell 仍需手动 `source <venv>/bin/activate`。
 - 不创建缺失的 rc 文件；复用 ChatUV 标记，重复执行不重复添加，块外用户内容保留。写完并同步后原子替换，保留原权限及符号链接；失败时保留原文件。Windows 不修改 Bash/Zsh 配置。
 
 只准备运行环境而不改启动配置：
 
 ```bash
-chatup uv --no-activate
+chatup setup --no-activate
 ```
 
 `--no-activate` 不移除以前的激活块。若要停止已配置的自动激活，请从对应 rc 文件中手动移除 `# >>> chatuv activate >>>` 到 `# <<< chatuv activate <<<` 之间的块。
@@ -62,8 +67,18 @@ Python 调用可使用 `setup_uv(shell_activate=False)`；`chatup.setup.uv.confi
 如需自定义路径：
 
 ```bash
-chatup uv --venv ~/.chatarch/venv --python-version 3.12
+chatup setup --venv-path ~/.chatarch/venvs/example --python-version 3.12 --no-shell-activate --dry-run
 ```
+
+## 安装 Ubuntu 或 Debian 常用软件
+
+```bash
+chatup linux --list
+chatup linux --app git --app jq --dry-run
+chatup linux --app git --app jq --sudo --yes -I
+```
+
+最后一条命令使用系统 APT，只安装所选软件及依赖。如需交互选择，在终端运行 `chatup linux --sudo -i`。勾选前可先比较默认清单与[完整 QuickSetup 清单](commands.md#linux)。
 
 ## 安装 Chrome for Testing 浏览器
 

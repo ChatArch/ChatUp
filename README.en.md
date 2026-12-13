@@ -26,13 +26,14 @@ chatup --version
 chatup --tree
 chatup --tree-brief
 chatup doctor
-chatup uv
+chatup setup --dry-run
+chatup setup
 chatup chrome-for-testing install --channel stable -I
 chatup playwright install 1.61.1 -I
 chatup workspace ~/Playground
 ```
 
-`chatup uv` updates auto-activation in existing `~/.bashrc` and `~/.zshrc` by default. Use `chatup uv --no-activate` to leave startup configuration unchanged. Missing rc files are not created, and Windows skips this step.
+`chatup setup` uses the same installer as `chatup uv` to prepare Python 3.12 with pip in `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`). It updates auto-activation in existing `~/.bashrc` and `~/.zshrc` files. Use `chatup setup --no-activate` to leave startup files unchanged. Windows skips this step.
 
 On a Debian/Ubuntu Linux x86_64 X11 execution host, `chatup computer-use` is a read-only preview; `chatup computer-use --sudo` explicitly applies. It can attach to a selected same-user desktop, reuse regular Chrome's default profile, and produce separate MCP/Chrome/terminal/status entrypoints. It does not edit Agent configuration or fix Hermes's per-topic SSH default screenshot route. See [Computer Use](docs/computer-use.en.md).
 
@@ -47,6 +48,16 @@ chatup nginx
 chatup nginx proxy-pass ./gitea-local.conf --set SERVER_NAME=gitea.local.example.invalid --set PROXY_PASS=http://127.0.0.1:3000
 chatup crs --install-dir ~/.chatarch/crs/local --port 12392 --redis-port 6379
 ```
+
+## Common packages on Ubuntu and Debian
+
+```bash
+chatup linux --list
+chatup linux --dry-run
+chatup linux --app git --app jq --sudo --yes -I
+```
+
+The first two commands list packages and preview the plan on any platform. The third installs only Git and jq on Ubuntu or Debian. Run `chatup linux --sudo -i` in a terminal to edit the 27 preselected packages. Preview the 30-package profile with `chatup linux --profile quicksetup --dry-run` before including `nginx`, `openssh-server` and `network-manager`, which can affect services and networking. See the [command reference](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#linux).
 
 ## macOS Apps
 
@@ -159,7 +170,7 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 
 | Capability group | Commands |
 | --- | --- |
-| Base runtime | `doctor`, `uv`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
+| Base runtime | `doctor`, `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
 | Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |
