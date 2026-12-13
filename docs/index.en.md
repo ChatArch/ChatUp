@@ -35,7 +35,7 @@ The docs are organized by task and capability so the site does not collapse into
 
 - **Quick Start**
 
-    Start with editable install, `chatup doctor`, `chatup uv`, and workspace initialization to verify a local machine.
+    Start with editable install, `chatup doctor`, `chatup setup`, and workspace initialization to verify a local machine.
 
     [Open Quick Start](quickstart.md)
 
@@ -109,6 +109,8 @@ The docs are organized by task and capability so the site does not collapse into
 
 ```bash
 chatup --help
+chatup setup --dry-run
+chatup linux --list
 chatup chrome-for-testing --help
 chatup chromedriver --help
 chatup playwright --help

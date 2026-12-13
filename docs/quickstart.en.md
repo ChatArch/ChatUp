@@ -6,7 +6,7 @@
 
 - **Base Runtime**
 
-    Install ChatUp, then run `chatup doctor` and `chatup uv` to verify the CLI and Python runtime; select an exact Chrome for Testing or Playwright backend according to the consumer.
+    Install ChatUp, then run `chatup doctor` and `chatup setup` to verify the CLI and Python runtime; select an exact Chrome for Testing or Playwright backend according to the consumer.
 
 - **Workspace**
 
@@ -19,6 +19,10 @@
 </div>
 
 ## Install
+
+```bash
+python -m pip install chatup
+```
 
 For source development or local validation, use an editable install:
 
@@ -38,21 +42,22 @@ In the default ChatArch runtime, ChatUp is often installed into `~/.chatarch/ven
 ## Prepare the Python Runtime
 
 ```bash
-chatup uv
+chatup setup --dry-run
+chatup setup
 ```
 
-Default behavior:
+The preview only prints the plan. Running `chatup setup` uses the same installation steps as `chatup uv`.
 
 - Install or reuse `uv`.
-- Create `~/.chatarch/venv`.
+- Create or reuse a virtual environment with pip in `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`).
 - Use Python 3.12 by default.
-- `--activate` is enabled by default: after creating or reusing the environment, update the auto-activation block in existing `~/.bashrc` and `~/.zshrc`. It takes effect in the next matching shell; the current shell still needs `source <venv>/bin/activate`.
+- Auto-activation is enabled by default. After creating or reusing the environment, update the auto-activation block in existing `~/.bashrc` and `~/.zshrc`. It takes effect in the next matching shell; the current shell still needs `source <venv>/bin/activate`.
 - Do not create missing rc files. Reuse ChatUV markers without duplicate blocks and preserve user content outside them. Write and sync before atomically replacing each file, preserving permissions and symlinks; failed writes leave the original file intact. Windows does not modify Bash/Zsh configuration.
 
 To prepare the environment without changing startup configuration:
 
 ```bash
-chatup uv --no-activate
+chatup setup --no-activate
 ```
 
 `--no-activate` does not remove a previously configured activation block. To stop existing auto-activation, manually remove the block between `# >>> chatuv activate >>>` and `# <<< chatuv activate <<<` in the corresponding rc file.
@@ -62,8 +67,18 @@ Python callers can use `setup_uv(shell_activate=False)`. Call `chatup.setup.uv.c
 To customize the target:
 
 ```bash
-chatup uv --venv ~/.chatarch/venv --python-version 3.12
+chatup setup --venv-path ~/.chatarch/venvs/example --python-version 3.12 --no-shell-activate --dry-run
 ```
+
+## Install common Ubuntu or Debian packages
+
+```bash
+chatup linux --list
+chatup linux --app git --app jq --dry-run
+chatup linux --app git --app jq --sudo --yes -I
+```
+
+The final command installs the selected packages and their dependencies through APT. Run `chatup linux --sudo -i` in a terminal to select packages interactively. Compare the default selection with the [full QuickSetup profile](commands.en.md#linux) before installing.
 
 ## Install the Chrome for Testing Browser
 

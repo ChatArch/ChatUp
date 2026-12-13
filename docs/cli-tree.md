@@ -28,7 +28,8 @@ chatup
 ├── docker              # 检查 Docker 环境与权限
 ├── frp                 # 安装 FRP Client/Server
 ├── nodejs              # 安装默认 LTS Node.js（POSIX 使用 nvm，Windows 使用 ChatArch 便携 ZIP）
-├── uv                  # 安装 uv 和 ~/.chatarch/venv
+├── setup               # 用 uv 准备带 pip 的 Python 环境，支持预览
+├── uv                  # 安装 uv 并配置 ChatArch Python 环境
 ├── chatgpt              # 安装新版 ChatGPT 桌面应用（含 Codex）
 ├── codex               # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
 ├── cursor-agent        # 安装/配置 Cursor Agent CLI
@@ -42,6 +43,7 @@ chatup
 ├── wetype              # 安装微信输入法（仅限 macOS）
 ├── doubao              # 安装豆包电脑版（仅限 macOS）
 ├── uuremote            # 安装 UU 远程（仅限 macOS）
+├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
 ├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 ├── remotion            # 初始化带锁定依赖的本地视频项目
 ├── chrome-for-testing  # 管理 Google Chrome for Testing 浏览器
@@ -95,15 +97,39 @@ chatup glance [--version latest|chatarch-vMAJOR.MINOR.PATCH] [--runtime-home PAT
 ## Python 运行环境
 
 ```text
+chatup setup
+├── --venv, --venv-path TEXT          # 环境路径
+├── --python, --python-version TEXT   # 默认 3.12
+├── --uv-path TEXT                    # 指定 uv 可执行文件
+├── -f, --force                       # 清空并重建未使用的虚拟环境
+├── --no-activate, --no-shell-activate
+└── --dry-run                         # 仅预览
+
 chatup uv
-├── --venv, --venv-path PATH           # 目标 venv，默认 ~/.chatarch/venv
-├── --python, --python-version TEXT   # Python 版本，默认 3.12
-├── -f, --force                       # 显式重建环境
-├── --activate / --no-activate        # 更新已有 Bash/Zsh rc，默认开启
-└── --log-level TEXT                  # 日志级别
+├── --venv, --venv-path TEXT
+├── --python, --python-version TEXT
+├── -f, --force
+├── --activate / --no-activate
+└── -l, --log-level TEXT
 ```
 
-不创建缺失的 rc 文件；Windows 跳过此项。`--no-activate` 保持现有启动配置不变。详见[快速开始](quickstart.md)。
+两个命令复用安装逻辑，默认环境为 `$CHATARCH_HOME/venv`（默认 `~/.chatarch/venv`）。`--no-activate` 保留现有启动配置。Windows 跳过此步骤。参见[环境选项](commands.md#setup)。
+
+## Ubuntu 和 Debian 常用软件
+
+```text
+chatup linux
+├── --profile common|quicksetup       # 预选 27 项或 30 项
+├── --app, --package NAME             # 可重复，替代预选项
+├── --list                            # 显示清单
+├── --dry-run                         # 离线预览
+├── --no-update                       # 跳过 apt-get update
+├── --sudo                            # 允许普通用户通过 sudo 安装
+├── -y, --yes                         # 确认安装
+└── -i, --interactive / -I, --no-interactive
+```
+
+`chatup linux --list` 和 `chatup linux --dry-run` 支持跨平台预览。默认 `common` 不勾选 `nginx`、`openssh-server` 和 `network-manager`。详见[安装说明](commands.md#linux)。
 
 ## macOS 常用应用
 

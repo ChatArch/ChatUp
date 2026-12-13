@@ -35,7 +35,7 @@ ChatUp 是 ChatArch 的独立安装与初始化 CLI，用来把一台机器整�
 
 - **快速开始**
 
-    从 editable install、`chatup doctor`、`chatup uv` 和工作区初始化开始，快速验证本机环境。
+    从 editable install、`chatup doctor`、`chatup setup` 和工作区初始化开始，快速验证本机环境。
 
     [进入快速开始](quickstart.md)
 
@@ -109,6 +109,8 @@ ChatUp 是 ChatArch 的独立安装与初始化 CLI，用来把一台机器整�
 
 ```bash
 chatup --help
+chatup setup --dry-run
+chatup linux --list
 chatup chrome-for-testing --help
 chatup chromedriver --help
 chatup playwright --help

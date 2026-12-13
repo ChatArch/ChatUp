@@ -28,7 +28,8 @@ chatup
 ├── docker              # Check Docker and permissions
 ├── frp                 # Install FRP Client/Server
 ├── nodejs              # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
-├── uv                  # Install uv and ~/.chatarch/venv
+├── setup               # Prepare Python with uv and pip, with optional preview
+├── uv                  # Install uv and configure the ChatArch Python environment
 ├── chatgpt             # Install the new ChatGPT desktop app (includes Codex)
 ├── codex               # Configure Codex CLI and config files (uses CODEX_HOME when set)
 ├── cursor-agent        # Install/configure Cursor Agent CLI
@@ -42,6 +43,7 @@ chatup
 ├── wetype              # Install WeType (macOS only)
 ├── doubao              # Install Doubao desktop (macOS only)
 ├── uuremote            # Install UU Remote (macOS only)
+├── linux               # Install common Ubuntu or Debian packages with APT
 ├── macos               # Select supported macOS apps, including Blender on Apple Silicon
 ├── remotion            # Initialize a locked local video project
 ├── chrome-for-testing  # Manage Google Chrome for Testing browsers
@@ -95,15 +97,39 @@ The bare command performs setup. It supports only Linux amd64 in the current pub
 ## Python Runtime
 
 ```text
+chatup setup
+├── --venv, --venv-path TEXT          # Target environment
+├── --python, --python-version TEXT   # Default 3.12
+├── --uv-path TEXT                    # Explicit uv executable
+├── -f, --force                       # Clear and recreate an inactive environment
+├── --no-activate, --no-shell-activate
+└── --dry-run                         # Preview only
+
 chatup uv
-├── --venv, --venv-path PATH           # Target venv; default ~/.chatarch/venv
-├── --python, --python-version TEXT   # Python version; default 3.12
-├── -f, --force                       # Explicitly recreate the environment
-├── --activate / --no-activate        # Update existing Bash/Zsh rc; enabled by default
-└── --log-level TEXT                  # Log level
+├── --venv, --venv-path TEXT
+├── --python, --python-version TEXT
+├── -f, --force
+├── --activate / --no-activate
+└── -l, --log-level TEXT
 ```
 
-Missing rc files are not created; Windows skips this step. `--no-activate` leaves startup configuration unchanged. See [Quick Start](quickstart.md).
+Both commands share the installer and target `$CHATARCH_HOME/venv` by default (`~/.chatarch/venv` if unset). `--no-activate` preserves existing startup files. Windows skips this step. See [environment options](commands.en.md#setup).
+
+## Common Ubuntu and Debian packages
+
+```text
+chatup linux
+├── --profile common|quicksetup       # Preselect 27 or 30 packages
+├── --app, --package NAME             # Repeat to replace the profile selection
+├── --list                            # Display the catalog
+├── --dry-run                         # Preview offline
+├── --no-update                       # Skip apt-get update
+├── --sudo                            # Allow non-root users to install via sudo
+├── -y, --yes                         # Confirm installation
+└── -i, --interactive / -I, --no-interactive
+```
+
+`chatup linux --list` and `chatup linux --dry-run` work on any platform. The default `common` profile leaves `nginx`, `openssh-server` and `network-manager` unchecked. See [installation details](commands.en.md#linux).
 
 ## macOS Apps
 

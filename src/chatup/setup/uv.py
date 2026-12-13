@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import os
+import re
 import shlex
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -58,9 +60,9 @@ def find_uv() -> str | None:
     return None
 
 
-def install_uv_with_official_script() -> str:
+def _uv_installer_command() -> list[str]:
     if is_windows():
-        command = [
+        return [
             "powershell",
             "-NoProfile",
             "-ExecutionPolicy",
@@ -68,9 +70,11 @@ def install_uv_with_official_script() -> str:
             "-Command",
             f"irm {UV_WINDOWS_INSTALLER_URL} | iex",
         ]
-    else:
-        command = ["sh", "-c", f"curl -LsSf {shlex.quote(UV_INSTALLER_URL)} | sh"]
-    result = _run_command(command)
+    return ["sh", "-c", f"curl -LsSf {shlex.quote(UV_INSTALLER_URL)} | sh"]
+
+
+def install_uv_with_official_script() -> str:
+    result = _run_command(_uv_installer_command())
     if result.returncode != 0:
         message = (result.stderr or result.stdout or "uv installer failed").strip()
         raise click.ClickException(f"Failed to install uv: {message}")
@@ -100,17 +104,21 @@ def _venv_python_path(venv_path: Path) -> Path:
     return venv_python_path(venv_path)
 
 
-def _python_minor_version(python_bin: Path) -> str | None:
+def _python_version(python_bin: Path) -> str | None:
     if not python_bin.exists():
         return None
     result = subprocess.run(
-        [str(python_bin), "-c", "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"],
+        [str(python_bin), "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
         capture_output=True,
         text=True,
     )
     if result.returncode != 0:
         return None
     return result.stdout.strip()
+
+
+def _matches_python(current: str | None, requested: str) -> bool:
+    return current is not None and (current == requested or current.startswith(requested + "."))
 
 
 def _venv_has_pip(python_bin: Path) -> bool:
@@ -124,24 +132,53 @@ def _venv_has_pip(python_bin: Path) -> bool:
 
 def is_chatarch_python_ready(venv_path: Path, python_version: str) -> bool:
     python_bin = _venv_python_path(venv_path)
-    current_version = _python_minor_version(python_bin)
-    return current_version == python_version and _venv_has_pip(python_bin)
+    current_version = _python_version(python_bin)
+    return _matches_python(current_version, python_version) and _venv_has_pip(python_bin)
+
+
+def _check_recreation_target(target: Path) -> None:
+    """Never clear an unrelated directory, a symlink or an in-use Python environment."""
+    if target.is_symlink():
+        raise click.ClickException(f"Refusing to recreate a symlink: {target}")
+    if not target.exists():
+        return
+    resolved = target.resolve()
+    home = Path.home()
+    protected = [Path(sys.prefix), Path(sys.base_prefix), home, home / ".chatarch", Path.cwd()]
+    for name in ("VIRTUAL_ENV", "CHATARCH_HOME"):
+        if os.environ.get(name):
+            protected.append(Path(os.environ[name]).expanduser())
+    if any(path.resolve().is_relative_to(resolved) for path in protected):
+        raise click.ClickException(f"Refusing to clear an active environment or protected directory: {target}")
+    if not (target / "pyvenv.cfg").is_file():
+        raise click.ClickException(f"Refusing to clear a non-virtual environment directory: {target}")
+
+
+def _venv_commands(
+    uv_bin: str, venv_path: Path, python_version: str, force: bool
+) -> tuple[list[str], list[str]]:
+    command = [uv_bin, "venv", "--python", python_version, "--seed"]
+    if force:
+        # uv's own --force would also allow deleting a non-venv directory.
+        command.append("--clear")
+    elif venv_path.exists():
+        command.append("--allow-existing")
+    command.append(str(venv_path))
+    return [uv_bin, "python", "install", python_version], command
 
 
 def create_chatarch_python_env(
     uv_bin: str, venv_path: Path, python_version: str, *, force: bool = False
 ) -> None:
-    install_result = _run_command([uv_bin, "python", "install", python_version])
+    install, command = _venv_commands(uv_bin, venv_path, python_version, force)
+    install_result = _run_command(install)
     if install_result.returncode != 0:
         message = (install_result.stderr or install_result.stdout).strip()
         raise click.ClickException(f"Failed to install Python {python_version} via uv: {message}")
 
-    command = [uv_bin, "venv", "--python", python_version, "--seed"]
     if force:
-        command.extend(("--clear", "--force"))
-    elif venv_path.exists():
-        command.append("--allow-existing")
-    command.append(str(venv_path))
+        # Downloading Python may take a while. Check again just before clearing.
+        _check_recreation_target(venv_path)
     venv_result = _run_command(command)
     if venv_result.returncode != 0:
         message = (venv_result.stderr or venv_result.stdout).strip()
@@ -222,6 +259,36 @@ def configure_shell_activation(venv_path: Path, *, home: Path | None = None) -> 
     return result
 
 
+def _preview_setup(
+    uv_bin: str | None, target: Path, python_version: str, force: bool, shell_activate: bool
+) -> dict[str, Any]:
+    click.echo("Dry run: no commands will run and no files will be changed.")
+    if not uv_bin:
+        click.echo(f"Would run: {_display_command(_uv_installer_command())}")
+        uv_bin = "uv"
+    if target.exists() and not force:
+        click.echo("Would reuse a matching environment with pip. Repair only if pip is missing.")
+    for command in _venv_commands(uv_bin, target, python_version, force):
+        click.echo(f"Would run: {_display_command(command)}")
+    if not shell_activate:
+        click.echo("Shell auto-activation disabled.")
+    elif is_windows():
+        click.echo("Shell activation update is skipped on Windows.")
+    else:
+        for name in SHELL_RC_NAMES:
+            rc = Path.home() / name
+            if rc.is_file():
+                click.echo(f"Would update shell activation in {rc}")
+    return {
+        "uv": uv_bin,
+        "venv": str(target),
+        "python": str(_venv_python_path(target)),
+        "python_version": python_version,
+        "status": "dry-run",
+        "activation": None,
+    }
+
+
 def setup_uv(
     venv: str | None = None,
     python_version: str = DEFAULT_PYTHON_VERSION,
@@ -229,16 +296,31 @@ def setup_uv(
     log_level: str = "INFO",
     *,
     shell_activate: bool = True,
+    uv_path: str | None = None,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     _configure_logger(log_level)
-    target = Path(venv or str(DEFAULT_VENV_PATH)).expanduser()
-    python_version = str(python_version).strip() or DEFAULT_PYTHON_VERSION
+    home = os.environ.get("CHATARCH_HOME")
+    default = Path(home) / "venv" if home else DEFAULT_VENV_PATH
+    target = Path(venv or default).expanduser().absolute()
+    python_version = str(python_version).strip()
+    if not re.fullmatch(r"3\.(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))?", python_version):
+        raise click.ClickException("Use a Python version such as 3.12 or 3.12.13.")
 
-    uv_bin = ensure_uv_installed()
+    if force:
+        _check_recreation_target(target)
+    if uv_path is not None:
+        uv_bin = shutil.which(os.path.expanduser(uv_path))
+        if not uv_bin:
+            raise click.ClickException(f"Requested uv binary was not found or executable: {uv_path}")
+    else:
+        uv_bin = find_uv() if dry_run else ensure_uv_installed()
     click.echo(f"ChatArch Python env: {target}")
     click.echo(f"Requested Python: {python_version}")
+    if dry_run:
+        return _preview_setup(uv_bin, target, python_version, force, shell_activate)
 
-    if is_chatarch_python_ready(target, python_version) and not force:
+    if not force and is_chatarch_python_ready(target, python_version):
         click.echo("ChatArch Python environment already ready.")
         activation = configure_shell_activation(target) if shell_activate else None
         return {
@@ -250,15 +332,14 @@ def setup_uv(
             "activation": activation,
         }
 
-    python_bin = _venv_python_path(target)
-    current_version = _python_minor_version(python_bin)
     if target.exists() and not force:
+        current_version = _python_version(_venv_python_path(target))
         if current_version is None:
             raise click.ClickException(
                 f"Target path exists but is not a Python virtual environment: {target}. "
-                "Pass --force to clear it or choose another --venv path."
+                "Choose another --venv path."
             )
-        if current_version != python_version:
+        if not _matches_python(current_version, python_version):
             raise click.ClickException(
                 f"Existing ChatArch Python env at {target} uses Python {current_version}, "
                 f"but Python {python_version} was requested. Pass --force to recreate it "

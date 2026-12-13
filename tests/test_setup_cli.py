@@ -34,7 +34,7 @@ def test_chatup_root_help_lists_setup_commands_without_setup_group_or_alias():
         "chromedriver",
     ]:
         assert command in result.output
-    assert "setup" not in result.output
+    assert "\n  setup " in result.output
     assert "\n  alias " not in result.output
 
 
@@ -81,12 +81,13 @@ def test_top_level_setup_commands_expose_help():
         assert "Usage: chatup setup" not in result.output
 
 
-def test_setup_group_and_alias_command_are_not_registered():
+def test_setup_is_a_leaf_and_alias_command_remains_absent():
     setup_result = CliRunner().invoke(main, ["setup", "--help"])
     alias_result = CliRunner().invoke(main, ["alias", "--help"])
 
-    assert setup_result.exit_code != 0
-    assert "No such command" in setup_result.output
+    assert setup_result.exit_code == 0
+    assert "Usage: chatup setup [OPTIONS]" in setup_result.output
+    assert "Commands:" not in setup_result.output
     assert alias_result.exit_code != 0
     assert "No such command" in alias_result.output
 
@@ -496,6 +497,7 @@ def test_uv_setup_creates_default_chatarch_python_env(monkeypatch, tmp_path):
 
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.delenv("CHATARCH_HOME", raising=False)
 
     created = []
     readiness = iter([False, True])
@@ -524,9 +526,8 @@ def test_uv_setup_accepts_custom_path_python_and_force(monkeypatch, tmp_path):
 
     target = tmp_path / "custom-venv"
     created = []
-    readiness = iter([False, True])
     monkeypatch.setattr(uv_setup, "ensure_uv_installed", lambda: "/opt/bin/uv")
-    monkeypatch.setattr(uv_setup, "is_chatarch_python_ready", lambda path, version: next(readiness))
+    monkeypatch.setattr(uv_setup, "is_chatarch_python_ready", lambda path, version: bool(created))
     monkeypatch.setattr(
         uv_setup,
         "create_chatarch_python_env",
@@ -568,7 +569,7 @@ def test_create_chatarch_python_env_seeds_pip_and_force_clears(monkeypatch, tmp_
 
     assert commands == [
         ["uv", "python", "install", "3.12"],
-        ["uv", "venv", "--python", "3.12", "--seed", "--clear", "--force", str(tmp_path / "venv")],
+        ["uv", "venv", "--python", "3.12", "--seed", "--clear", str(tmp_path / "venv")],
     ]
 
 

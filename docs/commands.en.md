@@ -4,11 +4,12 @@ This page lists the currently implemented first-level `chatup` commands. Runtime
 
 ## CLI Tree
 
-ChatUp currently uses a first-level command structure. There is no `chatup setup ...` subtree; installation, initialization, and configuration capabilities are exposed directly under `chatup`:
+Run `chatup setup` to prepare Python. Use `chatup linux`, `chatup workspace` and other installers directly at the same level.
 
 ```text
 chatup
 |-- doctor      # Check that ChatUp is callable
+|-- setup       # Prepare Python with uv and pip
 |-- uv          # Install uv and create the default ChatArch Python runtime
 |-- workspace   # Initialize the ChatArch workspace scaffold
 |-- nodejs      # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
@@ -21,6 +22,7 @@ chatup
 |-- doubao              # Install Doubao desktop (macOS only)
 |-- uuremote            # Install UU Remote (macOS only)
 |-- all                 # Select the complete host-supported command tree
+|-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
 |-- remotion            # Initialize a locked local video project
 |-- chrome-for-testing # Manage Google Chrome for Testing browsers
@@ -54,7 +56,7 @@ chatup
 
 - **Base Runtime**
 
-    `doctor`, `uv`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, and `frp` prepare and check machine-level runtime basics.
+    `doctor`, `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, and `frp` prepare and check machine-level runtime basics.
 
 - **Local Services**
 
@@ -72,7 +74,7 @@ chatup
 
 ## Windows Compatibility
 
-- `chatup uv` uses the official PowerShell installer on Windows and prints the `Scripts/Activate.ps1` activation hint.
+- `chatup setup` and `chatup uv` use the official PowerShell installer on Windows and print the `Scripts/Activate.ps1` activation hint.
 - `chatup nodejs` first reads `node`/`npm` from the current Windows PATH. If they are missing or too old, it downloads the official Node.js LTS portable ZIP, verifies it against the official `SHASUMS256.txt` SHA-256, and safely extracts it under `$CHATARCH_HOME/nodejs`. It does not write nvm shell init or alter system Node/PATH; npm children use the detected `node.exe` and `npm-cli.js` argv list, preserving paths with spaces, Unicode, and shell metacharacters. Global npm packages installed with the managed runtime stay in `$CHATARCH_HOME/nodejs/npm`, which is added only to the child PATH.
 - `chatup docker` checks Docker Desktop's `docker`/`docker compose` on Windows and skips Unix group/systemd checks.
 - `chatup mysql` selects the MySQL Windows ZIP asset, `.exe` binary names, and TCP client config; `gitea`/`mysql`/`twikoo`/`nginx` `--service` flows still require user-level systemd and fail clearly on Windows.
@@ -83,6 +85,8 @@ chatup
 | Command | Current capability |
 |---|---|
 | `chatup doctor` | Check that ChatUp is callable. |
+| `chatup setup` | [Prepare Python](#setup) with an optional uv path and offline preview. |
+| `chatup linux` | [Install common Ubuntu or Debian packages](#linux) by profile or individual selection. |
 | `chatup uv` | Install `uv` and create the ChatArch Python runtime; `--activate / --no-activate` controls existing Bash/Zsh startup updates (enabled by default). See [Quick Start](quickstart.md). |
 | `chatup nodejs` | Install default LTS Node.js with nvm on POSIX; on Windows reuse a suitable PATH runtime or bootstrap an official SHA-256-verified portable LTS ZIP under ChatArch home. |
 | `chatup docker` | Check the Docker environment and show sudo guidance when needed. |
@@ -92,6 +96,46 @@ chatup
 | `chatup playwright` | Install an exact Playwright package plus its managed Chromium and return a reusable descriptor. |
 | `chatup frp` | Install FRP Client/Server. |
 | `chatup computer-use` | Plan same-user Linux X11 Computer Use; apply only with `--sudo`. |
+
+## Python environment {#setup}
+
+```bash
+chatup setup --dry-run
+chatup setup
+chatup setup --venv ~/.chatarch/venvs/example --python 3.12 --no-activate
+chatup setup --uv-path uv --venv-path ~/.chatarch/venvs/example --python-version 3.12 --dry-run
+```
+
+`chatup setup` accepts the environment options from `chatuv setup` and shares the installer with `chatup uv`. By default it installs or reuses uv and prepares Python 3.12 with pip under `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`).
+
+- Set the directory with `--venv` or `--venv-path` and the Python version with `--python` or `--python-version` (for example, `3.12` or `3.12.13`). A program specified with `--uv-path` must be executable, even in preview mode.
+- `--dry-run` prints the plan without running commands or writing files. A matching environment is reused. For a version mismatch, select another directory or deactivate the environment and use `-f` / `--force` to recreate it. This clears installed packages from the target environment.
+- By default ChatUp updates the activation block in existing Bash and Zsh startup files. Use `--no-activate` or `--no-shell-activate` to skip the update. Windows skips this step. See [Quick Start](quickstart.md).
+
+## Common packages on Ubuntu and Debian {#linux}
+
+```bash
+chatup linux --list
+chatup linux --profile quicksetup --dry-run
+chatup linux --sudo -i
+chatup linux --app git --package jq --sudo --yes -I
+```
+
+`--list` shows the catalog and current selections. `--dry-run` previews installation commands. Both work on any platform and show the Ubuntu catalog on other systems. Installation requires Ubuntu or Debian and uses the configured APT sources.
+
+| Selection | Preselected packages |
+| --- | --- |
+| `--profile common` (default) | 27 packages including Git, Vim, tmux, compilers, document converters and disk tools. |
+| `--profile quicksetup` | 30 packages including `nginx`, `openssh-server` and `network-manager`. These three can start services or change networking. |
+| `--app NAME` or `--package NAME` | Select individual catalog entries. Repeat either flag to replace the profile with your own selection. |
+
+The catalog comes from the [basic APT script in RexWzh/QuickSetup-Ubuntu](https://github.com/RexWzh/QuickSetup-Ubuntu/blob/f8273600afb29c1ecd54166c00478c85d5d5ec2b/scripts/apts/basic.sh). Ubuntu uses `openjdk-11-jdk`, Debian uses `default-jdk`. ChatUp skips remote scripts, third-party desktop downloads and the separate Conda, Docker and Node.js installers.
+
+Use `-i` in a terminal for a checklist. Press Space to toggle packages and Enter to review and confirm. An empty selection exits without changes. `-I` disables prompts. Non-interactive installs require `-y` / `--yes`. Non-root users also need `--sudo` to install missing packages.
+
+ChatUp checks installed packages with `dpkg-query`. If all selected packages are present, it skips APT. Otherwise, it runs `apt-get update`, installs missing packages and checks the result. Use `--no-update` to skip refreshing the package index if it is already up to date.
+
+Installing disk tools such as `smartmontools` and `lvm2` may enable system monitoring services.
 
 ## Linux Computer Use {#computer-use}
 
@@ -116,13 +160,14 @@ chatup
 ```bash
 chatup all
 chatup all --list
+chatup all --only setup --only uv --dry-run -I
 chatup all --only uv --only chrome --dry-run -I
 chatup all --only 'chrome-for-testing install' -i
 ```
 
 `chatup all` reads the registered Click command tree and filters by OS, architecture and the original command's read-only platform selectors on macOS, Windows and Linux. It offers runtimes, desktops, Agent/account tools, services, workspace setup and browser-management leaves such as `chrome-for-testing install`. Only `all` itself and non-actionable group headings are omitted. `--list` shows every supported action without a TTY or writes. Checkboxes start unselected: Space toggles, Enter runs, Ctrl-C cancels. Without a TTY, repeat `--only 'COMMAND PATH'` explicitly. Unsupported/unknown paths fail before changes. `--dry-run` prints selected paths only; it never invokes installers, including commands lacking their own preview mode.
 
-Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as `remove`/`gc` are listed, but `all --yes` does not approve deletion; use the direct command for an exact version or mandatory confirmation. `--sudo` is forwarded only for selected Chrome, UU Remote, Docker and Linux Computer Use operations; `--yes` only accepts package-manager agreements for Chrome, Snipaste and ChatGPT. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting `macos` retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.
+Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as `remove`/`gc` are listed, but `all --yes` does not approve deletion; use the direct command for an exact version or mandatory confirmation. Selecting both `setup` and `uv` prepares the environment once. Only Ubuntu and Debian offer `linux`, which receives both `--sudo` and `--yes` when selected. Chrome, UU Remote, Docker and Linux Computer Use also receive `--sudo`. Chrome, Snipaste and ChatGPT also receive `--yes`. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting `macos` retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.
 
 ## macOS Apps {#macos}
 
