@@ -104,6 +104,17 @@ def nodejs_setup(interactive, log_level):
     setup_nodejs(interactive=interactive, log_level=log_level)
 
 
+def environment_setup(venv, python_version, uv_path, force, no_activate, dry_run):
+    setup_uv(
+        venv=venv,
+        python_version=python_version,
+        uv_path=uv_path,
+        force=force,
+        shell_activate=not no_activate,
+        dry_run=dry_run,
+    )
+
+
 def uv_setup(venv, python_version, force, log_level, shell_activate):
     setup_uv(
         venv=venv,
@@ -569,6 +580,24 @@ def workspace_setup(
         with_memory=with_memory,
         memory_source=memory_source,
     )
+
+
+VENV_OPTION = SetupOptionElement(
+    param_decls=("--venv", "--venv-path"),
+    kwargs={"help": "Target virtual environment. Defaults to $CHATARCH_HOME/venv (~/.chatarch/venv)."},
+)
+PYTHON_VERSION_OPTION = SetupOptionElement(
+    param_decls=("--python", "--python-version", "python_version"),
+    kwargs={
+        "default": DEFAULT_PYTHON_VERSION,
+        "show_default": True,
+        "help": "Python version to install through uv and use for the venv.",
+    },
+)
+RECREATE_VENV_OPTION = SetupOptionElement(
+    param_decls=("--force", "-f"),
+    kwargs={"is_flag": True, "help": "Clear and recreate an inactive virtual environment."},
+)
 
 
 SETUP_COMMAND_ELEMENTS = (
@@ -1294,34 +1323,36 @@ SETUP_COMMAND_ELEMENTS = (
         ),
     ),
     SetupCommandElement(
+        name="setup",
+        help="Install uv and create a Python environment with pip. Use --dry-run to preview.",
+        callback=environment_setup,
+        options=(
+            VENV_OPTION,
+            PYTHON_VERSION_OPTION,
+            SetupOptionElement(
+                param_decls=("--uv-path",),
+                kwargs={"help": "Use this uv executable instead of automatic discovery or installation."},
+            ),
+            RECREATE_VENV_OPTION,
+            SetupOptionElement(
+                param_decls=("--no-activate", "--no-shell-activate"),
+                kwargs={"is_flag": True, "help": "Leave existing Bash and Zsh rc files unchanged."},
+            ),
+            SetupOptionElement(
+                param_decls=("--dry-run",),
+                kwargs={"is_flag": True, "help": "Preview without running commands or writing files."},
+            ),
+        ),
+    ),
+    SetupCommandElement(
         name="uv",
         help="Install uv and create the ChatArch Python 3.12 environment with pip.",
         callback=uv_setup,
         options=(
             LOG_LEVEL_OPTION,
-            SetupOptionElement(
-                param_decls=("--venv", "--venv-path"),
-                kwargs={
-                    "default": "~/.chatarch/venv",
-                    "show_default": True,
-                    "help": "Target ChatArch Python virtual environment path.",
-                },
-            ),
-            SetupOptionElement(
-                param_decls=("--python", "--python-version", "python_version"),
-                kwargs={
-                    "default": DEFAULT_PYTHON_VERSION,
-                    "show_default": True,
-                    "help": "Python version to install through uv and use for the venv.",
-                },
-            ),
-            SetupOptionElement(
-                param_decls=("--force", "-f"),
-                kwargs={
-                    "is_flag": True,
-                    "help": "Clear and recreate the target environment if it already exists.",
-                },
-            ),
+            VENV_OPTION,
+            PYTHON_VERSION_OPTION,
+            RECREATE_VENV_OPTION,
             SetupOptionElement(
                 param_decls=("--activate/--no-activate", "shell_activate"),
                 kwargs={

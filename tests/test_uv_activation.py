@@ -50,7 +50,7 @@ def test_ready_env_updates_only_existing_rc_files(tmp_path, names):
 def test_created_env_also_updates_rc(tmp_path, monkeypatch, force):
     rc = tmp_path / ".bashrc"
     rc.write_text("# keep", encoding="utf-8")
-    readiness = iter([False, True])
+    readiness = iter([True] if force else [False, True])
     monkeypatch.setattr(setup, "is_chatarch_python_ready", lambda *args: next(readiness))
     monkeypatch.setattr(setup, "create_chatarch_python_env", lambda *args, **kwargs: None)
     result = setup.setup_uv(venv=str(tmp_path / "venv"), force=force)
@@ -251,7 +251,7 @@ def test_same_version_missing_pip_repair_updates_rc(tmp_path, monkeypatch):
     readiness = iter([False, True])
     calls = []
     monkeypatch.setattr(setup, "is_chatarch_python_ready", lambda *args: next(readiness))
-    monkeypatch.setattr(setup, "_python_minor_version", lambda path: "3.12")
+    monkeypatch.setattr(setup, "_python_version", lambda path: "3.12")
     monkeypatch.setattr(setup, "create_chatarch_python_env", lambda *args, **kwargs: calls.append((args, kwargs)))
     result = setup.setup_uv(venv=str(target))
     assert result["status"] == "created"
