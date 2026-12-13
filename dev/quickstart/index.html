@@ -347,6 +347,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ubuntu-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      安装 Ubuntu 或 Debian 常用软件
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chrome-for-testing" class="md-nav__link">
     <span class="md-ellipsis">
       安装 Chrome for Testing 浏览器
@@ -554,6 +563,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ubuntu-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      安装 Ubuntu 或 Debian 常用软件
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chrome-for-testing" class="md-nav__link">
     <span class="md-ellipsis">
       安装 Chrome for Testing 浏览器
@@ -614,7 +632,7 @@
 <ul>
 <li>
 <p><strong>基础环境</strong></p>
-<p>先安装 ChatUp，再用 <code>chatup doctor</code>、<code>chatup uv</code> 检查 CLI 和 Python 运行环境；需要浏览器自动化时，按消费方选择精确的 Chrome for Testing 或 Playwright backend。</p>
+<p>先安装 ChatUp，再用 <code>chatup doctor</code>、<code>chatup setup</code> 检查 CLI 和 Python 运行环境；需要浏览器自动化时，按消费方选择精确的 Chrome for Testing 或 Playwright backend。</p>
 </li>
 <li>
 <p><strong>工作区</strong></p>
@@ -627,84 +645,93 @@
 </ul>
 </div>
 <h2 id="_3">安装<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>chatup
+</code></pre></div>
 <p>从源码开发或本地验证时，使用 editable install：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>chatup<span class="w"> </span>--version
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>chatup<span class="w"> </span>doctor
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>chatup<span class="w"> </span>--version
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>chatup<span class="w"> </span>doctor
 </code></pre></div>
 <p>如果使用 ChatArch 默认运行环境，通常会安装到 <code>~/.chatarch/venv</code>：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>~/.chatarch/venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>~/.chatarch/venv/bin/chatup<span class="w"> </span>--help
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>~/.chatarch/venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>~/.chatarch/venv/bin/chatup<span class="w"> </span>--help
 </code></pre></div>
 <h2 id="python">初始化 Python 运行环境<a class="headerlink" href="#python" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>chatup<span class="w"> </span>uv
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>chatup<span class="w"> </span>setup<span class="w"> </span>--dry-run
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>chatup<span class="w"> </span>setup
 </code></pre></div>
-<p>默认行为：</p>
+<p>预览只列出计划。运行 <code>chatup setup</code> 时会沿用 <code>chatup uv</code> 的安装流程。</p>
 <ul>
 <li>安装或复用 <code>uv</code>。</li>
-<li>创建 <code>~/.chatarch/venv</code>。</li>
+<li>在 <code>$CHATARCH_HOME/venv</code>（默认 <code>~/.chatarch/venv</code>）创建或复用带 pip 的虚拟环境。</li>
 <li>默认使用 Python 3.12。</li>
-<li><code>--activate</code> 默认开启：新建或复用环境成功后，在已有 <code>~/.bashrc</code>、<code>~/.zshrc</code> 中更新自动激活块。下次启动相应 shell 时生效；当前 shell 仍需手动 <code>source &lt;venv&gt;/bin/activate</code>。</li>
+<li>自动激活默认开启。新建或复用环境成功后，在已有 <code>~/.bashrc</code>、<code>~/.zshrc</code> 中更新自动激活块。下次启动相应 shell 时生效；当前 shell 仍需手动 <code>source &lt;venv&gt;/bin/activate</code>。</li>
 <li>不创建缺失的 rc 文件；复用 ChatUV 标记，重复执行不重复添加，块外用户内容保留。写完并同步后原子替换，保留原权限及符号链接；失败时保留原文件。Windows 不修改 Bash/Zsh 配置。</li>
 </ul>
 <p>只准备运行环境而不改启动配置：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>chatup<span class="w"> </span>uv<span class="w"> </span>--no-activate
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chatup<span class="w"> </span>setup<span class="w"> </span>--no-activate
 </code></pre></div>
 <p><code>--no-activate</code> 不移除以前的激活块。若要停止已配置的自动激活，请从对应 rc 文件中手动移除 <code># &gt;&gt;&gt; chatuv activate &gt;&gt;&gt;</code> 到 <code># &lt;&lt;&lt; chatuv activate &lt;&lt;&lt;</code> 之间的块。</p>
 <p>Python 调用可使用 <code>setup_uv(shell_activate=False)</code>；<code>chatup.setup.uv.configure_shell_activation(venv_path, home=...)</code> 可单独更新已有 rc，返回 <code>updated</code>、<code>unchanged</code>、<code>missing</code> 和 <code>skipped</code>。</p>
 <p>如需自定义路径：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chatup<span class="w"> </span>uv<span class="w"> </span>--venv<span class="w"> </span>~/.chatarch/venv<span class="w"> </span>--python-version<span class="w"> </span><span class="m">3</span>.12
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatup<span class="w"> </span>setup<span class="w"> </span>--venv-path<span class="w"> </span>~/.chatarch/venvs/example<span class="w"> </span>--python-version<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--no-shell-activate<span class="w"> </span>--dry-run
 </code></pre></div>
+<h2 id="ubuntu-debian">安装 Ubuntu 或 Debian 常用软件<a class="headerlink" href="#ubuntu-debian" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--list
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--dry-run
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--sudo<span class="w"> </span>--yes<span class="w"> </span>-I
+</code></pre></div>
+<p>最后一条命令使用系统 APT，只安装所选软件及依赖。如需交互选择，在终端运行 <code>chatup linux --sudo -i</code>。勾选前可先比较默认清单与<a href="../commands/#linux">完整 QuickSetup 清单</a>。</p>
 <h2 id="chrome-for-testing">安装 Chrome for Testing 浏览器<a class="headerlink" href="#chrome-for-testing" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
 </code></pre></div>
 <p>该命令把 Google Chrome for Testing 安装到 <code>~/.chatarch/chrome-for-testing</code>，不会修改系统 Chrome。需要把结果交给其他程序时使用 JSON：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
 </code></pre></div>
 <p>历史任务依赖 Playwright 管理的浏览器时，安装精确 Playwright 版本：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>nodejs<span class="w"> </span>-I
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>nodejs<span class="w"> </span>-I
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
 </code></pre></div>
 <p>Playwright package 与 browser cache 都进入 <code>~/.chatarch/playwright</code>，不需要 Docker。Profile、扩展和账号仍由 ChatPost 等消费方管理。</p>
 <p>只有 Selenium/WebDriver 类消费者才需要独立的 ChromeDriver：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
 </code></pre></div>
 <p>完整 option 和 Python 接口见 <a href="../cli-tree/">CLI 树</a>。</p>
 <h2 id="_4">初始化工作区<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>workspace<span class="w"> </span>~/Playground
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>workspace<span class="w"> </span>~/Playground
 </code></pre></div>
 <p>该命令会创建 ChatArch workspace 的基础结构，包括：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>AGENTS.md
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>projects/
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>archive/
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>core/
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>skills/
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>public/
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>.trash/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>AGENTS.md
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>projects/
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>archive/
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>core/
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>skills/
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>public/
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>.trash/
 </code></pre></div>
 <h2 id="_5">安装本地服务<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>安装 ChatArch Gitea：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
 </code></pre></div>
 <p>准备 ChatData-compatible MySQL：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>chatup<span class="w"> </span>mysql
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup<span class="w"> </span>mysql
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
 </code></pre></div>
 <p>准备 user-level NGINX：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chatup<span class="w"> </span>nginx
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>nginx
 </code></pre></div>
 <p>生成 NGINX 反向代理配置：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
 </code></pre></div>
 <p>安装本地 Claude Relay Service：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
 </code></pre></div>
 <p><code>chatup crs</code> 会准备本地 Redis 组件和 CRS 配置。默认 smoke check 需要服务启动；如果只想准备文件而不启动服务，请同时传入：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
 </code></pre></div>
 <h2 id="_6">交互模式<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>ChatUp 使用统一交互约定：</p>
