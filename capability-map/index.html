@@ -632,48 +632,52 @@
 <h2 id="_1">顶层命令<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>chatup
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>|-- doctor      # 检查 ChatUp 是否可调用
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>|-- uv          # 安装 uv，并创建默认 ChatArch Python 运行环境
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>|-- workspace   # 初始化 ChatArch workspace scaffold
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>|-- nodejs      # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>|-- docker      # 检查 Docker 环境，并提示 sudo 配置
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>|-- zsh         # 配置 zsh / oh-my-zsh / 插件 / alias
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>|-- chrome              # 按当前系统安装普通 Google Chrome
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>|-- snipaste            # 在 macOS 或 Windows 安装 Snipaste
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>|-- iterm               # 安装 iTerm2（仅限 macOS）
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>|-- wetype              # 安装微信输入法（仅限 macOS）
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>|-- doubao              # 安装豆包电脑版（仅限 macOS）
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>|-- uuremote            # 安装 UU 远程（仅限 macOS）
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>|-- all                 # 按系统筛选并复选完整命令树
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>|-- remotion            # 初始化带锁定依赖的本地视频项目
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>|-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- computer-use       # 预览/应用同用户 Linux X11 Computer Use
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>|-- chromedriver       # 管理 ChromeDriver WebDriver server
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>|-- playwright         # 管理 Playwright package 与 Chromium browser
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>|-- frp         # 安装 FRP Client/Server
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>|-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>|-- glance      # 安装已校验的 ChatArch Glance loopback runtime
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- zulip       # 准备 Zulip Docker Compose 配置和 ChatEnv 管理的管理员凭据
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- mysql       # 安装 ChatData-compatible MySQL runtime/instance/service
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>|-- setup       # 安装或复用 uv，准备带 pip 的 Python 环境
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>|-- uv          # 安装 uv，并创建默认 ChatArch Python 运行环境
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>|-- workspace   # 初始化 ChatArch workspace scaffold
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>|-- nodejs      # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>|-- docker      # 检查 Docker 环境，并提示 sudo 配置
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>|-- zsh         # 配置 zsh / oh-my-zsh / 插件 / alias
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>|-- chrome              # 按当前系统安装普通 Google Chrome
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>|-- snipaste            # 在 macOS 或 Windows 安装 Snipaste
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>|-- iterm               # 安装 iTerm2（仅限 macOS）
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>|-- wetype              # 安装微信输入法（仅限 macOS）
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>|-- doubao              # 安装豆包电脑版（仅限 macOS）
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>|-- uuremote            # 安装 UU 远程（仅限 macOS）
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- all                 # 按系统筛选并复选完整命令树
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>|-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- remotion            # 初始化带锁定依赖的本地视频项目
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>|-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>|-- computer-use       # 预览/应用同用户 Linux X11 Computer Use
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>|-- chromedriver       # 管理 ChromeDriver WebDriver server
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>|-- playwright         # 管理 Playwright package 与 Chromium browser
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>|-- frp         # 安装 FRP Client/Server
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- glance      # 安装已校验的 ChatArch Glance loopback runtime
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- zulip       # 准备 Zulip Docker Compose 配置和 ChatEnv 管理的管理员凭据
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- mysql       # 安装 ChatData-compatible MySQL runtime/instance/service
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- twikoo      # 安装多实例 Twikoo 评论服务 runtime/instance/service
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
 </code></pre></div>
 <h2 id="_2">能力分组<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
 <p><strong>基础运行环境</strong></p>
-<p><code>uv</code>、<code>nodejs</code>、<code>docker</code>、<code>zsh</code>、<code>chrome-for-testing</code>、<code>chromedriver</code>、<code>playwright</code>、<code>frp</code> 面向一台新机器的基础依赖准备。<code>doctor</code> 用来做最小健康检查。</p>
+<p><code>setup</code>、<code>uv</code>、<code>linux</code>、<code>nodejs</code>、<code>docker</code>、<code>zsh</code>、<code>chrome-for-testing</code>、<code>chromedriver</code>、<code>playwright</code>、<code>frp</code> 面向一台新机器的基础依赖准备。<code>doctor</code> 用来做最小健康检查。</p>
 </li>
 <li>
 <p><strong>Linux X11 Computer Use</strong></p>
@@ -681,11 +685,11 @@
 </li>
 <li>
 <p><strong>本地服务安装</strong></p>
-<p><code>gitea</code>、<code>glance</code>、<code>discourse</code>、<code>zulip</code>、<code>mysql</code>、<code>nginx</code>、<code>crs</code> 负责 ChatArch 常用本地服务的 user-level/ChatArch-contained 安装和初始化，默认路径收敛到 <code>~/.chatarch/...</code>。Discourse/Zulip 的管理员凭据由 ChatEnv profile 或 env 文件提供。</p>
+<p><code>gitea</code>、<code>glance</code>、<code>discourse</code>、<code>zulip</code>、<code>mysql</code>、<code>twikoo</code>、<code>nginx</code>、<code>crs</code> 负责 ChatArch 常用本地服务的 user-level/ChatArch-contained 安装和初始化，默认路径收敛到 <code>~/.chatarch/...</code>。Discourse/Zulip 的管理员凭据由 ChatEnv profile 或 env 文件提供。</p>
 </li>
 <li>
 <p><strong>Agent 工具链</strong></p>
-<p><code>claude</code>、<code>codex</code>、<code>opencode</code>、<code>hermes</code>、<code>cc-connect</code>、<code>lark-cli</code> 负责模型 CLI、Agent runtime 和飞书工具链配置。</p>
+<p><code>claude</code>、<code>codex</code>、<code>cursor-agent</code>、<code>opencode</code>、<code>hermes</code>、<code>cc-connect</code>、<code>lark-cli</code> 负责模型 CLI、Agent runtime 和飞书工具链配置。</p>
 </li>
 <li>
 <p><strong>工作区脚手架</strong></p>
@@ -695,15 +699,18 @@
 </div>
 <h2 id="_3">基础运行环境<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>chatup doctor              # 检查 CLI 当前是否可调用
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>chatup uv                  # 安装/复用 uv，创建 ~/.chatarch/venv
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>chatup nodejs              # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>chatup docker              # 检查 Docker daemon 和当前用户权限
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>chatup zsh                 # 配置 zsh / oh-my-zsh / 插件 / alias
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>chatup chrome-for-testing  # 管理 versioned Google Chrome for Testing 浏览器
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>chatup chromedriver        # 管理 ChromeDriver WebDriver server
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>chatup playwright          # 管理 Playwright package 与 Chromium browser
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>chatup frp                 # 安装 FRP Client/Server
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>chatup setup --dry-run     # 预览 Python 3.12、pip 和 uv 的安装
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>chatup uv                  # 准备相同的 Python 环境
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>chatup linux --list        # 查看 Ubuntu 和 Debian 常用软件清单
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>chatup nodejs              # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>chatup docker              # 检查 Docker daemon 和当前用户权限
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>chatup zsh                 # 配置 zsh / oh-my-zsh / 插件 / alias
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>chatup chrome-for-testing  # 管理 versioned Google Chrome for Testing 浏览器
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>chatup chromedriver        # 管理 ChromeDriver WebDriver server
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>chatup playwright          # 管理 Playwright package 与 Chromium browser
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>chatup frp                 # 安装 FRP Client/Server
 </code></pre></div>
+<p><a href="../commands/#setup"><code>chatup setup</code></a> 默认在 <code>$CHATARCH_HOME/venv</code>（未设置时为 <code>~/.chatarch/venv</code>）准备 Python 环境。<a href="../commands/#linux"><code>chatup linux</code></a> 使用系统 APT 安装缺失包。默认 <code>common</code> 预选 27 项，<code>quicksetup</code> 再加入 <code>nginx</code>、<code>openssh-server</code> 和 <code>network-manager</code>。使用 <code>chatup linux --dry-run</code> 可在任何平台预览。</p>
 <p>这些命令只承诺把 ChatArch 常用基础依赖准备好；它们不是通用系统包管理器，也不替代发行版的软件源策略。Windows 上，<code>chatup nodejs</code> 优先回读当前 PATH 中合格的 Node/npm；否则会把经 Node.js 官方 SHA-256 清单校验的便携 LTS ZIP 安装到 <code>$CHATARCH_HOME/nodejs</code>，并通过检测到的 <code>node.exe</code> 与 <code>npm-cli.js</code> 的 argv 列表运行 npm。由该受管 runtime 全局安装的 npm 包放在 <code>$CHATARCH_HOME/nodejs/npm</code>，不会写入系统 npm prefix。运行 <code>chatup nodejs</code> 或直接安装 Codex/OpenCode 等 npm 工具时，还会把受管 Node 和 npm prefix 去重保存到当前用户 PATH，读回注册环境，并在当前进程保留既有 Python/系统路径的同时前置受管目录；不会修改系统 PATH。新开终端后可直接使用相应命令；若已有合格 Node 则复用，不强制替换。<code>chatup chrome-for-testing</code> 提供机器可读浏览器 descriptor，供 ChatPost 等扩展/CDP 消费方复用；<code>chatup chromedriver</code> 为 WebDriver 消费方独立提供 driver descriptor。<code>chatup playwright</code> 则固定 Playwright package、browser revision/version 和 executable path。Profile、账号和 Cookie 始终由消费方管理。</p>
 <h2 id="_4">本地服务安装<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>chatup gitea               # 对齐 ChatTea 的 Gitea binary/work path/config/service
