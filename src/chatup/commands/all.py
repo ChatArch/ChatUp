@@ -53,6 +53,9 @@ def _supported(path: str, system: str, machine: str) -> bool:
         return system in {"Darwin", "Linux"}
     if name == "computer-use":
         return _computer_use_supported(system, machine)
+    if name == "linux":
+        from chatup.setup.linux import distribution
+        return system == "Linux" and distribution() is not None
     if name == "macos":
         return system == "Darwin" and machine in {"arm64", "aarch64", "x86_64", "amd64"}
     if name == "nodejs" and system == "Windows":
@@ -115,9 +118,9 @@ def _selected_args(path: str, *, sudo: bool, yes: bool, interactive: bool | None
     parts = path.split()
     name = parts[0]
     # Never forward --yes to remove/gc, and never elevate an unselected action.
-    if sudo and name in {"chrome", "uuremote", "computer-use", "docker"}:
+    if sudo and name in {"chrome", "uuremote", "computer-use", "docker", "linux"}:
         parts.append("--sudo")
-    if yes and name in {"chrome", "snipaste", "chatgpt"}:
+    if yes and name in {"chrome", "snipaste", "chatgpt", "linux"}:
         parts.append("--yes")
     if platform.system() != "Linux" and name in {"nginx", "mysql", "twikoo"}:
         parts.append("--no-service")
@@ -132,8 +135,8 @@ def _selected_args(path: str, *, sudo: bool, yes: bool, interactive: bool | None
 @click.option("--only", "items", multiple=True, help="Select a registered command path; repeat for several.")
 @click.option("--list", "list_items", is_flag=True, help="List every supported action without running it.")
 @click.option("--dry-run", is_flag=True, help="Preview selected actions; never run them.")
-@click.option("--sudo", is_flag=True, help="Allow selected Chrome, UU Remote, Docker or Computer Use actions to use sudo.")
-@click.option("--yes", "-y", is_flag=True, help="Accept selected desktop package-manager agreements; never approve deletion.")
+@click.option("--sudo", is_flag=True, help="Allow selected Chrome, UU Remote, Docker, Linux or Computer Use actions to use sudo.")
+@click.option("--yes", "-y", is_flag=True, help="Confirm selected Linux packages or desktop agreements; never approve deletion.")
 @add_interactive_option
 def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
     """Select all host-supported ChatUp actions using checkboxes."""
@@ -167,6 +170,9 @@ def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
     unsupported = [name for name in selected if name not in available]
     if unsupported:
         raise click.ClickException("Unknown or unsupported on this host: " + ", ".join(unsupported))
+    if "setup" in selected and "uv" in selected:
+        # Both bootstrap the same default environment.
+        selected = [name for name in selected if name != "uv"]
     if dry_run:
         for name in selected:
             click.echo(f"Would run: chatup {name}")
@@ -181,6 +187,10 @@ def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
                 args=_selected_args(name, sudo=sudo, yes=yes, interactive=interactive),
                 prog_name="chatup", standalone_mode=False,
             )
+        except click.Abort:
+            # An explicit cancellation must stop the batch, even though Abort
+            # inherits from RuntimeError.
+            raise
         except (click.ClickException, RuntimeError, OSError) as exc:
             failures.append(name)
             click.echo(f"Failed: {name}: {exc}", err=True)
