@@ -48,6 +48,7 @@ chatup
 ├── wetype              # Install WeType (macOS only)
 ├── doubao              # Install Doubao desktop (macOS only)
 ├── uuremote            # Install UU Remote (macOS only)
+├── cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
 ├── linux               # Install common Ubuntu or Debian packages with APT
 ├── macos               # Select supported macOS apps, including Blender on Apple Silicon
 ├── remotion            # Initialize a locked local video project
@@ -189,6 +190,14 @@ chatup doubao [--dry-run] [--log-level LOG-LEVEL]
 ```
 
 Install official 2.34.6 on Apple Silicon and Intel Macs running macOS 12+, using Arm64 / X64 DMGs. Verify signatures and notarization, and reuse existing installations. A dry run makes no network requests, subprocesses or directory writes. See the [Doubao install contract](commands.md#doubao) for native paths, failure cleanup and Python APIs.
+
+## CC Switch
+
+```text
+chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
+```
+
+Install the pinned official `4.0.58` Universal DMG on Apple Silicon and Intel Macs running macOS 12+, without Homebrew. Verify SHA-256, Developer ID signature and Apple notarization, and reuse existing installations. A dry run makes no network requests, subprocesses or directory writes. See the [CC Switch install contract](commands.en.md#cc-switch).
 
 ## ChatGPT Desktop App
 

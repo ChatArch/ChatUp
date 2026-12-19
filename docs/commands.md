@@ -21,6 +21,7 @@ chatup
 |-- wetype              # 安装微信输入法（仅限 macOS）
 |-- doubao              # 安装豆包电脑版（仅限 macOS）
 |-- uuremote            # 安装 UU 远程（仅限 macOS）
+|-- cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
 |-- all                 # 复选当前系统支持的完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
@@ -321,6 +322,20 @@ chatup uuremote --sudo
 ```
 
 macOS 11+ Apple Silicon/Intel 使用[UU 官网](https://uuyc.163.com/)的[官方安装 API](https://api.nrd.nie.163.com/api/v1/release/dl/4?channel=gwqd) 下载 4.46.0 pkg。首次安装必须显式 `--sudo`（或以 root 执行），因为官方包写入 `/Applications/UURemote.app`、系统 LaunchAgent/Daemon 和命令行链接，并会启动应用；不能使用用户应用目录替代。下载先校验固定 SHA-256，再验 Apple Developer ID Installer Team `PU9BNSBJW7` 与公证，通过系统 Installer 安装，最后验证 app bundle 签名、版本和 Gatekeeper。已安装应用只验证复用，不降级或覆盖；若仅有孤立 receipt/旧服务则拒绝覆盖并提示人工处理。官网发布新包时固定 SHA-256 不一致会安全失败，需更新 ChatUp 的版本和摘要。命令不登录、不代授 macOS 辅助功能或录屏权限，也不启用被控；这些步骤需用户自行确认。
+
+## CC Switch {#cc-switch}
+
+```bash
+chatup cc-switch --dry-run
+chatup cc-switch
+chatup all --only cc-switch --dry-run -I
+```
+
+`chatup cc-switch` 支持 macOS 12+ 的 Apple Silicon 与 Intel Mac，直接下载 [farion1231/cc-switch](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58) 官方发布的 `CC-Switch-v4.0.58-macOS.dmg` Universal 包，无需 Homebrew。支持 `--dry-run` 和 `--log-level DEBUG|INFO|WARNING|ERROR`；预览仅读取本机平台和目标路径，不联网、不执行进程、不写目录。非 macOS、不支持的架构或低于 macOS 12.0 在下载前直接报错。
+
+先检查 `/Applications/CC Switch.app` 与 `~/Applications/CC Switch.app`，验证并复用已有有效安装（包括更新版本）；无效应用或断开的符号链接会报错且不覆盖。首次安装到可写的 `/Applications`，否则回退到 `~/Applications`，无需 `sudo`。下载后依次校验固定 SHA-256（`7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536`）、bundle ID `com.ccswitch.desktop`、版本 `4.0.58`、可执行文件、Developer ID Team `R8UR22V2F9` 签名与 Apple 公证（Gatekeeper），暂存复制并原子移入目标后再回读验证。失败时非零退出、保留已有应用、清理暂存并卸载镜像。
+
+命令不自动启动应用、不登录账号、不开启本地代理或故障转移，也不加入 `chatup macos` 默认集合。Windows / Linux 当前返回明确的不支持错误。
 
 Python 调用可直接复用相同安装流程：
 

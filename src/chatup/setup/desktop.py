@@ -145,6 +145,19 @@ MAC_APPS = {
         "minimum_macos": "11.0",
         "notarized": True,
     },
+    "cc-switch": {
+        "app": "CC Switch",
+        "bundle": "CC Switch.app",
+        "bundle_id": "com.ccswitch.desktop",
+        "team_id": "R8UR22V2F9",
+        # Official universal DMG from https://github.com/farion1231/cc-switch/releases
+        "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.58/CC-Switch-v4.0.58-macOS.dmg",
+        "format": "dmg",
+        "download_version": "4.0.58",
+        "sha256": "7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536",
+        "minimum_macos": "12.0",
+        "notarized": True,
+    },
 }
 LINUX_PACKAGES = {
     "apt-get": ("deb", ["install"]),
@@ -176,7 +189,7 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
     spec = MAC_APPS[app]
     system = platform.system()
     plan = {"app": spec["app"], "platform": system}
-    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote"}:
+    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote", "cc-switch"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
     if system not in {"Darwin", "Windows"} and app == "snipaste":
         raise RuntimeError(f"{spec['app']} is supported on macOS and Windows only; current platform: {system}.")

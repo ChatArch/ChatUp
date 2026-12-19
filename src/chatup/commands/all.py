@@ -75,7 +75,7 @@ def _supported(path: str, system: str, machine: str) -> bool:
             else:
                 from chatup.setup.antigravity import plan_antigravity_cli_install
                 plan_antigravity_cli_install()
-        elif name in {"chrome", "snipaste", "iterm", "wetype", "doubao", "uuremote"}:
+        elif name in {"chrome", "snipaste", "iterm", "wetype", "doubao", "uuremote", "cc-switch"}:
             from chatup.setup.desktop import plan_desktop_install
             plan_desktop_install(name)
         elif name == "chatgpt":
