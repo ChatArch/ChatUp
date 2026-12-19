@@ -552,6 +552,8 @@ def test_ensure_uv_installed_uses_official_installer_when_missing(monkeypatch):
 def test_create_chatarch_python_env_seeds_pip_and_force_clears(monkeypatch, tmp_path):
     import chatup.setup.uv as uv_setup
 
+    monkeypatch.delenv("UV_PYTHON_PREFERENCE", raising=False)
+    monkeypatch.delenv("UV_PYTHON_DOWNLOADS", raising=False)
     commands = []
 
     class Result:
@@ -576,6 +578,8 @@ def test_create_chatarch_python_env_seeds_pip_and_force_clears(monkeypatch, tmp_
 def test_create_chatarch_python_env_allows_existing_same_version_venv(monkeypatch, tmp_path):
     import chatup.setup.uv as uv_setup
 
+    monkeypatch.delenv("UV_PYTHON_PREFERENCE", raising=False)
+    monkeypatch.delenv("UV_PYTHON_DOWNLOADS", raising=False)
     target = tmp_path / "venv"
     target.mkdir()
     commands = []

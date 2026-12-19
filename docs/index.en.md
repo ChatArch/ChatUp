@@ -111,6 +111,7 @@ The docs are organized by task and capability so the site does not collapse into
 chatup --help
 chatup setup --dry-run
 chatup linux --list
+chatup windows --list
 chatup chrome-for-testing --help
 chatup chromedriver --help
 chatup playwright --help

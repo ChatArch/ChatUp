@@ -16,6 +16,7 @@ from chatup.commands.linux import linux_cli
 from chatup.commands.macos import macos_cli
 from chatup.commands.playwright import cli as playwright_cli
 from chatup.commands.remotion import remotion_cli
+from chatup.commands.windows import windows_cli
 from chatup.setup.cli import register_setup_commands
 
 
@@ -59,6 +60,7 @@ main.add_command(ripgrep_cli)
 main.add_command(aria2_cli)
 main.add_command(linux_cli)
 main.add_command(macos_cli)
+main.add_command(windows_cli)
 main.add_command(remotion_cli)
 
 

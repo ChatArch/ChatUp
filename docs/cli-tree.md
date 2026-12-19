@@ -51,6 +51,7 @@ chatup
 ├── cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
 ├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
 ├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+├── windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 ├── remotion            # 初始化带锁定依赖的本地视频项目
 ├── chrome-for-testing  # 管理 Google Chrome for Testing 浏览器
 ├── computer-use        # 预览 Linux X11 Computer Use，--sudo 才应用
@@ -148,6 +149,14 @@ chatup linux
 ```
 
 `chatup linux --list` 和 `chatup linux --dry-run` 支持跨平台预览。默认 `common` 不勾选 `nginx`、`openssh-server` 和 `network-manager`。详见[安装说明](commands.md#linux)。
+
+## Windows 常用工具
+
+```text
+chatup windows [--app NAME | --package NAME]... [--list] [--dry-run] [--yes | -y] [-i | -I]
+```
+
+`chatup windows --list` 显示选择状态和 WinGet 包 ID。`chatup windows --dry-run` 在任意平台离线预览，Windows x64 和 ARM64 还可用 `chatup all --only windows --dry-run -I` 预览默认工具。详见[安装说明](commands.md#windows)。
 
 ## macOS 常用应用
 

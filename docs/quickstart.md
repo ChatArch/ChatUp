@@ -48,6 +48,8 @@ chatup setup
 
 预览只列出计划。运行 `chatup setup` 时会沿用 `chatup uv` 的安装流程。
 
+Windows 上，若 `UV_PYTHON_PREFERENCE` 为 `system` 或 `only-system`，或 `UV_PYTHON_DOWNLOADS=never`，`setup` 和 `uv` 会跳过显式的 `uv python install`，由 `uv venv` 按配置选择解释器。
+
 - 安装或复用 `uv`。
 - 在 `$CHATARCH_HOME/venv`（默认 `~/.chatarch/venv`）创建或复用带 pip 的虚拟环境。
 - 默认使用 Python 3.12。
@@ -69,6 +71,15 @@ Python 调用可使用 `setup_uv(shell_activate=False)`；`chatup.setup.uv.confi
 ```bash
 chatup setup --venv-path ~/.chatarch/venvs/example --python-version 3.12 --no-shell-activate --dry-run
 ```
+
+## Windows 常用工具
+
+```powershell
+chatup windows --list
+chatup windows --app git --app vscode --dry-run
+```
+
+第二条命令只预览 Git 和 VS Code。检查计划后，在装有 WinGet 的 Windows x64 或 ARM64 终端中运行 `chatup windows --app git --app vscode`，确认来源和软件包协议后安装。若要从[完整清单](commands.md#windows)勾选，运行 `chatup windows -i`。
 
 ## 安装 Ubuntu 或 Debian 常用软件
 

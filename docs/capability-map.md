@@ -25,6 +25,7 @@ chatup
 |-- all                 # 按系统筛选并复选完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+|-- windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
 |-- computer-use       # 预览/应用同用户 Linux X11 Computer Use
@@ -62,7 +63,7 @@ chatup
 
 - **基础运行环境**
 
-    `setup`、`uv`、`linux`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp`、`ffmpeg`、`git-lfs`、`tmux`、`ripgrep`、`aria2` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
+    `setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp`、`ffmpeg`、`git-lfs`、`tmux`、`ripgrep`、`aria2` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
 
 - **Linux X11 Computer Use**
 
@@ -89,6 +90,7 @@ chatup doctor              # 检查 CLI 当前是否可调用
 chatup setup --dry-run     # 预览 Python 3.12、pip 和 uv 的安装
 chatup uv                  # 准备相同的 Python 环境
 chatup linux --list        # 查看 Ubuntu 和 Debian 常用软件清单
+chatup windows --list      # 查看 Windows 工具和 WinGet 包 ID
 chatup nodejs              # 安装默认 LTS Node.js（POSIX 用 nvm，Windows 用 ChatArch 便携 ZIP）
 chatup docker              # 检查 Docker daemon 和当前用户权限
 chatup zsh                 # 配置 zsh / oh-my-zsh / 插件 / alias
@@ -99,6 +101,8 @@ chatup frp                 # 安装 FRP Client/Server
 ```
 
 [`chatup setup`](commands.md#setup) 默认在 `$CHATARCH_HOME/venv`（未设置时为 `~/.chatarch/venv`）准备 Python 环境。[`chatup linux`](commands.md#linux) 使用系统 APT 安装缺失包。默认 `common` 预选 27 项，`quicksetup` 再加入 `nginx`、`openssh-server` 和 `network-manager`。使用 `chatup linux --dry-run` 可在任何平台预览。
+
+[`chatup windows`](commands.md#windows) 用 WinGet 安装缺失的工具，默认选择 Git、7-Zip 和 Windows Terminal。可在任意平台用 `chatup windows --dry-run` 查看计划。
 
 这些命令只承诺把 ChatArch 常用基础依赖准备好；它们不是通用系统包管理器，也不替代发行版的软件源策略。Windows 上，`chatup nodejs` 优先回读当前 PATH 中合格的 Node/npm；否则会把经 Node.js 官方 SHA-256 清单校验的便携 LTS ZIP 安装到 `$CHATARCH_HOME/nodejs`，并通过检测到的 `node.exe` 与 `npm-cli.js` 的 argv 列表运行 npm。由该受管 runtime 全局安装的 npm 包放在 `$CHATARCH_HOME/nodejs/npm`，不会写入系统 npm prefix。运行 `chatup nodejs` 或直接安装 Codex/OpenCode 等 npm 工具时，还会把受管 Node 和 npm prefix 去重保存到当前用户 PATH，读回注册环境，并在当前进程保留既有 Python/系统路径的同时前置受管目录；不会修改系统 PATH。新开终端后可直接使用相应命令；若已有合格 Node 则复用，不强制替换。`chatup chrome-for-testing` 提供机器可读浏览器 descriptor，供 ChatPost 等扩展/CDP 消费方复用；`chatup chromedriver` 为 WebDriver 消费方独立提供 driver descriptor。`chatup playwright` 则固定 Playwright package、browser revision/version 和 executable path。Profile、账号和 Cookie 始终由消费方管理。
 

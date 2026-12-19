@@ -58,6 +58,9 @@ def _supported(path: str, system: str, machine: str) -> bool:
         return system == "Linux" and distribution() is not None
     if name == "macos":
         return system == "Darwin" and machine in {"arm64", "aarch64", "x86_64", "amd64"}
+    if name == "windows":
+        from chatup.setup.windows import supported
+        return supported(system, machine)
     if name == "nodejs" and system == "Windows":
         return machine in {"amd64", "x86_64", "x64", "arm64", "aarch64"}
     try:
@@ -123,7 +126,7 @@ def _selected_args(path: str, *, sudo: bool, yes: bool, interactive: bool | None
     # Never forward --yes to remove/gc, and never elevate an unselected action.
     if sudo and name in {"chrome", "uuremote", "computer-use", "docker", "linux"}:
         parts.append("--sudo")
-    if yes and name in {"chrome", "snipaste", "chatgpt", "linux"}:
+    if yes and name in {"chrome", "snipaste", "chatgpt", "linux", "windows"}:
         parts.append("--yes")
     if platform.system() != "Linux" and name in {"nginx", "mysql", "twikoo"}:
         parts.append("--no-service")
@@ -139,7 +142,7 @@ def _selected_args(path: str, *, sudo: bool, yes: bool, interactive: bool | None
 @click.option("--list", "list_items", is_flag=True, help="List every supported action without running it.")
 @click.option("--dry-run", is_flag=True, help="Preview selected actions; never run them.")
 @click.option("--sudo", is_flag=True, help="Allow selected Chrome, UU Remote, Docker, Linux or Computer Use actions to use sudo.")
-@click.option("--yes", "-y", is_flag=True, help="Confirm selected Linux packages or desktop agreements; never approve deletion.")
+@click.option("--yes", "-y", is_flag=True, help="Confirm selected Linux or Windows installs and accept WinGet or desktop agreements. Never approves deletion.")
 @add_interactive_option
 def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
     """Select all host-supported ChatUp actions using checkboxes."""
@@ -179,6 +182,10 @@ def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
     if dry_run:
         for name in selected:
             click.echo(f"Would run: chatup {name}")
+            if name == "windows":
+                from chatup.commands.windows import preview
+                from chatup.setup.windows import DEFAULT_PACKAGES
+                preview(DEFAULT_PACKAGES)
         click.echo("Dry run: nothing installed or configured.")
         return
     root = click.get_current_context().parent
