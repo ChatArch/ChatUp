@@ -48,6 +48,7 @@ chatup
 ├── wetype              # 安装微信输入法（仅限 macOS）
 ├── doubao              # 安装豆包电脑版（仅限 macOS）
 ├── uuremote            # 安装 UU 远程（仅限 macOS）
+├── cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
 ├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
 ├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 ├── remotion            # 初始化带锁定依赖的本地视频项目
@@ -189,6 +190,14 @@ chatup doubao [--dry-run] [--log-level LOG-LEVEL]
 ```
 
 在 macOS 12+ 的 Apple Silicon 和 Intel Mac 安装官方 2.34.6，对应 Arm64 / X64 DMG；验证签名与公证并复用已有安装。预览不联网、不执行进程、不写目录。详见[豆包安装约定](commands.md#doubao)，包括原生目录、失败清理和 Python API。
+
+## CC Switch
+
+```text
+chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
+```
+
+在 macOS 12+（Apple Silicon / Intel）安装官方固定版本 `4.0.58` Universal DMG，无需 Homebrew；校验 SHA-256、Developer ID 签名与 Apple 公证并复用已有安装。预览不联网、不执行进程、不写目录。详见 [CC Switch 安装约定](commands.md#cc-switch)。
 
 ## ChatGPT 桌面应用
 

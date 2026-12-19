@@ -91,3 +91,13 @@ def uuremote_cli(**kwargs) -> None:
     _install("uuremote", **kwargs)
     if not kwargs["dry_run"]:
         click.echo("Sign in yourself; enable remote control and macOS Screen Recording/Accessibility only if needed.")
+
+
+@click.command(name="cc-switch")
+@click.option("--dry-run", is_flag=True, help="Show the installation plan without downloading or installing.")
+@click.option("--log-level", type=click.Choice(["DEBUG", "INFO", "WARNING", "ERROR"], case_sensitive=False), default="INFO")
+def cc_switch_cli(**kwargs) -> None:
+    """Install CC Switch from the official release DMG without Homebrew (macOS only)."""
+    _install("cc-switch", **kwargs)
+    if not kwargs["dry_run"]:
+        click.echo("Sign in and configure providers yourself; CC Switch uses direct mode (local proxy off) by default.")

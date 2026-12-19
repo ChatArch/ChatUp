@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.33
+
+### Added
+- Add `chatup cc-switch` for macOS 12+ (Apple Silicon and Intel) to install the pinned official `farion1231/cc-switch` `v4.0.58` Universal DMG without Homebrew, exposed via `chatup all` on macOS only.
+- Verify the pinned SHA-256 (`7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536`), bundle ID `com.ccswitch.desktop`, version `4.0.58`, Developer ID Team `R8UR22V2F9`, and Apple notarization before atomic placement; support offline `--dry-run` and reuse verified existing installs without changing `chatup macos` defaults, signing in, or enabling local proxy mode.
+
 ## 0.2.32
 
 ### Added

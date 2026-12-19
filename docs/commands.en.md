@@ -21,6 +21,7 @@ chatup
 |-- wetype              # Install WeType (macOS only)
 |-- doubao              # Install Doubao desktop (macOS only)
 |-- uuremote            # Install UU Remote (macOS only)
+|-- cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
 |-- all                 # Select the complete host-supported command tree
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
@@ -321,6 +322,20 @@ chatup uuremote --sudo
 ```
 
 On macOS 11+ Apple Silicon/Intel, download the pinned 4.46.0 pkg from the [UU website](https://uuyc.163.com/) through its [official release API](https://api.nrd.nie.163.com/api/v1/release/dl/4?channel=gwqd). Fresh installation requires explicit `--sudo` (or root): the vendor package writes `/Applications/UURemote.app`, system LaunchAgent/Daemon and a CLI link, and launches the app. A user-only application folder is not equivalent. The installer verifies the SHA-256, Apple Developer ID Installer Team `PU9BNSBJW7` and notarization before invoking the system installer, then verifies the app signature/version and Gatekeeper result. Existing valid apps are reused; orphan receipts/legacy components block destructive replacement. If the vendor updates the official download, the pinned checksum fails closed until ChatUp is updated. Signing in, granting Accessibility/Screen Recording and enabling remote control require user action.
+
+## CC Switch {#cc-switch}
+
+```bash
+chatup cc-switch --dry-run
+chatup cc-switch
+chatup all --only cc-switch --dry-run -I
+```
+
+`chatup cc-switch` supports Apple Silicon and Intel Macs running macOS 12+. It downloads the pinned official [farion1231/cc-switch](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58) Universal DMG (`CC-Switch-v4.0.58-macOS.dmg`) directly, without Homebrew. Options are `--dry-run` and `--log-level DEBUG|INFO|WARNING|ERROR`. A dry run only reads local platform and target paths without network requests, subprocesses or directory writes. Unsupported operating systems, architectures or macOS versions below 12.0 fail before downloading.
+
+Existing `/Applications/CC Switch.app` and `~/Applications/CC Switch.app` bundles are verified and reused, including newer versions; invalid apps and broken symlinks fail closed without overwriting. Fresh installs target writable `/Applications`, falling back to `~/Applications` without `sudo`. Downloads are verified against the pinned SHA-256 (`7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536`), bundle ID `com.ccswitch.desktop`, version `4.0.58`, executable, Developer ID Team `R8UR22V2F9` signature and Apple notarization (Gatekeeper) before staged copying, atomic placement and installed-bundle readback. Failures exit nonzero, preserve existing apps, clean staging and detach the DMG.
+
+The command does not launch the app, sign in, enable local proxy or failover mode, or add CC Switch to `chatup macos` defaults. Windows and Linux currently return explicit unsupported-platform errors.
 
 Python callers can reuse the same workflow directly:
 

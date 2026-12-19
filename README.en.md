@@ -132,6 +132,15 @@ chatup doubao
 
 Install official Doubao 2.34.6 on Apple Silicon or Intel Macs running macOS 12+, with publisher signature and notarization verification, without Homebrew. Verified existing installations are reused. The command does not launch, log in, grant permissions or add Doubao to `chatup macos` defaults. See the [Doubao install contract](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#doubao).
 
+## CC Switch
+
+```bash
+chatup cc-switch --dry-run
+chatup cc-switch
+```
+
+Install the official [CC Switch](https://github.com/farion1231/cc-switch) `4.0.58` Universal DMG on Apple Silicon or Intel Macs running macOS 12+, verifying SHA-256, Developer ID signature and Apple notarization, without Homebrew. Verified existing installations are reused. The command does not launch, sign in, enable local proxy mode or add CC Switch to `chatup macos` defaults. See the [CC Switch install contract](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#cc-switch).
+
 ## Gemini CLI and Desktop
 
 ```bash
@@ -172,7 +181,7 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 | --- | --- |
 | Base runtime | `doctor`, `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
-| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
+| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` / `cc-switch` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |
 | Video projects | `remotion` |
 | Local service installers | `gitea`, `glance`, `mysql`, `nginx`, `crs` |
