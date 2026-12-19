@@ -27,6 +27,11 @@ chatup
 ├── claude              # 安装/配置 Claude Code
 ├── docker              # 检查 Docker 环境与权限
 ├── frp                 # 安装 FRP Client/Server
+├── ffmpeg              # 安装独立 ffmpeg 与 ffprobe（无需 Homebrew）
+├── git-lfs             # 安装官方 git-lfs（无需 Homebrew）
+├── tmux                # 安装独立 tmux（macOS/Linux，无需 Homebrew）
+├── ripgrep             # 安装官方 ripgrep（rg，无需 Homebrew）
+├── aria2               # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
 ├── nodejs              # 安装默认 LTS Node.js（POSIX 使用 nvm，Windows 使用 ChatArch 便携 ZIP）
 ├── setup               # 用 uv 准备带 pip 的 Python 环境，支持预览
 ├── uv                  # 安装 uv 并配置 ChatArch Python 环境
@@ -57,6 +62,18 @@ chatup
 `chatup all [--list] [--only 'COMMAND PATH']... [--dry-run] [--sudo] [--yes] [-i|-I]` 从真实注册命令树列出本机支持的命令；嵌套管理命令以完整路径显示，例如 `chrome-for-testing install`。复选框默认空；非交互必须重复 `--only` 显式选择。`--list` 与 `--dry-run` 不执行安装；需要参数、提权或删除确认时沿用原命令规则，不自动代填。详见 [全命令入口](commands.md#all)。
 
 `chatup uuremote [--dry-run] [--sudo] [--log-level LEVEL]` 支持 macOS 11+，首次安装需 `--sudo`；使用官方固定版本 pkg 并验证签名、公证和 SHA-256。详见 [UU 远程](commands.md#uuremote)。
+
+## 独立 CLI 工具（无 Homebrew）
+
+```text
+chatup ffmpeg [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup git-lfs [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup tmux [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup ripgrep [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup aria2 [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+```
+
+默认安装到 POSIX 的 `~/.local/bin`（Windows 为 `%LOCALAPPDATA%\chatup\bin`），全程 HTTPS + SHA-256 校验，并复用已通过版本检查的既有安装。`git-lfs` 不会自动改写 `~/.gitconfig`；`tmux` 仅支持 macOS/Linux；`aria2` 使用 `abcfy2/aria2-static-build` 覆盖 Linux 与 Windows x64（macOS 因上游无官方预编译包而拒绝执行）。详见 [命令参考](commands.md#standalone-cli-tools)。
 
 ## Gemini CLI 与桌面应用
 

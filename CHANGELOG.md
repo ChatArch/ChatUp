@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.32
+
+### Added
+- Add standalone non-Homebrew CLI installers: `chatup ffmpeg` (`ffmpeg` + `ffprobe`), `chatup git-lfs`, `chatup tmux`, `chatup ripgrep` (`rg`), and `chatup aria2` (`aria2c`), exposed via `chatup all` with per-host platform filtering.
+- Install into `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows) or `--install-dir`, enforce HTTPS + SHA-256 verification and safe archive extraction, reuse verified existing installs unless `--force` is set, and support offline `--dry-run`.
+- Platform coverage: `ffmpeg` uses signed/notarized Martin Riedl static builds on macOS and BtbN static builds on Linux/Windows; `git-lfs` and `ripgrep` use official releases on macOS/Linux/Windows; `tmux` uses official `tmux/tmux-builds` on macOS/Linux; `aria2` uses `abcfy2/aria2-static-build` on Linux and Windows x64 (macOS fails closed because upstream publishes no prebuilt macOS binary).
+
 ## 0.2.31
 
 ### Added
