@@ -30,6 +30,11 @@ chatup
 |-- chromedriver       # 管理 ChromeDriver WebDriver server
 |-- playwright         # 管理 Playwright package 与 Chromium browser
 |-- frp         # 安装 FRP Client/Server
+|-- ffmpeg      # 安装独立 ffmpeg 与 ffprobe（无需 Homebrew）
+|-- git-lfs     # 安装官方 git-lfs（无需 Homebrew）
+|-- tmux        # 安装独立 tmux（macOS/Linux，无需 Homebrew）
+|-- ripgrep     # 安装官方 ripgrep（rg，无需 Homebrew）
+|-- aria2       # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
 |-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
 |-- glance      # 安装已校验的 ChatArch Glance loopback runtime（不启动）
 |-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
@@ -95,7 +100,36 @@ chatup
 | `chatup chromedriver` | 独立管理 ChromeDriver WebDriver server，可匹配 CFT 或指定浏览器版本。 |
 | `chatup playwright` | 安装精确 Playwright package 与其管理的 Chromium，并输出可复用 descriptor。 |
 | `chatup frp` | 安装 FRP Client/Server。 |
+| `chatup ffmpeg` | [独立安装 `ffmpeg` 和 `ffprobe`](#standalone-cli-tools)（macOS 用 Martin Riedl 签名构建，Linux/Windows 用 BtbN）。 |
+| `chatup git-lfs` | [独立安装官方 `git-lfs`](#standalone-cli-tools)（不自动改写 `~/.gitconfig`）。 |
+| `chatup tmux` | [独立安装官方 `tmux/tmux-builds`](#standalone-cli-tools)（仅 macOS/Linux）。 |
+| `chatup ripgrep` | [独立安装官方 `ripgrep`（`rg`）](#standalone-cli-tools)。 |
+| `chatup aria2` | [独立安装 `aria2c`](#standalone-cli-tools)（社区静态构建，仅 Linux/Windows x64）。 |
 | `chatup computer-use` | 规划同用户 Linux X11 Computer Use；仅 `--sudo` 应用。 |
+
+## 独立 CLI 工具（无 Homebrew） {#standalone-cli-tools}
+
+```bash
+chatup ffmpeg --dry-run
+chatup git-lfs --dry-run
+chatup tmux --dry-run
+chatup ripgrep --dry-run
+chatup aria2 --dry-run
+```
+
+| 命令 | 下载源 | 支持平台 | 校验方式 |
+|---|---|---|---|
+| `chatup ffmpeg` | macOS：Martin Riedl；Linux/Windows：`BtbN/FFmpeg-Builds` | macOS/Linux/Windows（`x64`/`arm64`） | `.sha256` / GitHub digest / `checksums.sha256` |
+| `chatup git-lfs` | `git-lfs/git-lfs` 官方 Release | macOS/Linux/Windows（`x64`/`arm64`） | `sha256sums.asc` + GitHub digest |
+| `chatup tmux` | `tmux/tmux-builds` 官方 Release | macOS/Linux（`x64`/`arm64`） | GitHub digest（`sha256`） |
+| `chatup ripgrep` | `BurntSushi/ripgrep` 官方 Release | macOS/Linux/Windows（`x64`/`arm64`） | `.sha256` + GitHub digest |
+| `chatup aria2` | `abcfy2/aria2-static-build`（社区静态构建） | Linux（`x64`/`arm64`）、Windows（`x64`） | GitHub digest（`sha256`） |
+
+- 默认安装目录：POSIX 为 `~/.local/bin`，Windows 为 `%LOCALAPPDATA%\chatup\bin`，可用 `--install-dir` 覆盖。
+- 所有命令支持 `--dry-run`（离线预览）和 `-f/--force`（覆盖既有文件）；`git-lfs`/`tmux`/`ripgrep`/`aria2` 另支持 `--version`。
+- 既有文件若通过版本校验则直接复用；若校验失败且未传 `--force` 则拒绝覆盖。
+- `git-lfs` 不会自动修改 `~/.gitconfig`；需要全局 LFS 过滤器时请自行运行 `git lfs install`。
+- `aria2` 上游未发布 macOS 预编译包，因此 macOS 会显式报错并在 `chatup all` 中自动过滤。
 
 ## Python 环境 {#setup}
 

@@ -27,6 +27,11 @@ chatup
 ├── claude              # Install/configure Claude Code
 ├── docker              # Check Docker and permissions
 ├── frp                 # Install FRP Client/Server
+├── ffmpeg              # Install standalone ffmpeg and ffprobe (no Homebrew)
+├── git-lfs             # Install official git-lfs (no Homebrew)
+├── tmux                # Install standalone tmux (macOS/Linux, no Homebrew)
+├── ripgrep             # Install official ripgrep (rg, no Homebrew)
+├── aria2               # Install standalone aria2c (Linux/Windows x64, no Homebrew)
 ├── nodejs              # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
 ├── setup               # Prepare Python with uv and pip, with optional preview
 ├── uv                  # Install uv and configure the ChatArch Python environment
@@ -57,6 +62,18 @@ Run `chatup --tree` to read back the registered tree with parameter signatures a
 `chatup all [--list] [--only 'COMMAND PATH']... [--dry-run] [--sudo] [--yes] [-i|-I]` derives every supported leaf from the registered CLI, including nested paths like `chrome-for-testing install`. No checkbox is preselected and non-TTY use requires explicit `--only`. List and dry-run do not execute commands; required inputs, elevation and deletion confirmation still follow each original command's rules. See [Full Selector](commands.en.md#all).
 
 `chatup uuremote [--dry-run] [--sudo] [--log-level LEVEL]` supports macOS 11+; fresh installs require `--sudo` and verify the pinned official pkg's SHA-256, signature and notarization. See [UU Remote](commands.en.md#uuremote).
+
+## Standalone CLI Tools (No Homebrew)
+
+```text
+chatup ffmpeg [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup git-lfs [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup tmux [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup ripgrep [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup aria2 [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+```
+
+Tools install to `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), enforce HTTPS plus SHA-256 verification, and reuse verified existing installs unless `--force` is passed. `git-lfs` never edits `~/.gitconfig`; `tmux` supports macOS/Linux only; `aria2` uses `abcfy2/aria2-static-build` for Linux and Windows x64 (macOS fails closed because upstream provides no prebuilt macOS binary). See [Command Reference](commands.en.md#standalone-cli-tools).
 
 ## Gemini CLI and Desktop
 

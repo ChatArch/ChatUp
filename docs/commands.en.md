@@ -30,6 +30,11 @@ chatup
 |-- chromedriver       # Manage ChromeDriver WebDriver servers
 |-- playwright         # Manage Playwright packages and Chromium browsers
 |-- frp         # Install FRP Client/Server
+|-- ffmpeg      # Install standalone ffmpeg and ffprobe (no Homebrew)
+|-- git-lfs     # Install official git-lfs (no Homebrew)
+|-- tmux        # Install standalone tmux (macOS/Linux, no Homebrew)
+|-- ripgrep     # Install official ripgrep (rg, no Homebrew)
+|-- aria2       # Install standalone aria2c (Linux/Windows x64, no Homebrew)
 |-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
 |-- glance      # Install a verified loopback ChatArch Glance runtime (do not start)
 |-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
@@ -95,7 +100,36 @@ chatup
 | `chatup chromedriver` | Independently manage ChromeDriver WebDriver servers and match CFT/browser versions. |
 | `chatup playwright` | Install an exact Playwright package plus its managed Chromium and return a reusable descriptor. |
 | `chatup frp` | Install FRP Client/Server. |
+| `chatup ffmpeg` | [Install standalone `ffmpeg` and `ffprobe`](#standalone-cli-tools) (Martin Riedl on macOS; BtbN on Linux/Windows). |
+| `chatup git-lfs` | [Install official `git-lfs`](#standalone-cli-tools) without editing `~/.gitconfig`. |
+| `chatup tmux` | [Install official `tmux/tmux-builds`](#standalone-cli-tools) (macOS/Linux only). |
+| `chatup ripgrep` | [Install official `ripgrep` (`rg`)](#standalone-cli-tools). |
+| `chatup aria2` | [Install `aria2c`](#standalone-cli-tools) (community static build, Linux/Windows x64 only). |
 | `chatup computer-use` | Plan same-user Linux X11 Computer Use; apply only with `--sudo`. |
+
+## Standalone CLI Tools (No Homebrew) {#standalone-cli-tools}
+
+```bash
+chatup ffmpeg --dry-run
+chatup git-lfs --dry-run
+chatup tmux --dry-run
+chatup ripgrep --dry-run
+chatup aria2 --dry-run
+```
+
+| Command | Source | Supported Platforms | Verification |
+|---|---|---|---|
+| `chatup ffmpeg` | macOS: Martin Riedl; Linux/Windows: `BtbN/FFmpeg-Builds` | macOS/Linux/Windows (`x64`/`arm64`) | `.sha256` / GitHub digest / `checksums.sha256` |
+| `chatup git-lfs` | Official `git-lfs/git-lfs` releases | macOS/Linux/Windows (`x64`/`arm64`) | `sha256sums.asc` + GitHub digest |
+| `chatup tmux` | Official `tmux/tmux-builds` releases | macOS/Linux (`x64`/`arm64`) | GitHub digest (`sha256`) |
+| `chatup ripgrep` | Official `BurntSushi/ripgrep` releases | macOS/Linux/Windows (`x64`/`arm64`) | `.sha256` + GitHub digest |
+| `chatup aria2` | `abcfy2/aria2-static-build` (community static build) | Linux (`x64`/`arm64`), Windows (`x64`) | GitHub digest (`sha256`) |
+
+- Default install dir: `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), overridable via `--install-dir`.
+- All commands support offline `--dry-run` and `-f/--force`; `git-lfs`, `tmux`, `ripgrep`, and `aria2` also accept `--version`.
+- Valid existing installations are reused; invalid targets fail closed unless `--force` is provided.
+- `git-lfs` never edits `~/.gitconfig`; run `git lfs install` separately if you want global LFS filter hooks.
+- Upstream `aria2/aria2` publishes no prebuilt macOS binaries, so `chatup aria2` fails closed on macOS and is filtered out of `chatup all`.
 
 ## Python environment {#setup}
 

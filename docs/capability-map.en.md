@@ -30,6 +30,11 @@ chatup
 |-- chromedriver       # Manage ChromeDriver WebDriver servers
 |-- playwright         # Manage Playwright packages and Chromium browsers
 |-- frp         # Install FRP Client/Server
+|-- ffmpeg      # Install standalone ffmpeg and ffprobe (no Homebrew)
+|-- git-lfs     # Install official git-lfs (no Homebrew)
+|-- tmux        # Install standalone tmux (macOS/Linux, no Homebrew)
+|-- ripgrep     # Install official ripgrep (rg, no Homebrew)
+|-- aria2       # Install standalone aria2c (Linux/Windows x64, no Homebrew)
 |-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
 |-- glance      # Install a verified loopback ChatArch Glance runtime
 |-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
@@ -56,7 +61,7 @@ chatup
 
 - **Base Runtime**
 
-    `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, and `frp` prepare common dependencies for a new machine. `doctor` is the minimum health check.
+    `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp`, `ffmpeg`, `git-lfs`, `tmux`, `ripgrep`, and `aria2` prepare common dependencies for a new machine. `doctor` is the minimum health check.
 
 - **Linux X11 Computer Use**
 
