@@ -653,31 +653,36 @@
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>|-- chromedriver       # Manage ChromeDriver WebDriver servers
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>|-- playwright         # Manage Playwright packages and Chromium browsers
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>|-- frp         # Install FRP Client/Server
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- glance      # Install a verified loopback ChatArch Glance runtime
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- zulip       # Prepare Zulip Compose and ChatEnv-managed admin credentials
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- mysql       # Install ChatData-compatible MySQL runtime/instance/service
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- twikoo      # Install multi-instance Twikoo runtime/instance/service
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- nginx       # Prepare user-level NGINX runtime and entry templates
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- crs         # Install local Claude Relay Service + Redis + smoke check
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- cc-connect  # Install CC Connect CLI and runtime dependencies
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- gemini              # Install official Gemini CLI / Desktop App
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- antigravity         # Install Google Antigravity CLI / Desktop App
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- claude      # Configure Claude Code CLI and config files
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- chatgpt     # Install the new ChatGPT desktop app (includes Codex)
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>|-- codex       # Configure Codex CLI and config files (uses CODEX_HOME when set)
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- cursor-agent # Configure Cursor Agent CLI auth and config files
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- opencode    # Configure OpenCode CLI and config files
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- hermes      # Install Hermes Agent and optional WebUI
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>`-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- ffmpeg      # Install standalone ffmpeg and ffprobe (no Homebrew)
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- git-lfs     # Install official git-lfs (no Homebrew)
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- tmux        # Install standalone tmux (macOS/Linux, no Homebrew)
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- ripgrep     # Install official ripgrep (rg, no Homebrew)
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- aria2       # Install standalone aria2c (Linux/Windows x64, no Homebrew)
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- glance      # Install a verified loopback ChatArch Glance runtime
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- zulip       # Prepare Zulip Compose and ChatEnv-managed admin credentials
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- mysql       # Install ChatData-compatible MySQL runtime/instance/service
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- twikoo      # Install multi-instance Twikoo runtime/instance/service
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- nginx       # Prepare user-level NGINX runtime and entry templates
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- crs         # Install local Claude Relay Service + Redis + smoke check
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>|-- cc-connect  # Install CC Connect CLI and runtime dependencies
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- gemini              # Install official Gemini CLI / Desktop App
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- antigravity         # Install Google Antigravity CLI / Desktop App
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- claude      # Configure Claude Code CLI and config files
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- chatgpt     # Install the new ChatGPT desktop app (includes Codex)
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- codex       # Configure Codex CLI and config files (uses CODEX_HOME when set)
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- cursor-agent # Configure Cursor Agent CLI auth and config files
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- opencode    # Configure OpenCode CLI and config files
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- hermes      # Install Hermes Agent and optional WebUI
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>`-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
 </code></pre></div>
 <h2 id="capability-groups">Capability Groups<a class="headerlink" href="#capability-groups" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
 <p><strong>Base Runtime</strong></p>
-<p><code>setup</code>, <code>uv</code>, <code>linux</code>, <code>nodejs</code>, <code>docker</code>, <code>zsh</code>, <code>chrome-for-testing</code>, <code>chromedriver</code>, <code>playwright</code>, and <code>frp</code> prepare common dependencies for a new machine. <code>doctor</code> is the minimum health check.</p>
+<p><code>setup</code>, <code>uv</code>, <code>linux</code>, <code>nodejs</code>, <code>docker</code>, <code>zsh</code>, <code>chrome-for-testing</code>, <code>chromedriver</code>, <code>playwright</code>, <code>frp</code>, <code>ffmpeg</code>, <code>git-lfs</code>, <code>tmux</code>, <code>ripgrep</code>, and <code>aria2</code> prepare common dependencies for a new machine. <code>doctor</code> is the minimum health check.</p>
 </li>
 <li>
 <p><strong>Linux X11 Computer Use</strong></p>

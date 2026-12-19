@@ -653,31 +653,36 @@
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>|-- chromedriver       # 管理 ChromeDriver WebDriver server
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>|-- playwright         # 管理 Playwright package 与 Chromium browser
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>|-- frp         # 安装 FRP Client/Server
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- glance      # 安装已校验的 ChatArch Glance loopback runtime
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- zulip       # 准备 Zulip Docker Compose 配置和 ChatEnv 管理的管理员凭据
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- mysql       # 安装 ChatData-compatible MySQL runtime/instance/service
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- twikoo      # 安装多实例 Twikoo 评论服务 runtime/instance/service
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>|-- ffmpeg      # 安装独立 ffmpeg 与 ffprobe（无需 Homebrew）
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>|-- git-lfs     # 安装官方 git-lfs（无需 Homebrew）
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>|-- tmux        # 安装独立 tmux（macOS/Linux，无需 Homebrew）
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>|-- ripgrep     # 安装官方 ripgrep（rg，无需 Homebrew）
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>|-- aria2       # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>|-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>|-- glance      # 安装已校验的 ChatArch Glance loopback runtime
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>|-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>|-- zulip       # 准备 Zulip Docker Compose 配置和 ChatEnv 管理的管理员凭据
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>|-- mysql       # 安装 ChatData-compatible MySQL runtime/instance/service
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>|-- twikoo      # 安装多实例 Twikoo 评论服务 runtime/instance/service
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
 </code></pre></div>
 <h2 id="_2">能力分组<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
 <p><strong>基础运行环境</strong></p>
-<p><code>setup</code>、<code>uv</code>、<code>linux</code>、<code>nodejs</code>、<code>docker</code>、<code>zsh</code>、<code>chrome-for-testing</code>、<code>chromedriver</code>、<code>playwright</code>、<code>frp</code> 面向一台新机器的基础依赖准备。<code>doctor</code> 用来做最小健康检查。</p>
+<p><code>setup</code>、<code>uv</code>、<code>linux</code>、<code>nodejs</code>、<code>docker</code>、<code>zsh</code>、<code>chrome-for-testing</code>、<code>chromedriver</code>、<code>playwright</code>、<code>frp</code>、<code>ffmpeg</code>、<code>git-lfs</code>、<code>tmux</code>、<code>ripgrep</code>、<code>aria2</code> 面向一台新机器的基础依赖准备。<code>doctor</code> 用来做最小健康检查。</p>
 </li>
 <li>
 <p><strong>Linux X11 Computer Use</strong></p>
