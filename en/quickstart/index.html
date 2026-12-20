@@ -347,6 +347,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows tools
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-common-ubuntu-or-debian-packages" class="md-nav__link">
     <span class="md-ellipsis">
       Install common Ubuntu or Debian packages
@@ -563,6 +572,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows tools
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-common-ubuntu-or-debian-packages" class="md-nav__link">
     <span class="md-ellipsis">
       Install common Ubuntu or Debian packages
@@ -661,6 +679,7 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>chatup<span class="w"> </span>setup
 </code></pre></div>
 <p>The preview only prints the plan. Running <code>chatup setup</code> uses the same installation steps as <code>chatup uv</code>.</p>
+<p>On Windows, when <code>UV_PYTHON_PREFERENCE</code> is <code>system</code> or <code>only-system</code>, or when <code>UV_PYTHON_DOWNLOADS=never</code>, <code>setup</code> and <code>uv</code> skip the explicit <code>uv python install</code> step and let <code>uv venv</code> select the interpreter according to your settings.</p>
 <ul>
 <li>Install or reuse <code>uv</code>.</li>
 <li>Create or reuse a virtual environment with pip in <code>$CHATARCH_HOME/venv</code> (default <code>~/.chatarch/venv</code>).</li>
@@ -676,62 +695,67 @@
 <p>To customize the target:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatup<span class="w"> </span>setup<span class="w"> </span>--venv-path<span class="w"> </span>~/.chatarch/venvs/example<span class="w"> </span>--python-version<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--no-shell-activate<span class="w"> </span>--dry-run
 </code></pre></div>
+<h2 id="windows-tools">Windows tools<a class="headerlink" href="#windows-tools" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-list</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-app</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-dry-run</span>
+</code></pre></div>
+<p>The second command previews Git and VS Code only. On Windows x64 or ARM64 with WinGet installed, run <code>chatup windows --app git --app vscode</code> and confirm the source and package agreements to install them. To choose from the <a href="../commands/#windows">full catalog</a>, run <code>chatup windows -i</code>.</p>
 <h2 id="install-common-ubuntu-or-debian-packages">Install common Ubuntu or Debian packages<a class="headerlink" href="#install-common-ubuntu-or-debian-packages" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--list
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--dry-run
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--sudo<span class="w"> </span>--yes<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--list
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--dry-run
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>chatup<span class="w"> </span>linux<span class="w"> </span>--app<span class="w"> </span>git<span class="w"> </span>--app<span class="w"> </span>jq<span class="w"> </span>--sudo<span class="w"> </span>--yes<span class="w"> </span>-I
 </code></pre></div>
 <p>The final command installs the selected packages and their dependencies through APT. Run <code>chatup linux --sudo -i</code> in a terminal to select packages interactively. Compare the default selection with the <a href="../commands/#linux">full QuickSetup profile</a> before installing.</p>
 <h2 id="install-the-chrome-for-testing-browser">Install the Chrome for Testing Browser<a class="headerlink" href="#install-the-chrome-for-testing-browser" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
 </code></pre></div>
 <p>This installs Google Chrome for Testing under <code>~/.chatarch/chrome-for-testing</code> without modifying system Chrome. Use JSON when handing the result to another program:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
 </code></pre></div>
 <p>When a proven task depends on a Playwright-managed browser, install an exact Playwright version:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>nodejs<span class="w"> </span>-I
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup<span class="w"> </span>nodejs<span class="w"> </span>-I
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
 </code></pre></div>
 <p>The Playwright package and browser cache stay under <code>~/.chatarch/playwright</code>; Docker is not required. Profiles, extensions, and accounts remain consumer-owned.</p>
 <p>Only Selenium/WebDriver consumers need the independent ChromeDriver backend:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
 </code></pre></div>
 <p>See <a href="../cli-tree/">CLI Tree</a> for all options and the Python API.</p>
 <h2 id="initialize-a-workspace">Initialize a Workspace<a class="headerlink" href="#initialize-a-workspace" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>workspace<span class="w"> </span>~/Playground
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>chatup<span class="w"> </span>workspace<span class="w"> </span>~/Playground
 </code></pre></div>
 <p>This creates the base ChatArch workspace structure:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>AGENTS.md
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>projects/
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>archive/
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>core/
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>skills/
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>public/
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>.trash/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>AGENTS.md
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>projects/
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>archive/
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>core/
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>skills/
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>public/
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>.trash/
 </code></pre></div>
 <h2 id="install-local-services">Install Local Services<a class="headerlink" href="#install-local-services" title="Permanent link">&para;</a></h2>
 <p>Install ChatArch Gitea:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
 </code></pre></div>
 <p>Prepare a ChatData-compatible MySQL runtime:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup<span class="w"> </span>mysql
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>mysql
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
 </code></pre></div>
 <p>Prepare user-level NGINX:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>nginx
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>nginx
 </code></pre></div>
 <p>Generate an NGINX reverse-proxy config:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
 </code></pre></div>
 <p>Install a local Claude Relay Service:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
 </code></pre></div>
 <p><code>chatup crs</code> prepares the local Redis component and CRS configuration. The default smoke check expects the service to start. To prepare files without starting the service, pass both flags:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
 </code></pre></div>
 <h2 id="interactive-mode">Interactive Mode<a class="headerlink" href="#interactive-mode" title="Permanent link">&para;</a></h2>
 <p>ChatUp uses the shared interaction convention:</p>
