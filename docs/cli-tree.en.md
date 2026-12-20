@@ -39,7 +39,7 @@ chatup
 ├── codex               # Configure Codex CLI and config files (uses CODEX_HOME when set)
 ├── cursor-agent        # Install/configure Cursor Agent CLI
 ├── opencode            # Install/configure OpenCode
-├── lark-cli            # Configure official lark-cli with ChatEnv
+├── lark-cli            # Install, verify or configure lark-cli with ChatEnv
 ├── hermes              # Install Hermes Agent and optional WebUI
 ├── workspace           # Initialize a ChatArch workspace
 ├── chrome              # Install regular Google Chrome for the current OS
@@ -48,7 +48,7 @@ chatup
 ├── wetype              # Install WeType (macOS only)
 ├── doubao              # Install Doubao desktop (macOS only)
 ├── uuremote            # Install UU Remote (macOS only)
-├── cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
+├── cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 ├── linux               # Install common Ubuntu or Debian packages with APT
 ├── macos               # Select supported macOS apps, including Blender on Apple Silicon
 ├── windows             # Install missing Windows tools with WinGet (x64 or ARM64)
@@ -206,7 +206,7 @@ Install official 2.34.6 on Apple Silicon and Intel Macs running macOS 12+, using
 chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
 ```
 
-Install the pinned official `4.0.58` Universal DMG on Apple Silicon and Intel Macs running macOS 12+, without Homebrew. Verify SHA-256, Developer ID signature and Apple notarization, and reuse existing installations. A dry run makes no network requests, subprocesses or directory writes. See the [CC Switch install contract](commands.en.md#cc-switch).
+Windows x64 and ARM64 use the matching `4.0.59` MSI. Apple Silicon and Intel Macs running macOS 12+ use the `4.0.58` Universal DMG without Homebrew. Both verify downloads against pinned SHA-256 digests and reuse valid installations. Preview offline with `chatup cc-switch --dry-run` or `chatup all --only cc-switch --dry-run -I`. See the [CC Switch install contract](commands.en.md#cc-switch).
 
 ## ChatGPT Desktop App
 

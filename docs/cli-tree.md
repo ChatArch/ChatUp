@@ -39,7 +39,7 @@ chatup
 ├── codex               # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
 ├── cursor-agent        # 安装/配置 Cursor Agent CLI
 ├── opencode            # 安装/配置 OpenCode
-├── lark-cli            # 配置官方 lark-cli 与 ChatEnv
+├── lark-cli            # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 ├── hermes              # 安装 Hermes Agent 与可选 WebUI
 ├── workspace           # 初始化 ChatArch workspace
 ├── chrome              # 按当前系统安装普通 Google Chrome
@@ -48,7 +48,7 @@ chatup
 ├── wetype              # 安装微信输入法（仅限 macOS）
 ├── doubao              # 安装豆包电脑版（仅限 macOS）
 ├── uuremote            # 安装 UU 远程（仅限 macOS）
-├── cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
+├── cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 ├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
 ├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 ├── windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
@@ -206,7 +206,7 @@ chatup doubao [--dry-run] [--log-level LOG-LEVEL]
 chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
 ```
 
-在 macOS 12+（Apple Silicon / Intel）安装官方固定版本 `4.0.58` Universal DMG，无需 Homebrew；校验 SHA-256、Developer ID 签名与 Apple 公证并复用已有安装。预览不联网、不执行进程、不写目录。详见 [CC Switch 安装约定](commands.md#cc-switch)。
+Windows x64 和 ARM64 使用对应的 `4.0.59` MSI。macOS 12+（Apple Silicon / Intel）使用 `4.0.58` Universal DMG，无需 Homebrew。两者均使用固定 SHA-256 校验下载文件，并复用有效安装。可运行 `chatup cc-switch --dry-run` 或 `chatup all --only cc-switch --dry-run -I` 离线预览。详见 [CC Switch 安装约定](commands.md#cc-switch)。
 
 ## ChatGPT 桌面应用
 

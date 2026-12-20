@@ -482,7 +482,7 @@ def opencode_setup(
     )
 
 
-def lark_cli_setup(app_id, app_secret, brand, env, interactive, log_level):
+def lark_cli_setup(app_id, app_secret, brand, env, interactive, log_level, install_only=False, dry_run=False):
     setup_lark_cli(
         app_id=app_id,
         app_secret=app_secret,
@@ -490,6 +490,8 @@ def lark_cli_setup(app_id, app_secret, brand, env, interactive, log_level):
         env_ref=env,
         interactive=interactive,
         log_level=log_level,
+        install_only=install_only,
+        dry_run=dry_run,
     )
 
 
@@ -1423,7 +1425,7 @@ SETUP_COMMAND_ELEMENTS = (
                 param_decls=("--install-only",),
                 kwargs={
                     "is_flag": True,
-                    "help": "Only install or upgrade the CLI and skip provider/model prompts; plugin presets may still update OpenCode config.",
+                    "help": "Install the Codex CLI without loading account credentials or writing config files.",
                 },
             ),
         ),
@@ -1571,7 +1573,7 @@ SETUP_COMMAND_ELEMENTS = (
                 param_decls=("--install-only",),
                 kwargs={
                     "is_flag": True,
-                    "help": "Only install or upgrade the CLI without writing config files.",
+                    "help": "Skip provider and model setup. An explicit --plugin still updates the OpenCode config.",
                 },
             ),
         ),
@@ -1582,6 +1584,14 @@ SETUP_COMMAND_ELEMENTS = (
         callback=lark_cli_setup,
         options=(
             LOG_LEVEL_OPTION,
+            SetupOptionElement(
+                param_decls=("--install-only",),
+                kwargs={"is_flag": True, "help": "Install or verify the CLI without configuring an account."},
+            ),
+            SetupOptionElement(
+                param_decls=("--dry-run",),
+                kwargs={"is_flag": True, "help": "Preview without loading credentials or running tools."},
+            ),
             SetupOptionElement(
                 param_decls=("--interactive/--no-interactive", "-i/-I"),
                 kwargs={

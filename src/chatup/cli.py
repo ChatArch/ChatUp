@@ -18,10 +18,18 @@ from chatup.commands.playwright import cli as playwright_cli
 from chatup.commands.remotion import remotion_cli
 from chatup.commands.windows import windows_cli
 from chatup.setup.cli import register_setup_commands
+from chatup.utils.platforming import is_windows
+
+
+class ChatUpGroup(click.Group):
+    def get_command(self, ctx, cmd_name):
+        # Only fold command names. Click's token normalization would merge -i and -I.
+        return super().get_command(ctx, cmd_name.lower() if is_windows() else cmd_name)
 
 
 @click.group(
     name="chatup",
+    cls=ChatUpGroup,
     context_settings={"help_option_names": ["-h", "--help"]},
     invoke_without_command=True,
     no_args_is_help=True,

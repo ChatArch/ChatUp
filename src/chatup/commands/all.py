@@ -58,7 +58,7 @@ def _supported(path: str, system: str, machine: str) -> bool:
         return system == "Linux" and distribution() is not None
     if name == "macos":
         return system == "Darwin" and machine in {"arm64", "aarch64", "x86_64", "amd64"}
-    if name == "windows":
+    if name == "windows" or (name == "cc-switch" and system == "Windows"):
         from chatup.setup.windows import supported
         return supported(system, machine)
     if name == "nodejs" and system == "Windows":
@@ -153,6 +153,8 @@ def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
         for label in available.values():
             click.echo(label)
         return
+    if platform.system() == "Windows":
+        items = [item.lower() for item in items]
     selected = list(dict.fromkeys(items))
     unsupported = [name for name in selected if name not in available]
     if unsupported:
@@ -186,6 +188,9 @@ def all_cli(items, list_items, dry_run, sudo, yes, interactive) -> None:
                 from chatup.commands.windows import preview
                 from chatup.setup.windows import DEFAULT_PACKAGES
                 preview(DEFAULT_PACKAGES)
+            elif name == "cc-switch" and platform.system() == "Windows":
+                from chatup.commands.desktop import _install
+                _install("cc-switch", dry_run=True)
         click.echo("Dry run: nothing installed or configured.")
         return
     root = click.get_current_context().parent

@@ -783,6 +783,28 @@ def get_global_npm_package_version(package_name):
     return version.strip()
 
 
+def reuse_windows_agent_cli(name: str) -> bool:
+    """Check an existing Windows launcher before bootstrapping a second npm copy."""
+    if not is_windows():
+        return False
+    binary = shutil.which(name)
+    if not binary:
+        return False
+    try:
+        probe = subprocess.run(
+            [binary, "--version"], stdin=subprocess.DEVNULL, capture_output=True,
+            encoding="utf-8", errors="replace", timeout=20,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise click.ClickException(f"Cannot verify {name} on PATH: {binary}") from exc
+    output = (probe.stdout or probe.stderr or "").strip()
+    version = re.search(r"\b(?:v)?(\d+\.\d+\.\d+)\b", output)
+    if probe.returncode or not version:
+        raise click.ClickException(f"{name} --version failed. Check the launcher at {binary}.")
+    click.echo(f"{name} already installed: {version[1]} ({binary})")
+    return True
+
+
 def should_install_global_npm_package(
     package_name, display_name, interactive=None, can_prompt=False, default_update=False
 ):

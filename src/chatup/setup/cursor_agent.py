@@ -371,7 +371,8 @@ def _install_cursor_agent_if_needed(*, install_url: str = DEFAULT_INSTALL_URL) -
 def _command_summary(cmd: list[str], *, env: dict[str, str] | None = None) -> dict[str, Any]:
     proc = subprocess.run(
         cmd,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         capture_output=True,
         timeout=120,
         env=env,
@@ -384,6 +385,26 @@ def _command_summary(cmd: list[str], *, env: dict[str, str] | None = None) -> di
         "stdout_lines": len(stdout.splitlines()) if stdout else 0,
         "stderr_lines": len(stderr.splitlines()) if stderr else 0,
     }
+
+
+def _verify_cursor_agent(binary: str | None, api_key_env: str | None) -> dict[str, Any]:
+    if not binary:
+        raise click.ClickException("cursor-agent is not available on PATH")
+    env = os.environ.copy()
+    if api_key_env:
+        api_key = os.environ.get(api_key_env)
+        if not api_key:
+            raise click.ClickException(f"Environment variable is not set: {api_key_env}")
+        env["CURSOR_API_KEY"] = api_key
+    try:
+        summary = _command_summary([binary, "--version"], env=env)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise click.ClickException("Could not run cursor-agent --version.") from exc
+    if summary["returncode"] != 0:
+        raise click.ClickException(f"cursor-agent --version failed (exit {summary['returncode']}).")
+    if not (summary["stdout_lines"] or summary["stderr_lines"]):
+        raise click.ClickException("cursor-agent --version returned no output.")
+    return summary
 
 
 def setup_cursor_agent(
@@ -433,6 +454,12 @@ def setup_cursor_agent(
     result["binary"] = _resolve_cursor_agent_binary()
 
     if install_only:
+        if verify:
+            # ChatUp's file wrapper would load auth.json even for --version.
+            binary = result["binary"]
+            if binary and Path(binary).suffix.lower() != ".exe":
+                binary = str(_managed_wrapper_official_target(Path(binary)) or binary)
+            result["verification"] = _verify_cursor_agent(binary, api_key_env)
         click.echo(f"Cursor Agent binary: {result['binary']}")
         return result
 
@@ -510,16 +537,7 @@ def setup_cursor_agent(
         result["binary"] = _resolve_cursor_agent_binary()
 
     if verify:
-        binary = _resolve_cursor_agent_binary()
-        if not binary:
-            raise click.ClickException("cursor-agent is not available on PATH")
-        env = os.environ.copy()
-        if api_key_env:
-            api_key = os.environ.get(api_key_env)
-            if not api_key:
-                raise click.ClickException(f"Environment variable is not set: {api_key_env}")
-            env["CURSOR_API_KEY"] = api_key
-        result["verification"] = _command_summary([binary, "--version"], env=env)
+        result["verification"] = _verify_cursor_agent(result["binary"], api_key_env)
 
     click.echo("Cursor Agent setup complete")
     click.echo(f"  binary: {result['binary']}")

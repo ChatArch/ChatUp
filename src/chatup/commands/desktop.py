@@ -15,11 +15,17 @@ def _install(app: str, **kwargs) -> None:
         raise click.ClickException(str(exc)) from exc
     if result["status"] == "planned":
         click.echo(f"{result['app']} install plan ({result['platform']}):")
+        if result.get("method") == "windows_msi":
+            if "version" in result:
+                click.echo(f"Already installed: {result['app']} {result['version']} at {result['path']}")
+                click.echo("Would reuse this installation. The following MSI is only for missing installations.")
+            else:
+                click.echo(f"Expected executable: {result['path']}")
         if "url" in result:
             click.echo(f"Download: {result['url']}")
         if "sha256" in result:
             click.echo(f"SHA-256: {result['sha256']}")
-        if "path" in result:
+        if "path" in result and result.get("method") != "windows_msi":
             click.echo(f"Install to: {result['path']} (verify publisher signature)")
         if "command" in result:
             click.echo(shlex.join(result["command"]))
@@ -32,6 +38,8 @@ def _install(app: str, **kwargs) -> None:
     elif "binary" in result:
         click.echo(result["binary"])
     click.echo("Installation verified.")
+    if result.get("restart_required"):
+        click.echo("Windows Installer requires a restart. No restart was initiated.")
 
 
 @click.command(name="chrome")
@@ -97,7 +105,7 @@ def uuremote_cli(**kwargs) -> None:
 @click.option("--dry-run", is_flag=True, help="Show the installation plan without downloading or installing.")
 @click.option("--log-level", type=click.Choice(["DEBUG", "INFO", "WARNING", "ERROR"], case_sensitive=False), default="INFO")
 def cc_switch_cli(**kwargs) -> None:
-    """Install CC Switch from the official release DMG without Homebrew (macOS only)."""
+    """Install CC Switch from the official Windows MSI or macOS DMG."""
     _install("cc-switch", **kwargs)
     if not kwargs["dry_run"]:
         click.echo("Sign in and configure providers yourself; CC Switch uses direct mode (local proxy off) by default.")

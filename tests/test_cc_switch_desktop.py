@@ -57,7 +57,7 @@ def test_cc_switch_preview_is_offline_and_brew_free(mac, monkeypatch, machine):
 
 
 @pytest.mark.parametrize("system,machine,version", [
-    ("Windows", "AMD64", ""), ("Linux", "x86_64", ""),
+    ("Windows", "x86", ""), ("Linux", "x86_64", ""),
     ("Darwin", "ppc", "15.0"), ("Darwin", "arm64", "11.7"),
 ])
 def test_cc_switch_rejects_unsupported_platforms_before_side_effects(mac, monkeypatch, system, machine, version):
@@ -179,4 +179,6 @@ def test_cc_switch_all_exposure_and_macos_defaults(monkeypatch):
     monkeypatch.setattr(desktop.platform, "system", lambda: "Linux")
     assert batch._supported("cc-switch", "Linux", "x86_64") is False
     monkeypatch.setattr(desktop.platform, "system", lambda: "Windows")
-    assert batch._supported("cc-switch", "Windows", "amd64") is False
+    assert batch._supported("cc-switch", "Windows", "amd64") is True
+    assert batch._supported("cc-switch", "Windows", "arm64") is True
+    assert batch._supported("cc-switch", "Windows", "x86") is False

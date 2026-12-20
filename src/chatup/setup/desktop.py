@@ -1,4 +1,4 @@
-"""Native installers for Chrome, Snipaste and supported macOS desktop apps."""
+"""Native desktop installers for Windows, macOS and Linux."""
 from __future__ import annotations
 
 import logging
@@ -16,7 +16,8 @@ import tempfile
 from typing import Any
 import urllib.request
 
-from chatup.runtime._managed_artifact import safe_extract_zip
+from chatup.runtime._managed_artifact import safe_extract_zip, sha256_file
+from chatup.setup import windows_cc_switch
 from chatup.utils.custom_logger import setup_logger
 
 logger = logging.getLogger(__name__)
@@ -189,9 +190,9 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
     spec = MAC_APPS[app]
     system = platform.system()
     plan = {"app": spec["app"], "platform": system}
-    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote", "cc-switch"}:
+    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
-    if system not in {"Darwin", "Windows"} and app == "snipaste":
+    if system not in {"Darwin", "Windows"} and app in {"snipaste", "cc-switch"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS and Windows only; current platform: {system}.")
     if system == "Darwin":
         if platform.machine().lower() not in {"arm64", "aarch64", "x86_64", "amd64"}:
@@ -213,6 +214,8 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
         return {**plan, **spec, "method": "macos_pkg" if app == "uuremote" else "macos",
                 "path": str(existing or directory / spec["bundle"]), "sudo": sudo}
     if system == "Windows":
+        if app == "cc-switch":
+            return {**plan, **windows_cc_switch.plan_msi(platform.machine())}
         package_id = spec.get("winget_id")
         if not package_id:
             raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
@@ -507,6 +510,37 @@ def _windows_chrome() -> dict[str, str] | None:
     return None
 
 
+def _install_cc_switch_msi(plan: dict[str, Any], *, dry_run: bool) -> dict[str, Any]:
+    target = Path(plan["path"])
+    existing = windows_cc_switch.detect(target)
+    if dry_run:
+        return {**plan, **(existing or {}), "status": "planned", "verified": False}
+    if existing:
+        return {**plan, **existing, "status": "already_installed", "verified": True}
+
+    executable = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/msiexec.exe"
+    if not executable.is_file():
+        raise RuntimeError("Windows Installer (msiexec.exe) was not found.")
+    with tempfile.TemporaryDirectory(prefix="cc-switch-", dir=_cache_dir()) as staging:
+        package = Path(staging).resolve() / plan["filename"]
+        _download(plan["url"], package)
+        if sha256_file(package) != plan["sha256"]:
+            raise RuntimeError("CC Switch MSI SHA-256 verification failed.")
+        # A separate installer may have finished while the download was running.
+        existing = windows_cc_switch.detect(target)
+        if existing:
+            return {**plan, **existing, "status": "already_installed", "verified": True}
+        args = [str(package) if arg == plan["filename"] else arg for arg in plan["command"][1:]]
+        result = _run([str(executable), *args], check=False)
+        if result.returncode not in (0, 3010):
+            raise RuntimeError(f"msiexec.exe failed (exit {result.returncode}).")
+    installed = windows_cc_switch.detect(target)
+    if not installed or installed["version"] != plan["download_version"]:
+        raise RuntimeError(f"Cannot verify the installed CC Switch {plan['download_version']} executable.")
+    return {**plan, **installed, "status": "installed", "verified": True,
+            "restart_required": result.returncode == 3010}
+
+
 def _install_windows(plan: dict[str, Any]) -> dict[str, Any]:
     is_chrome = plan["winget_id"] == "Google.Chrome.EXE"
     existing = _windows_chrome() if is_chrome else None
@@ -545,6 +579,8 @@ def setup_desktop_app(
     logger = setup_logger(__name__, log_level=log_level)
     try:
         plan = plan_desktop_install(app, sudo=sudo, yes=yes)
+        if plan["method"] == "windows_msi":
+            return _install_cc_switch_msi(plan, dry_run=dry_run)
         if dry_run:
             return {**plan, "status": "planned", "verified": False}
         logger.info("Checking %s installation on %s", plan["app"], plan["platform"])
