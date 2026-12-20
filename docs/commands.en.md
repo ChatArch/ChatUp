@@ -21,7 +21,7 @@ chatup
 |-- wetype              # Install WeType (macOS only)
 |-- doubao              # Install Doubao desktop (macOS only)
 |-- uuremote            # Install UU Remote (macOS only)
-|-- cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
+|-- cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 |-- all                 # Select the complete host-supported command tree
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
@@ -54,7 +54,7 @@ chatup
 |-- cursor-agent # Configure Cursor Agent CLI auth and config files
 |-- opencode    # Configure OpenCode CLI and config files
 |-- hermes      # Install Hermes Agent and optional WebUI
-`-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
+`-- lark-cli    # Install, verify or configure lark-cli with ChatEnv
 ```
 
 ## Command Group Overview
@@ -82,7 +82,7 @@ chatup
 ## Windows Compatibility
 
 - `chatup setup` and `chatup uv` use the official PowerShell installer on Windows and print the `Scripts/Activate.ps1` activation hint.
-- `chatup nodejs` first reads `node`/`npm` from the current Windows PATH. If they are missing or too old, it downloads the official Node.js LTS portable ZIP, verifies it against the official `SHASUMS256.txt` SHA-256, and safely extracts it under `$CHATARCH_HOME/nodejs`. It does not write nvm shell init or alter system Node/PATH; npm children use the detected `node.exe` and `npm-cli.js` argv list, preserving paths with spaces, Unicode, and shell metacharacters. Global npm packages installed with the managed runtime stay in `$CHATARCH_HOME/nodejs/npm`, which is added only to the child PATH.
+- `chatup nodejs` first reads `node`/`npm` from the current Windows PATH. If they are missing or too old, it downloads the official Node.js LTS portable ZIP, verifies it against the official `SHASUMS256.txt` SHA-256, and safely extracts it under `$CHATARCH_HOME/nodejs`. It does not write nvm shell init or alter system Node/PATH; npm children use the detected `node.exe` and `npm-cli.js` argv list, preserving paths with spaces, Unicode, and shell metacharacters. Global npm packages installed with the managed runtime stay in `$CHATARCH_HOME/nodejs/npm`. ChatUp adds the managed Node and npm directories to the current process and user PATH.
 - `chatup docker` checks Docker Desktop's `docker`/`docker compose` on Windows and skips Unix group/systemd checks.
 - `chatup mysql` selects the MySQL Windows ZIP asset, `.exe` binary names, and TCP client config; `gitea`/`mysql`/`twikoo`/`nginx` `--service` flows still require user-level systemd and fail clearly on Windows.
 - `chatup cursor-agent --credential-store file-wrapper` writes `.cmd` wrappers on Windows; `chatup frp` supports Windows ZIP release assets; `zsh` and `crs` remain POSIX/Linux-only setup flows.
@@ -191,7 +191,20 @@ Installing disk tools such as `smartmontools` and `lvm2` may enable system monit
 | `chatup opencode` | Configure OpenCode CLI and config files. |
 | `chatup hermes` | Install Hermes Agent and optional Hermes WebUI; fall back to `gpt-5.6-terra` only when no model is configured. Explicit models, profiles, existing config and environment values retain precedence. |
 | `chatup cc-connect` | Install the CC Connect CLI and runtime dependencies. |
-| `chatup lark-cli` | Configure the official lark-cli and reuse ChatEnv Feishu/Lark config. |
+| `chatup lark-cli` | Install or verify the official lark-cli, or configure it with ChatEnv Feishu/Lark settings. |
+
+### Checking agent tools on Windows
+
+Windows accepts mixed case for top-level commands and command paths passed to `all --only`. Flags remain case-sensitive. Use `-i` to force prompts and `-I` to disable them.
+
+```powershell
+chatup LARK-CLI --dry-run -I
+chatup LARK-CLI --install-only -I
+```
+
+- `lark-cli --dry-run` previews the steps offline without loading credentials or running tools. `--install-only` installs or verifies the CLI. It checks `lark-cli.exe` on PATH first and uses Node.js and npm only if the executable is absent. If the active local or agent workspace already has a `config.json`, ChatUp preserves its binding and only installs or verifies the CLI unless you provide configuration arguments or `-i`.
+- With explicit `--install-only`, `claude`, `codex` and `opencode` skip loading account settings and ChatEnv credentials. Add `-I` to check an existing launcher on PATH with `--version`. A working launcher skips npm, and a failed check stops setup. Adding `--plugin` to `opencode` still reads the OpenCode configuration file and updates its plugin list.
+- `cursor-agent --install-only` runs `--version` by default and reports a failed check. Use `--no-verify` to skip verification. `hermes --install-only` looks for a launcher on PATH or under the Hermes home’s `bin` directory. An empty directory does not count as an installation.
 
 ## Full Command Selector {#all}
 
@@ -351,20 +364,34 @@ chatup cc-switch
 chatup all --only cc-switch --dry-run -I
 ```
 
-`chatup cc-switch` supports Apple Silicon and Intel Macs running macOS 12+. It downloads the pinned official [farion1231/cc-switch](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58) Universal DMG (`CC-Switch-v4.0.58-macOS.dmg`) directly, without Homebrew. Options are `--dry-run` and `--log-level DEBUG|INFO|WARNING|ERROR`. A dry run only reads local platform and target paths without network requests, subprocesses or directory writes. Unsupported operating systems, architectures or macOS versions below 12.0 fail before downloading.
+Use `chatup cc-switch --dry-run` to preview the plan offline without downloading files, starting subprocesses or writing to disk. Set verbosity with `--log-level DEBUG|INFO|WARNING|ERROR`. Linux, unsupported CPU architectures and macOS versions below 12.0 fail before downloading.
+
+**Windows x64 and ARM64**
+
+`chatup all --only CC-SWITCH --dry-run -I` shows the same offline plan, including the existing version and path if found, the MSI URL for the host architecture, the pinned SHA-256 digest and the install command.
+
+ChatUp checks the current user's installation directory recorded under `HKCU\Software\ccswitch\CC Switch`, then `%LOCALAPPDATA%\Programs\CC Switch`, `%LOCALAPPDATA%\CC Switch` and common Program Files locations. It reads the product name, company name and version from `cc-switch.exe` without running it. A valid installation is reused at its existing version. An incomplete or unverifiable installation stops the command and leaves existing files intact.
+
+Only a missing installation requires the [official 4.0.59 MSI](https://github.com/farion1231/cc-switch/releases/tag/v4.0.59). The x64 package is `CC-Switch-v4.0.59-Windows.msi` and the ARM64 package is `CC-Switch-v4.0.59-Windows-arm64.msi`. ChatUp verifies SHA-256, checks that the application is still absent, runs `msiexec.exe /i <MSI> /qn /norestart` and then verifies the installed executable and version. Exit code `3010` triggers a restart reminder. ChatUp never restarts Windows.
+
+**macOS 12+**
+
+Apple Silicon and Intel Macs use the [official 4.0.58 Universal DMG](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58) (`CC-Switch-v4.0.58-macOS.dmg`) without Homebrew.
 
 Existing `/Applications/CC Switch.app` and `~/Applications/CC Switch.app` bundles are verified and reused, including newer versions; invalid apps and broken symlinks fail closed without overwriting. Fresh installs target writable `/Applications`, falling back to `~/Applications` without `sudo`. Downloads are verified against the pinned SHA-256 (`7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536`), bundle ID `com.ccswitch.desktop`, version `4.0.58`, executable, Developer ID Team `R8UR22V2F9` signature and Apple notarization (Gatekeeper) before staged copying, atomic placement and installed-bundle readback. Failures exit nonzero, preserve existing apps, clean staging and detach the DMG.
 
-The command does not launch the app, sign in, enable local proxy or failover mode, or add CC Switch to `chatup macos` defaults. Windows and Linux currently return explicit unsupported-platform errors.
+**Both platforms**
 
-Python callers can reuse the same workflow directly:
+ChatUp does not launch CC Switch, sign in or change provider, proxy or failover settings. CC Switch is excluded from the `chatup windows` and `chatup macos` defaults.
+
+The same preview is available in Python.
 
 ```python
 from chatup.setup.desktop import plan_desktop_install, setup_desktop_app
 
-plan = plan_desktop_install("doubao")
-result = setup_desktop_app("doubao", dry_run=True)
-# Actual installation: setup_desktop_app("doubao")
+plan = plan_desktop_install("cc-switch")
+result = setup_desktop_app("cc-switch", dry_run=True)
+# To install, call setup_desktop_app("cc-switch")
 ```
 
 Plans include `app`, `platform`, `url`, `path` and verification requirements. Install results add `status` (`planned` / `already_installed` / `installed`) and `verified`, with `version` and `binary` after successful verification. Failures raise `RuntimeError` and produce a nonzero CLI exit.
@@ -485,7 +512,7 @@ chatup cursor-agent --install-only -I
 
 `chatup nodejs` reuses Node >=20/npm on PATH; otherwise it downloads an official LTS Windows ZIP, verifies SHA-256, safely extracts under effective `CHATARCH_HOME`, and updates the current user's PATH for the managed Node directory and npm prefix. It does not modify the system PATH. Direct Codex/OpenCode and other npm-backed setup commands also persist those user PATH entries; a prior `chatup nodejs` is not required. The current process prepends managed directories while preserving Python and system PATH. Runtime selection excludes candidates without runnable npm before comparing versions. Fresh terminals can read the persisted user PATH. Shared npm execution uses `node.exe + npm-cli.js` rather than directly launching `npm.cmd`; Codex, OpenCode, Claude, CC Connect, Lark CLI, Playwright, and Remotion reuse this foundation.
 
-Cursor Agent uses its official Windows PowerShell installer. Hermes uses the ChatArch fork's Windows `install.ps1`, first checking the resolved home/install targets and then installing noninteractively; no gateway or WebUI is started by default. The current official Cursor installer recreates `%LOCALAPPDATA%\\cursor-agent`. ChatUp refuses to launch it if that directory already exists, preventing deletion of existing user data; migrate and confirm it yourself before retrying. ChatUp does not read or migrate existing credentials. The native acceptance gates cover the hosted Windows test matrix, managed Node/Codex/OpenCode smoke, and a read-only Hermes path probe—not live user sign-in or model calls.
+Cursor Agent uses its official Windows PowerShell installer. The installer recreates `%LOCALAPPDATA%\cursor-agent`, so ChatUp refuses to run it if that directory already exists. Hermes uses the ChatArch fork's `install.ps1`, checks its home and install paths and installs noninteractively. It leaves the gateway and WebUI stopped by default. Windows checks cover the hosted test matrix, managed Node/Codex/OpenCode installation and a read-only Hermes path check. They exclude user sign-in and model requests.
 
 `iterm`, `wetype`, `doubao` and `macos` are macOS-only; `zsh` is POSIX-only; `crs` is currently a POSIX service path; `glance` currently ships a Linux amd64 release asset only. Windows binary/configuration support for Gitea, MySQL, Twikoo, and NGINX does not imply support for their systemd service/start operations. Discourse/Zulip Docker configuration is not Docker Desktop service acceptance. See the capability map for the per-command boundary.
 

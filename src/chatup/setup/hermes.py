@@ -336,7 +336,12 @@ def _upsert_model_config(path: Path, values: dict[str, str]) -> list[str]:
 
 
 def _hermes_installed(hermes_home: Path) -> bool:
-    return bool(shutil.which("hermes")) or hermes_home.exists()
+    if shutil.which("hermes"):
+        return True
+    if is_windows():
+        # The installer can update the user PATH without updating this process.
+        return any((hermes_home / "bin" / name).is_file() for name in ("hermes.exe", "hermes.cmd"))
+    return hermes_home.exists()
 
 
 def _run_installer(installer_path: Path, hermes_home: Path) -> None:
@@ -487,16 +492,19 @@ def setup_hermes(
     abort_if_force_without_tty(force_interactive, can_prompt, usage)
 
     hermes_home_path = Path(hermes_home or os.getenv("HERMES_HOME", str(Path.home() / ".hermes"))).expanduser()
-    installer_path = _resolve_installer(installer, update_installer)
-    click.echo(f"Hermes installer: {installer_path}")
-    click.echo(f"Installer sha256: {_sha256(installer_path)}")
     click.echo(f"Hermes home: {hermes_home_path}")
 
     installed = _hermes_installed(hermes_home_path)
+    if not installed or installer or update_installer:
+        installer_path = _resolve_installer(installer, update_installer)
+        click.echo(f"Hermes installer: {installer_path}")
+        click.echo(f"Installer sha256: {_sha256(installer_path)}")
     if installed:
-        click.echo("Hermes environment detected; skipping installer and configuring existing environment.")
+        click.echo("Hermes environment detected; skipping installer.")
     else:
         _run_installer(installer_path, hermes_home_path)
+        if is_windows() and not _hermes_installed(hermes_home_path):
+            raise click.ClickException("Hermes installer finished but no launcher was found on PATH or in the Hermes bin directory.")
 
     if install_only:
         click.echo("Hermes install-only completed.")

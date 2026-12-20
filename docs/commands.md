@@ -21,7 +21,7 @@ chatup
 |-- wetype              # 安装微信输入法（仅限 macOS）
 |-- doubao              # 安装豆包电脑版（仅限 macOS）
 |-- uuremote            # 安装 UU 远程（仅限 macOS）
-|-- cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
+|-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 |-- all                 # 复选当前系统支持的完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
@@ -54,7 +54,7 @@ chatup
 |-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
 |-- opencode    # 配置 OpenCode CLI 和配置文件
 |-- hermes      # 安装 Hermes Agent 和可选 WebUI
-`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
+`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 ```
 
 ## 命令分组速览
@@ -82,7 +82,7 @@ chatup
 ## Windows 兼容性
 
 - `chatup setup` 和 `chatup uv` 在 Windows 使用官方 PowerShell installer，并输出 `Scripts/Activate.ps1` 激活提示。
-- `chatup nodejs` 先在 Windows 的当前 PATH 中回读 `node`/`npm`；缺失或版本不足时，会从 Node.js 官方 LTS release 下载便携 ZIP，并以官方 `SHASUMS256.txt` 的 SHA-256 校验后安全解压到 `$CHATARCH_HOME/nodejs`。它不写 nvm shell init、不改系统 Node/PATH；npm 子进程通过检测到的 `node.exe` 与 `npm-cli.js` 的 argv 列表执行，可保留空格、Unicode 和 shell 元字符路径。由受管 runtime 执行的 npm 全局安装固定在 `$CHATARCH_HOME/nodejs/npm`，并仅对该子进程加入 PATH。
+- `chatup nodejs` 先在 Windows 的当前 PATH 中回读 `node`/`npm`；缺失或版本不足时，会从 Node.js 官方 LTS release 下载便携 ZIP，并以官方 `SHASUMS256.txt` 的 SHA-256 校验后安全解压到 `$CHATARCH_HOME/nodejs`。它不写 nvm shell init、不改系统 Node/PATH；npm 子进程通过检测到的 `node.exe` 与 `npm-cli.js` 的 argv 列表执行，可保留空格、Unicode 和 shell 元字符路径。由受管 runtime 执行的 npm 全局安装固定在 `$CHATARCH_HOME/nodejs/npm`。受管 Node 和 npm 目录会加入当前进程及当前用户的 PATH。
 - `chatup docker` 在 Windows 检查 Docker Desktop 提供的 `docker`/`docker compose`，跳过 Unix group 和 systemd 检查。
 - `chatup mysql` 会选择 MySQL Windows ZIP asset、`.exe` 二进制名和 TCP client config；`gitea`/`mysql`/`twikoo`/`nginx` 的 `--service` 仍依赖 user-level systemd，在 Windows 会给出明确错误。
 - `chatup cursor-agent --credential-store file-wrapper` 在 Windows 写 `.cmd` wrapper；`chatup frp` 支持 Windows ZIP release asset；`zsh` 和 `crs` 仍属于 POSIX/Linux-only setup。
@@ -191,7 +191,20 @@ ChatUp 先用 `dpkg-query` 检查已安装的包。全部已安装时跳过 APT 
 | `chatup opencode` | 配置 OpenCode CLI 和配置文件。 |
 | `chatup hermes` | 安装 Hermes Agent 和可选 Hermes WebUI；未配置模型时兜底为 `gpt-5.6-terra`，显式模型、profile、已有配置和环境值仍优先。 |
 | `chatup cc-connect` | 安装 CC Connect CLI 和运行依赖。 |
-| `chatup lark-cli` | 配置官方 lark-cli，并复用 ChatEnv 飞书配置。 |
+| `chatup lark-cli` | 安装、验证官方 lark-cli，或复用 ChatEnv 飞书配置。 |
+
+### Windows 下检查 Agent 工具
+
+Windows 下的顶层命令名及 `all --only` 的命令路径忽略大小写。选项仍区分大小写，`-i` 强制交互，`-I` 禁用交互。
+
+```powershell
+chatup LARK-CLI --dry-run -I
+chatup LARK-CLI --install-only -I
+```
+
+- `lark-cli --dry-run` 离线预览，不读取凭据或运行外部工具。`--install-only` 仅安装或验证程序，优先检查 PATH 上的 `lark-cli.exe`，找不到时才走 Node.js 和 npm。在当前本地或 Agent 工作区检测到 `config.json` 时，若未指定配置参数或 `-i`，ChatUp 只安装或检查程序，保留已有绑定。
+- 对 `claude`、`codex`、`opencode` 显式指定 `--install-only` 时，ChatUp 不加载已有账号配置或 ChatEnv 凭据，也无需提供密钥。加上 `-I` 时优先运行 PATH 中已有启动器的 `--version`。验证通过就跳过 npm，启动器损坏则报错。若为 OpenCode 同时指定 `--plugin`，ChatUp 仍会读取并更新 OpenCode 配置文件中的插件列表。
+- `cursor-agent --install-only` 默认执行 `--version` 并报告失败，可用 `--no-verify` 跳过验证。`hermes --install-only` 检查 PATH 或 Hermes 主目录下 `bin` 中的启动器。空目录不会被当作有效安装。
 
 ## 全命令复选入口 {#all}
 
@@ -351,20 +364,34 @@ chatup cc-switch
 chatup all --only cc-switch --dry-run -I
 ```
 
-`chatup cc-switch` 支持 macOS 12+ 的 Apple Silicon 与 Intel Mac，直接下载 [farion1231/cc-switch](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58) 官方发布的 `CC-Switch-v4.0.58-macOS.dmg` Universal 包，无需 Homebrew。支持 `--dry-run` 和 `--log-level DEBUG|INFO|WARNING|ERROR`；预览仅读取本机平台和目标路径，不联网、不执行进程、不写目录。非 macOS、不支持的架构或低于 macOS 12.0 在下载前直接报错。
+运行 `chatup cc-switch --dry-run` 可离线预览安装计划，不下载、不启动子进程、不写入文件。用 `--log-level DEBUG|INFO|WARNING|ERROR` 选择日志级别。Linux、不支持的 CPU 架构和低于 12.0 的 macOS 会在下载前报错。
+
+**Windows x64 / ARM64**
+
+`chatup all --only CC-SWITCH --dry-run -I` 也会显示同一份离线计划，包括已安装的版本和路径（如有）、对应架构的 MSI 地址、固定 SHA-256 和安装命令。
+
+ChatUp 先检查当前用户注册表 `HKCU\Software\ccswitch\CC Switch` 记录的安装目录，再检查 `%LOCALAPPDATA%\Programs\CC Switch`、`%LOCALAPPDATA%\CC Switch` 和 Program Files 下的常用目录。它只读检查 `cc-switch.exe` 的产品名、公司名和版本，验证通过后直接复用，保留现有版本。若发现残缺安装或无法验证的文件，命令报错并保留原文件。
+
+仅在未安装时下载 [官方 4.0.59 MSI](https://github.com/farion1231/cc-switch/releases/tag/v4.0.59)，x64 使用 `CC-Switch-v4.0.59-Windows.msi`，ARM64 使用 `CC-Switch-v4.0.59-Windows-arm64.msi`。校验 SHA-256 后，ChatUp 确认应用仍未安装，执行 `msiexec.exe /i <MSI> /qn /norestart`，再检查可执行文件和版本。返回码 `3010` 表示需要重启，ChatUp 会提示用户，不会自动重启。
+
+**macOS 12+**
+
+Apple Silicon 和 Intel Mac 直接使用 [官方 4.0.58 Universal DMG](https://github.com/farion1231/cc-switch/releases/tag/v4.0.58)（`CC-Switch-v4.0.58-macOS.dmg`），无需 Homebrew。
 
 先检查 `/Applications/CC Switch.app` 与 `~/Applications/CC Switch.app`，验证并复用已有有效安装（包括更新版本）；无效应用或断开的符号链接会报错且不覆盖。首次安装到可写的 `/Applications`，否则回退到 `~/Applications`，无需 `sudo`。下载后依次校验固定 SHA-256（`7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536`）、bundle ID `com.ccswitch.desktop`、版本 `4.0.58`、可执行文件、Developer ID Team `R8UR22V2F9` 签名与 Apple 公证（Gatekeeper），暂存复制并原子移入目标后再回读验证。失败时非零退出、保留已有应用、清理暂存并卸载镜像。
 
-命令不自动启动应用、不登录账号、不开启本地代理或故障转移，也不加入 `chatup macos` 默认集合。Windows / Linux 当前返回明确的不支持错误。
+**两个平台的共同约定**
 
-Python 调用可直接复用相同安装流程：
+命令不启动 CC Switch、不登录账号，也不更改服务商、代理或故障转移设置。`chatup windows` 和 `chatup macos` 均不默认安装 CC Switch。
+
+也可以在 Python 中预览安装计划。
 
 ```python
 from chatup.setup.desktop import plan_desktop_install, setup_desktop_app
 
-plan = plan_desktop_install("doubao")
-result = setup_desktop_app("doubao", dry_run=True)
-# 真正安装：setup_desktop_app("doubao")
+plan = plan_desktop_install("cc-switch")
+result = setup_desktop_app("cc-switch", dry_run=True)
+# 确认安装时可调用 setup_desktop_app("cc-switch")
 ```
 
 计划含 `app`、`platform`、`url`、`path` 和验证要求；安装结果另含 `status`（`planned` / `already_installed` / `installed`）与 `verified`，验证成功时包含 `version` 和 `binary`。失败抛出 `RuntimeError`，CLI 非零退出。
@@ -485,7 +512,7 @@ chatup cursor-agent --install-only -I
 
 `chatup nodejs` 检测到已有 Node >=20/npm 时复用；缺少时下载官方 LTS Windows ZIP，校验 SHA-256，安全解压至有效 `CHATARCH_HOME` 下，并把受管 Node 与 npm prefix 写入当前用户 PATH（不改系统 PATH）。直接运行 Codex/OpenCode 等 npm 工具安装命令也会完成用户 PATH 写入，不必先执行 `chatup nodejs`。现有进程仅前置受管目录，保留 Python 和系统 PATH。运行时选择先排除无法调用 npm 的候选，再比较版本；新终端可读取持久化的用户 PATH。通过共享的 `node.exe + npm-cli.js` 运行 npm，避免直接执行 `npm.cmd` 造成路径/参数错误；Codex、OpenCode、Claude、CC Connect、Lark CLI、Playwright 和 Remotion 使用此共享能力。
 
-Cursor Agent 使用其官方 Windows PowerShell 安装器，Hermes 使用 ChatArch fork 的 Windows `install.ps1`，先确认实际 home/install 目标，再非交互安装，不默认启动 gateway/WebUI。当前官方 Cursor 安装器会重建 `%LOCALAPPDATA%\\cursor-agent`；ChatUp 在该目录已存在时拒绝自动执行，避免删除既有用户数据，需先自行迁移并确认后重试。ChatUp 不读取或迁移现有认证资料。Windows 配置及 native 安装的验收限于 CI 矩阵、受管 Node/Codex/OpenCode smoke、Hermes 路径只读探针；不包含真实用户登录或模型请求。
+Cursor Agent 使用官方 Windows PowerShell 安装器。该安装器会重建 `%LOCALAPPDATA%\cursor-agent`，因此目录已存在时 ChatUp 会拒绝执行安装器，保护原有数据。Hermes 使用 ChatArch fork 的 `install.ps1`，先检查主目录和安装路径，再非交互安装，默认不启动 gateway 或 WebUI。Windows 验收覆盖 CI 矩阵、受管 Node/Codex/OpenCode 安装和 Hermes 路径只读检查，不包括用户登录或模型请求。
 
 `iterm`、`wetype`、`doubao` 和 `macos` 为 macOS-only，`zsh` 为 POSIX-only，`crs` 当前为 POSIX 服务路径；`glance` 当前只有 Linux amd64 release asset。Gitea、MySQL、Twikoo 和 NGINX 的 Windows 二进制/配置能力与 systemd service/start 分开，后者不宣称原生 Windows 可用。Discourse/Zulip 的 Docker 配置不是 Docker Desktop 服务验收。细分范围见 capability map。
 

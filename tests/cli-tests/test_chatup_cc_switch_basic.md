@@ -1,4 +1,20 @@
-# CC Switch real acceptance (no Homebrew)
+# CC Switch real acceptance
+
+## Windows
+
+1. On x64 and ARM64, check `chatup cc-switch --dry-run` and
+   `chatup all --only CC-SWITCH --dry-run -I`. Expect the matching v4.0.59
+   MSI URL, SHA-256, target and no-restart plan. Neither preview may download,
+   start processes, or create installer state.
+2. On a machine with CC Switch, verify the existing executable and version
+   without launching the app, touching account data or invoking Windows Installer.
+   Never move the app to simulate a clean host.
+3. Use fixtures or a disposable Windows VM for a fresh install. Only run
+   msiexec after a matching SHA-256, check the installed executable version,
+   then confirm a second run skips installation. Reject damaged installations
+   and preserve portable files. Leave the Windows default selection unchanged.
+
+## macOS (no Homebrew)
 
 Use an authorized Mac running macOS 12 or later without relying on Homebrew.
 Record whether `/Applications/CC Switch.app` or `~/Applications/CC Switch.app`

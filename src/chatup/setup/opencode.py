@@ -23,6 +23,7 @@ from chatup.interaction import (
 from chatup.setup.mode_prompt import resolve_install_only_mode
 from chatup.setup.nodejs import (
     ensure_nodejs_requirement,
+    reuse_windows_agent_cli,
     run_npm_command,
     should_install_global_npm_package,
 )
@@ -121,19 +122,29 @@ def _load_openai_values_from_env_ref(env_ref: str) -> dict[str, str | None]:
         _restore_openai_values(current_values)
 
 
+def _read_opencode_payload(config_path: Path) -> dict:
+    """Read the document for merging without resolving provider credentials."""
+    try:
+        payload = json.loads(config_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(f"Cannot read existing OpenCode config: {config_path}") from exc
+    if not isinstance(payload, dict):
+        raise click.ClickException(f"Expected a JSON object in {config_path}")
+    return payload
+
+
 def _load_existing_opencode_config(config_path, provider_id):
     existing: dict[str, str | None] = {
         "base_url": None,
         "api_key": None,
         "model": None,
     }
-    config_data = None
-
-    if config_path.exists():
-        try:
-            config_data = json.loads(config_path.read_text(encoding="utf-8"))
-        except Exception:
-            config_data = None
+    try:
+        config_data = _read_opencode_payload(config_path)
+    except click.ClickException:
+        config_data = None
 
     if isinstance(config_data, dict):
         model_value = config_data.get("model")
@@ -243,12 +254,13 @@ def setup_opencode(
     config_dir = resolve_opencode_home()
     config_path = config_dir / "opencode.json"
     provider_id = DEFAULT_PROVIDER_ID
-    existing, config_data = _load_existing_opencode_config(config_path, provider_id)
-    env_values, typed_env_values = split_config_sources(
-        OpenAIConfig,
-        CHATARCH_ENV_DIR,
-    )
-    env_config = _load_openai_values_from_env_ref(env_ref) if env_ref else {}
+    if install_only:
+        existing, env_values, typed_env_values, env_config = {}, {}, {}, {}
+        config_data = _read_opencode_payload(config_path) if plugin else None
+    else:
+        existing, config_data = _load_existing_opencode_config(config_path, provider_id)
+        env_values, typed_env_values = split_config_sources(OpenAIConfig, CHATARCH_ENV_DIR)
+        env_config = _load_openai_values_from_env_ref(env_ref) if env_ref else {}
     logger.info("Start opencode setup")
 
     if isinstance(base_url, str) and not base_url.strip():
@@ -280,7 +292,7 @@ def setup_opencode(
         typed_env_values.get("OPENAI_API_MODEL"),
     )
 
-    missing_required = not (base_url and api_key and model)
+    missing_required = not install_only and not (base_url and api_key and model)
     has_existing_config = any(value for value in existing.values())
     usage = (
         "Usage: chatup opencode [--base-url <value>] [--api-key <value>] "
@@ -311,11 +323,13 @@ def setup_opencode(
         logger.error("Missing required arguments and no TTY available")
         raise
 
-    ensure_nodejs_requirement(
-        interactive=interactive,
-        can_prompt=can_prompt,
-        log_level=log_level,
-    )
+    reuse = install_only and interactive is False and reuse_windows_agent_cli("opencode")
+    if not reuse:
+        ensure_nodejs_requirement(
+            interactive=interactive,
+            can_prompt=can_prompt,
+            log_level=log_level,
+        )
 
     install_only, aborted = resolve_install_only_mode(
         need_prompt=need_prompt,
@@ -326,7 +340,7 @@ def setup_opencode(
         return
 
     if install_only:
-        if should_install_global_npm_package(
+        if not reuse and should_install_global_npm_package(
             "opencode-ai",
             "OpenCode CLI",
             interactive=interactive,
@@ -344,7 +358,7 @@ def setup_opencode(
         plugin_result = None
         if plugin:
             config_payload = config_data if isinstance(config_data, dict) else {}
-            config_payload["$schema"] = "https://opencode.ai/config.json"
+            config_payload.setdefault("$schema", "https://opencode.ai/config.json")
             plugin_result = _apply_plugin_preset(config_payload, plugin, config_dir)
             _write_opencode_config(config_path, config_payload)
         click.echo("OpenCode CLI install completed.")

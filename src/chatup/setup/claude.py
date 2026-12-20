@@ -83,6 +83,7 @@ def setup_claude(
     from chatup.setup.mode_prompt import resolve_install_only_mode
     from chatup.setup.nodejs import (
         ensure_nodejs_requirement,
+        reuse_windows_agent_cli,
         run_npm_command,
         should_install_global_npm_package,
     )
@@ -91,7 +92,7 @@ def setup_claude(
 
     logger = setup_logger("setup_claude", log_level=str(log_level).upper())
     claude_dir = resolve_claude_home()
-    existing = _load_existing_claude_config(claude_dir)
+    existing = {} if install_only else _load_existing_claude_config(claude_dir)
     existing_auth = existing.get("auth_token")
     logger.info("Start claude setup")
 
@@ -103,7 +104,7 @@ def setup_claude(
         small_fast_model = None
 
     auth_token = resolve_value(auth_token, existing_auth)
-    missing_required = not auth_token
+    missing_required = not install_only and not auth_token
     has_existing_config = any(value for value in existing.values())
     usage = (
         "Usage: chatup claude [--auth-token <value>] [--base-url <value>] "
@@ -134,6 +135,8 @@ def setup_claude(
         logger.error("Missing required arguments and no TTY available")
         raise
 
+    if install_only and interactive is False and reuse_windows_agent_cli("claude"):
+        return
     ensure_nodejs_requirement(
         interactive=interactive,
         can_prompt=can_prompt,

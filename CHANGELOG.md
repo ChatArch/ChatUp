@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.35
+
+### Added
+- `chatup cc-switch` supports Windows x64 and ARM64. Preview offline directly or through `chatup all --only CC-SWITCH --dry-run -I`. ChatUp checks the registry and common install locations, reads product, company and version metadata from `cc-switch.exe` and reuses valid installations.
+- For new installs, verify the architecture-specific official 4.0.59 MSI against its pinned SHA-256, run Windows Installer silently without restarting, then verify the installed executable and version. The macOS 4.0.58 DMG and both platforms' default selections stay unchanged.
+- `chatup lark-cli` accepts `--dry-run` and `--install-only`. Windows prefers a native `lark-cli.exe` over npm. Preserve the active workspace's existing configuration unless the user supplies configuration arguments or requests interactive setup.
+
+### Fixed
+- Windows accepts mixed case in top-level commands and `all --only` paths while keeping `-i` and `-I` distinct.
+- Explicit `--install-only` for Claude, Codex and OpenCode skips account setup and needs no credentials. On Windows, `--install-only -I` verifies and reuses launchers on PATH before trying npm. OpenCode still applies an explicitly requested `--plugin` preset.
+- Cursor Agent reports failed version checks even in install-only mode. Hermes looks for a Windows launcher before skipping installation and checks again after setup.
+
 ## 0.2.34
 
 ### Added

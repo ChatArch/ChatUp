@@ -25,6 +25,7 @@ from chatup.interaction import (
 from chatup.setup.mode_prompt import resolve_install_only_mode
 from chatup.setup.nodejs import (
     ensure_nodejs_requirement,
+    reuse_windows_agent_cli,
     run_npm_command,
     should_install_global_npm_package,
 )
@@ -404,12 +405,12 @@ def setup_codex(
 ):
     _configure_logger(log_level)
     codex_dir = resolve_codex_home()
-    existing = _load_existing_codex_config(codex_dir)
-    env_values, typed_env_values = split_config_sources(
-        OpenAIConfig,
-        CHATARCH_ENV_DIR,
-    )
-    env_config = _load_openai_values_from_env_ref(env_ref) if env_ref else {}
+    if install_only:
+        existing, env_values, typed_env_values, env_config = {}, {}, {}, {}
+    else:
+        existing = _load_existing_codex_config(codex_dir)
+        env_values, typed_env_values = split_config_sources(OpenAIConfig, CHATARCH_ENV_DIR)
+        env_config = _load_openai_values_from_env_ref(env_ref) if env_ref else {}
     existing_api_key = existing.get("openai_api_key")
     logger.info("Start codex setup")
 
@@ -431,7 +432,7 @@ def setup_codex(
             env_values.get("OPENAI_API_KEY"),
             typed_env_values.get("OPENAI_API_KEY"),
         )
-    missing_required = not api_key
+    missing_required = not install_only and not api_key
     has_existing_config = any(
         value for key, value in existing.items() if key != "openai_api_key"
     ) or bool(existing.get("openai_api_key"))
@@ -461,6 +462,8 @@ def setup_codex(
         logger.error("Missing required OpenAI API key and no TTY available")
         raise
 
+    if install_only and interactive is False and reuse_windows_agent_cli("codex"):
+        return
     ensure_nodejs_requirement(
         interactive=interactive,
         can_prompt=can_prompt,

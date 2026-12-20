@@ -21,7 +21,7 @@ chatup
 |-- wetype              # 安装微信输入法（仅限 macOS）
 |-- doubao              # 安装豆包电脑版（仅限 macOS）
 |-- uuremote            # 安装 UU 远程（仅限 macOS）
-|-- cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
+|-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 |-- all                 # 按系统筛选并复选完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
@@ -54,7 +54,7 @@ chatup
 |-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
 |-- opencode    # 配置 OpenCode CLI 和配置文件
 |-- hermes      # 安装 Hermes Agent 和可选 WebUI
-`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
+`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 ```
 
 ## 能力分组
@@ -150,7 +150,7 @@ chatup crs                 # 准备本地 CRS、Redis、secret、admin SPA 和 s
 
 `chatup all` 从注册命令树列出当前系统/架构支持的全部可执行命令（Agent、工作区、服务、浏览器管理也在内），默认不勾选；无交互必须明确 `--only`，`--list` 与 `--dry-run` 无写入。原命令的必填参数和确认规则不被绕过。`chatup uuremote` 在 macOS 11+ 安装经过 SHA-256、Apple 签名和公证验证的官方 pkg，首次安装需 `--sudo`；安装包会启动客户端，但不自动登录或授权。详见[全命令入口](commands.md#all)和[UU 远程](commands.md#uuremote)。
 
-`chatup cc-switch` 在 macOS 12+（Apple Silicon / Intel）安装固定版本的官方 `CC Switch 4.0.58` Universal DMG，无需 Homebrew。支持离线 `--dry-run`，校验 SHA-256、bundle ID、Developer ID 签名与 Apple 公证并复用已有安装；不自动启动、登录、开启本地代理，也不加入 `chatup macos` 默认集合。详见 [CC Switch 安装约定](commands.md#cc-switch)。
+`chatup cc-switch` 在 Windows x64 和 ARM64 上使用官方 `4.0.59` MSI，在 macOS 12+（Apple Silicon / Intel）上使用 `4.0.58` Universal DMG。两者均支持离线预览，下载时校验 SHA-256，并复用验证通过的已有安装。可在 `chatup all` 中单独选择 CC Switch，`windows` 和 `macos` 均不默认安装。安装保留已有账号与代理设置。详见 [CC Switch 安装约定](commands.md#cc-switch)。
 
 ## Agent 工具链
 

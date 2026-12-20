@@ -148,7 +148,9 @@ chatup cc-switch --dry-run
 chatup cc-switch
 ```
 
-Install the official [CC Switch](https://github.com/farion1231/cc-switch) `4.0.58` Universal DMG on Apple Silicon or Intel Macs running macOS 12+, verifying SHA-256, Developer ID signature and Apple notarization, without Homebrew. Verified existing installations are reused. The command does not launch, sign in, enable local proxy mode or add CC Switch to `chatup macos` defaults. See the [CC Switch install contract](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#cc-switch).
+`chatup cc-switch` verifies and reuses an existing [CC Switch](https://github.com/farion1231/cc-switch) installation. For new installs, Windows x64 and ARM64 use the matching official `4.0.59` MSI. Apple Silicon and Intel Macs running macOS 12+ use the official `4.0.58` Universal DMG without Homebrew. Both platforms verify SHA-256. macOS also checks the Developer ID signature and Apple notarization.
+
+Use `--dry-run` for an offline preview. ChatUp preserves accounts and settings without launching the app or signing in. CC Switch is optional and excluded from the `chatup windows` and `chatup macos` defaults. See the [CC Switch install contract](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#cc-switch).
 
 ## Gemini CLI and Desktop
 
@@ -190,7 +192,7 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 | --- | --- |
 | Base runtime | `doctor`, `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
-| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` / `cc-switch` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
+| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` / `cc-switch` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |
 | Video projects | `remotion` |
 | Local service installers | `gitea`, `glance`, `mysql`, `nginx`, `crs` |

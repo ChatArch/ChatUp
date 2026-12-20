@@ -21,7 +21,7 @@ chatup
 |-- wetype              # Install WeType (macOS only)
 |-- doubao              # Install Doubao desktop (macOS only)
 |-- uuremote            # Install UU Remote (macOS only)
-|-- cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
+|-- cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 |-- all                 # Filter and select the complete command tree for this host
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
@@ -54,7 +54,7 @@ chatup
 |-- cursor-agent # Configure Cursor Agent CLI auth and config files
 |-- opencode    # Configure OpenCode CLI and config files
 |-- hermes      # Install Hermes Agent and optional WebUI
-`-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
+`-- lark-cli    # Install, verify or configure lark-cli with ChatEnv
 ```
 
 ## Capability Groups
@@ -146,7 +146,7 @@ Local-service commands use user-level layouts by default:
 
 `chatup all` enumerates every supported actionable registered command (including Agent/workspace, service and browser-management actions) by OS/architecture; checkboxes start unselected. Without a TTY, specify `--only`; `--list` and `--dry-run` make no changes. Original inputs and confirmations still apply. `chatup uuremote` installs a pinned official pkg on macOS 11+ after SHA-256, Apple signature and notarization checks, requiring `--sudo` for a fresh install. The vendor package launches its app, but no sign-in or permissions are automated. See [Full Selector](commands.en.md#all) and [UU Remote](commands.en.md#uuremote).
 
-`chatup cc-switch` installs the pinned official `CC Switch 4.0.58` Universal DMG on macOS 12+ (Apple Silicon / Intel) without Homebrew. It supports offline `--dry-run`, verifies SHA-256, bundle ID, Developer ID signature and Apple notarization, and reuses existing installations. It does not launch, sign in, enable local proxy mode or add CC Switch to `chatup macos` defaults. See the [CC Switch install contract](commands.en.md#cc-switch).
+`chatup cc-switch` uses the official `4.0.59` MSI on Windows x64 and ARM64 and the `4.0.58` Universal DMG on macOS 12+ (Apple Silicon or Intel). Both support offline preview, check SHA-256 on download and reuse verified installations. You can select CC Switch in `chatup all`. It stays out of the `windows` and `macos` defaults. Installation leaves accounts and proxy settings unchanged. See the [CC Switch install contract](commands.en.md#cc-switch).
 
 ## Agent Toolchains
 

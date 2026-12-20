@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ from chatup.setup.nodejs import (
     should_install_global_npm_package,
 )
 from chatup.utils.custom_logger import setup_logger
-from chatup.utils.platforming import chmod_private
+from chatup.utils.platforming import chmod_private, is_windows
 
 logger = setup_logger("setup_lark_cli")
 
@@ -52,11 +53,23 @@ def _mask_secret(value):
     return f"{value[:3]}{'*' * (len(value) - 7)}{value[-4:]}"
 
 
+def _lark_workspace() -> str:
+    """Follow lark-cli's agent workspace priority without loading credentials."""
+    if os.getenv("OPENCLAW_CLI") == "1" or any(os.getenv(name) for name in (
+        "OPENCLAW_HOME", "OPENCLAW_STATE_DIR", "OPENCLAW_CONFIG_PATH", "OPENCLAW_SERVICE_MARKER",
+        "OPENCLAW_SERVICE_VERSION", "OPENCLAW_GATEWAY_PORT", "OPENCLAW_SHELL",
+    )):
+        return "openclaw"
+    if (os.getenv("HERMES_HOME") or os.getenv("HERMES_QUIET") == "1" or os.getenv("HERMES_EXEC_ASK") == "1"
+            or "HERMES_GATEWAY_TOKEN" in os.environ or "HERMES_SESSION_KEY" in os.environ):
+        return "hermes"
+    return "lark-channel" if os.getenv("LARK_CHANNEL") == "1" else ""
+
+
 def _get_lark_cli_config_dir() -> Path:
     override = os.getenv("LARKSUITE_CLI_CONFIG_DIR")
-    if override:
-        return Path(override).expanduser()
-    return Path.home() / ".lark-cli"
+    base = Path(override).expanduser() if override else Path.home() / ".lark-cli"
+    return base / _lark_workspace() if is_windows() else base
 
 
 def _get_lark_cli_config_path() -> Path:
@@ -213,31 +226,54 @@ def _write_lark_cli_file_secret_config(
 
 
 def _run_lark_cli_command(
-    args: list[str], input_text: str | None = None
+    args: list[str], input_text: str | None = None, *, native: str | None = None
 ) -> subprocess.CompletedProcess[str]:
-    runtime = _detect_nodejs_runtime()
-    if runtime.get("source") == "nvm":
+    runtime = {} if native else _detect_nodejs_runtime()
+    if native:
+        command = [native, *args]
+    elif runtime.get("source") == "nvm":
         quoted = " ".join(shlex.quote(str(arg)) for arg in ["lark-cli", *args])
-        command = (
+        script = (
             'export NVM_DIR="$HOME/.nvm" && '
             '[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && '
             f"{quoted}"
         )
+        command = ["bash", "-c", script]
+    else:
+        launcher = managed_npm_launcher(runtime, "lark-cli")
+        executable = str(launcher) if launcher is not None else (shutil.which("lark-cli") or "lark-cli")
+        command = [executable, *args]
+    try:
         return subprocess.run(
-            ["bash", "-c", command],
+            command,
             input=input_text,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=15 if args == ["--version"] else 120,
         )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise click.ClickException("Cannot run lark-cli. Check the launcher on PATH.") from exc
 
-    launcher = managed_npm_launcher(runtime, "lark-cli")
-    command = str(launcher) if launcher is not None else (shutil.which("lark-cli") or "lark-cli")
-    return subprocess.run(
-        [command, *args],
-        input=input_text,
-        capture_output=True,
-        text=True,
-    )
+
+def _prepare_lark_cli(native, interactive, can_prompt, log_level):
+    if not native:
+        ensure_nodejs_requirement(
+            interactive=interactive, can_prompt=can_prompt, log_level=log_level,
+        )
+        if should_install_global_npm_package(
+            "@larksuite/cli", "lark-cli", interactive=interactive, can_prompt=can_prompt,
+        ):
+            logger.info("Installing lark-cli with npm")
+            result = run_npm_command(["install", "-g", "@larksuite/cli@latest"])
+            if result.returncode != 0:
+                raise click.ClickException("Failed to install lark-cli with npm.")
+    probe = _run_lark_cli_command(["--version"], native=native)
+    output = (probe.stdout or probe.stderr or "").strip()
+    version = re.search(r"(?im)^(?:lark-cli\s+(?:version\s+)?)?v?(\d+(?:\.\d+){0,3})\b", output)
+    if probe.returncode != 0 or not version or (native and not version[0].lower().startswith("lark-cli")):
+        raise click.ClickException("lark-cli --version failed. Check the launcher on PATH.")
+    click.echo(f"lark-cli version {version[1]}")
 
 
 def setup_lark_cli(
@@ -247,8 +283,32 @@ def setup_lark_cli(
     env_ref=None,
     interactive=None,
     log_level="INFO",
+    install_only=False,
+    dry_run=False,
 ):
+    native = shutil.which("lark-cli.exe") if is_windows() else None
+    preserve_existing = is_windows() and not interactive and not any((app_id, app_secret, brand, env_ref))
+    if dry_run:
+        if native:
+            click.echo(f"Would verify Windows launcher: {native}")
+        else:
+            click.echo("Would check Node.js and npm, then install @larksuite/cli if missing.")
+        if not install_only:
+            if preserve_existing:
+                click.echo("Would preserve an existing configuration or initialize a missing one with the secret on stdin.")
+            else:
+                click.echo("Would initialize lark-cli with the app secret on stdin.")
+            if _lark_workspace():
+                click.echo(f"Agent context detected: {_lark_workspace()}. Use --install-only to skip configuration.")
+        return
     _configure_logger(log_level)
+    if install_only or (preserve_existing and _get_lark_cli_config_path().is_file()):
+        mode, can_prompt, force, _, _ = resolve_interactive_mode(interactive, False)
+        abort_if_force_without_tty(force, can_prompt, "Usage: chatup lark-cli --install-only [-i|-I]")
+        _prepare_lark_cli(native, mode, can_prompt, log_level)
+        if not install_only:
+            click.echo("Existing lark-cli configuration preserved. Use -i to reconfigure.")
+        return
     config_dir = _get_lark_cli_config_dir()
     config_path = _get_lark_cli_config_path()
     existing = _load_existing_lark_cli_config(config_path)
@@ -328,12 +388,6 @@ def setup_lark_cli(
         logger.error("Missing required arguments and no TTY available")
         raise
 
-    ensure_nodejs_requirement(
-        interactive=interactive,
-        can_prompt=can_prompt,
-        log_level=log_level,
-    )
-
     if need_prompt:
         app_id = prompt_text_value("lark-cli app_id", app_id)
         if app_id == BACK_VALUE:
@@ -361,20 +415,7 @@ def setup_lark_cli(
         click.echo("Invalid brand. Expected `feishu` or `lark`.", err=True)
         raise click.Abort()
 
-    if should_install_global_npm_package(
-        "@larksuite/cli",
-        "lark-cli",
-        interactive=interactive,
-        can_prompt=can_prompt,
-    ):
-        logger.info("Installing lark-cli with npm")
-        install_result = run_npm_command(["install", "-g", "@larksuite/cli@latest"])
-        if install_result.returncode != 0:
-            logger.error("Failed to install lark-cli")
-            click.echo("Failed to install lark-cli.", err=True)
-            if install_result.stderr:
-                click.echo(install_result.stderr.strip(), err=True)
-            raise click.Abort()
+    _prepare_lark_cli(native, interactive, can_prompt, log_level)
 
     logger.info("Initializing lark-cli config")
     init_result = _run_lark_cli_command(
@@ -388,12 +429,13 @@ def setup_lark_cli(
             str(brand),
         ],
         input_text=f"{app_secret}\n",
+        native=native,
     )
     if init_result.returncode != 0:
         stderr_text = (init_result.stderr or "").strip()
         stdout_text = (init_result.stdout or "").strip()
         combined_output = "\n".join(part for part in [stderr_text, stdout_text] if part)
-        if "keychain unavailable" in combined_output:
+        if "keychain unavailable" in combined_output and not is_windows():
             logger.warning(
                 "lark-cli keychain unavailable, falling back to file secret reference"
             )
@@ -410,10 +452,10 @@ def setup_lark_cli(
         else:
             logger.error("Failed to initialize lark-cli config")
             click.echo("Failed to initialize lark-cli config.", err=True)
-            if stderr_text:
-                click.echo(stderr_text, err=True)
-            elif stdout_text:
-                click.echo(stdout_text, err=True)
+            if _lark_workspace():
+                click.echo("Agent context detected. Use --install-only or review lark-cli config bind --help.", err=True)
+            elif "keychain unavailable" in combined_output:
+                click.echo("Keychain unavailable. No plaintext fallback was written.", err=True)
             raise click.Abort()
 
     click.echo("lark-cli setup completed.")
@@ -423,8 +465,6 @@ def setup_lark_cli(
         f"ChatEnv Feishu env: {CHATARCH_ENV_DIR / FeishuConfig.get_storage_name() / '.env'}"
     )
     if env_ref:
-        click.echo(f"Reused ChatEnv Feishu config: {env_ref}")
-    else:
-        click.echo("Reused ChatEnv Feishu config: saved active Feishu config")
-    click.echo("Next step: lark-cli auth login --recommend")
+        click.echo(f"Used ChatEnv Feishu config: {env_ref}")
+    click.echo("Check the configured identity with lark-cli auth status.")
     click.echo("Optional Skills install: npx skills add larksuite/cli -y -g")
