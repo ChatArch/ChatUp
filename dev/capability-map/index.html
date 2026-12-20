@@ -644,7 +644,7 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>|-- wetype              # 安装微信输入法（仅限 macOS）
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>|-- doubao              # 安装豆包电脑版（仅限 macOS）
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>|-- uuremote            # 安装 UU 远程（仅限 macOS）
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>|-- all                 # 按系统筛选并复选完整命令树
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>|-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
@@ -677,7 +677,7 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>`-- lark-cli    # 配置官方 lark-cli，并复用 ChatEnv 飞书配置
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 </code></pre></div>
 <h2 id="_2">能力分组<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -787,7 +787,7 @@
 <p><code>chatup chatgpt</code> 在 macOS 13+ 直接下载按架构选择的 OpenAI 官方 DMG，无需 Homebrew；Windows 使用官方 Microsoft Store 精确 ID，安装含 Codex 的新版 ChatGPT 桌面应用。<code>--dry-run</code> 无副作用。macOS 校验应用身份、OpenAI 签名与公证，复用已有有效应用，并清理 ChatArch 缓存中的临时下载；Windows 回读 Store 登记。不启动应用、不登录、不改 Codex CLI 配置，也不自动安装 Linux preview。详见<a href="../commands/#chatgpt-desktop">桌面安装约定</a>。</p>
 <p><code>chatup doubao</code> 在 macOS 12+ Apple Silicon 或 Intel Mac 安装官方豆包 2.34.6，无需 Homebrew。支持无副作用的 <code>--dry-run</code>，校验签名与公证后复用已有安装；不覆盖无效应用、不启动、不登录、不授权，不加入 <code>chatup macos</code> 默认集合。详见<a href="../commands/#doubao">豆包安装约定</a>。</p>
 <p><code>chatup all</code> 从注册命令树列出当前系统/架构支持的全部可执行命令（Agent、工作区、服务、浏览器管理也在内），默认不勾选；无交互必须明确 <code>--only</code>，<code>--list</code> 与 <code>--dry-run</code> 无写入。原命令的必填参数和确认规则不被绕过。<code>chatup uuremote</code> 在 macOS 11+ 安装经过 SHA-256、Apple 签名和公证验证的官方 pkg，首次安装需 <code>--sudo</code>；安装包会启动客户端，但不自动登录或授权。详见<a href="../commands/#all">全命令入口</a>和<a href="../commands/#uuremote">UU 远程</a>。</p>
-<p><code>chatup cc-switch</code> 在 macOS 12+（Apple Silicon / Intel）安装固定版本的官方 <code>CC Switch 4.0.58</code> Universal DMG，无需 Homebrew。支持离线 <code>--dry-run</code>，校验 SHA-256、bundle ID、Developer ID 签名与 Apple 公证并复用已有安装；不自动启动、登录、开启本地代理，也不加入 <code>chatup macos</code> 默认集合。详见 <a href="../commands/#cc-switch">CC Switch 安装约定</a>。</p>
+<p><code>chatup cc-switch</code> 在 Windows x64 和 ARM64 上使用官方 <code>4.0.59</code> MSI，在 macOS 12+（Apple Silicon / Intel）上使用 <code>4.0.58</code> Universal DMG。两者均支持离线预览，下载时校验 SHA-256，并复用验证通过的已有安装。可在 <code>chatup all</code> 中单独选择 CC Switch，<code>windows</code> 和 <code>macos</code> 均不默认安装。安装保留已有账号与代理设置。详见 <a href="../commands/#cc-switch">CC Switch 安装约定</a>。</p>
 <h2 id="agent">Agent 工具链<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>chatup claude              # 配置 Claude Code CLI 和配置文件
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>chatup codex               # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）

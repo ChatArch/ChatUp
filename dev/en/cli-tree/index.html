@@ -969,7 +969,7 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── codex               # Configure Codex CLI and config files (uses CODEX_HOME when set)
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>├── cursor-agent        # Install/configure Cursor Agent CLI
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── opencode            # Install/configure OpenCode
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── lark-cli            # Configure official lark-cli with ChatEnv
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── lark-cli            # Install, verify or configure lark-cli with ChatEnv
 <a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>├── hermes              # Install Hermes Agent and optional WebUI
 <a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>├── workspace           # Initialize a ChatArch workspace
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>├── chrome              # Install regular Google Chrome for the current OS
@@ -978,7 +978,7 @@
 <a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>├── wetype              # Install WeType (macOS only)
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>├── doubao              # Install Doubao desktop (macOS only)
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>├── uuremote            # Install UU Remote (macOS only)
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>├── cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>├── cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>├── linux               # Install common Ubuntu or Debian packages with APT
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>├── macos               # Select supported macOS apps, including Blender on Apple Silicon
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>├── windows             # Install missing Windows tools with WinGet (x64 or ARM64)
@@ -1077,7 +1077,7 @@
 <h2 id="cc-switch">CC Switch<a class="headerlink" href="#cc-switch" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
 </code></pre></div>
-<p>Install the pinned official <code>4.0.58</code> Universal DMG on Apple Silicon and Intel Macs running macOS 12+, without Homebrew. Verify SHA-256, Developer ID signature and Apple notarization, and reuse existing installations. A dry run makes no network requests, subprocesses or directory writes. See the <a href="../commands/#cc-switch">CC Switch install contract</a>.</p>
+<p>Windows x64 and ARM64 use the matching <code>4.0.59</code> MSI. Apple Silicon and Intel Macs running macOS 12+ use the <code>4.0.58</code> Universal DMG without Homebrew. Both verify downloads against pinned SHA-256 digests and reuse valid installations. Preview offline with <code>chatup cc-switch --dry-run</code> or <code>chatup all --only cc-switch --dry-run -I</code>. See the <a href="../commands/#cc-switch">CC Switch install contract</a>.</p>
 <h2 id="chatgpt-desktop-app">ChatGPT Desktop App<a class="headerlink" href="#chatgpt-desktop-app" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup chatgpt
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>├── --dry-run   # Show the install plan without running it

@@ -969,7 +969,7 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>├── codex               # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>├── cursor-agent        # 安装/配置 Cursor Agent CLI
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>├── opencode            # 安装/配置 OpenCode
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── lark-cli            # 配置官方 lark-cli 与 ChatEnv
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>├── lark-cli            # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 <a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>├── hermes              # 安装 Hermes Agent 与可选 WebUI
 <a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>├── workspace           # 初始化 ChatArch workspace
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>├── chrome              # 按当前系统安装普通 Google Chrome
@@ -978,7 +978,7 @@
 <a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>├── wetype              # 安装微信输入法（仅限 macOS）
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>├── doubao              # 安装豆包电脑版（仅限 macOS）
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>├── uuremote            # 安装 UU 远程（仅限 macOS）
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>├── cc-switch           # 安装 CC Switch 官方 DMG（仅限 macOS，无需 Homebrew）
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>├── cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>├── windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
@@ -1077,7 +1077,7 @@
 <h2 id="cc-switch">CC Switch<a class="headerlink" href="#cc-switch" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup cc-switch [--dry-run] [--log-level LOG-LEVEL]
 </code></pre></div>
-<p>在 macOS 12+（Apple Silicon / Intel）安装官方固定版本 <code>4.0.58</code> Universal DMG，无需 Homebrew；校验 SHA-256、Developer ID 签名与 Apple 公证并复用已有安装。预览不联网、不执行进程、不写目录。详见 <a href="../commands/#cc-switch">CC Switch 安装约定</a>。</p>
+<p>Windows x64 和 ARM64 使用对应的 <code>4.0.59</code> MSI。macOS 12+（Apple Silicon / Intel）使用 <code>4.0.58</code> Universal DMG，无需 Homebrew。两者均使用固定 SHA-256 校验下载文件，并复用有效安装。可运行 <code>chatup cc-switch --dry-run</code> 或 <code>chatup all --only cc-switch --dry-run -I</code> 离线预览。详见 <a href="../commands/#cc-switch">CC Switch 安装约定</a>。</p>
 <h2 id="chatgpt">ChatGPT 桌面应用<a class="headerlink" href="#chatgpt" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup chatgpt
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>├── --dry-run   # 只显示安装计划，不执行
