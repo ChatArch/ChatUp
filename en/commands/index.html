@@ -442,6 +442,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Agents and Toolchains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-agent-tools-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Checking agent tools on Windows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -830,6 +845,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Agents and Toolchains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-agent-tools-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Checking agent tools on Windows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1076,7 +1106,7 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>|-- wetype              # Install WeType (macOS only)
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>|-- doubao              # Install Doubao desktop (macOS only)
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>|-- uuremote            # Install UU Remote (macOS only)
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>|-- all                 # Select the complete host-supported command tree
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>|-- linux               # Select and install common Ubuntu or Debian packages with APT
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- macos               # Select supported macOS apps, including Blender on Apple Silicon
@@ -1109,7 +1139,7 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- cursor-agent # Configure Cursor Agent CLI auth and config files
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- opencode    # Configure OpenCode CLI and config files
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- hermes      # Install Hermes Agent and optional WebUI
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>`-- lark-cli    # Configure official lark-cli with ChatEnv Feishu config
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>`-- lark-cli    # Install, verify or configure lark-cli with ChatEnv
 </code></pre></div>
 <h2 id="command-group-overview">Command Group Overview<a class="headerlink" href="#command-group-overview" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -1135,7 +1165,7 @@
 <h2 id="windows-compatibility">Windows Compatibility<a class="headerlink" href="#windows-compatibility" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>chatup setup</code> and <code>chatup uv</code> use the official PowerShell installer on Windows and print the <code>Scripts/Activate.ps1</code> activation hint.</li>
-<li><code>chatup nodejs</code> first reads <code>node</code>/<code>npm</code> from the current Windows PATH. If they are missing or too old, it downloads the official Node.js LTS portable ZIP, verifies it against the official <code>SHASUMS256.txt</code> SHA-256, and safely extracts it under <code>$CHATARCH_HOME/nodejs</code>. It does not write nvm shell init or alter system Node/PATH; npm children use the detected <code>node.exe</code> and <code>npm-cli.js</code> argv list, preserving paths with spaces, Unicode, and shell metacharacters. Global npm packages installed with the managed runtime stay in <code>$CHATARCH_HOME/nodejs/npm</code>, which is added only to the child PATH.</li>
+<li><code>chatup nodejs</code> first reads <code>node</code>/<code>npm</code> from the current Windows PATH. If they are missing or too old, it downloads the official Node.js LTS portable ZIP, verifies it against the official <code>SHASUMS256.txt</code> SHA-256, and safely extracts it under <code>$CHATARCH_HOME/nodejs</code>. It does not write nvm shell init or alter system Node/PATH; npm children use the detected <code>node.exe</code> and <code>npm-cli.js</code> argv list, preserving paths with spaces, Unicode, and shell metacharacters. Global npm packages installed with the managed runtime stay in <code>$CHATARCH_HOME/nodejs/npm</code>. ChatUp adds the managed Node and npm directories to the current process and user PATH.</li>
 <li><code>chatup docker</code> checks Docker Desktop's <code>docker</code>/<code>docker compose</code> on Windows and skips Unix group/systemd checks.</li>
 <li><code>chatup mysql</code> selects the MySQL Windows ZIP asset, <code>.exe</code> binary names, and TCP client config; <code>gitea</code>/<code>mysql</code>/<code>twikoo</code>/<code>nginx</code> <code>--service</code> flows still require user-level systemd and fail clearly on Windows.</li>
 <li><code>chatup cursor-agent --credential-store file-wrapper</code> writes <code>.cmd</code> wrappers on Windows; <code>chatup frp</code> supports Windows ZIP release assets; <code>zsh</code> and <code>crs</code> remain POSIX/Linux-only setup flows.</li>
@@ -1370,24 +1400,34 @@
 </tr>
 <tr>
 <td><code>chatup lark-cli</code></td>
-<td>Configure the official lark-cli and reuse ChatEnv Feishu/Lark config.</td>
+<td>Install or verify the official lark-cli, or configure it with ChatEnv Feishu/Lark settings.</td>
 </tr>
 </tbody>
 </table>
+<h3 id="checking-agent-tools-on-windows">Checking agent tools on Windows<a class="headerlink" href="#checking-agent-tools-on-windows" title="Permanent link">&para;</a></h3>
+<p>Windows accepts mixed case for top-level commands and command paths passed to <code>all --only</code>. Flags remain case-sensitive. Use <code>-i</code> to force prompts and <code>-I</code> to disable them.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">chatup</span> <span class="n">LARK-CLI</span> <span class="p">-</span><span class="n">-dry-run</span> <span class="n">-I</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">chatup</span> <span class="n">LARK-CLI</span> <span class="p">-</span><span class="n">-install-only</span> <span class="n">-I</span>
+</code></pre></div>
+<ul>
+<li><code>lark-cli --dry-run</code> previews the steps offline without loading credentials or running tools. <code>--install-only</code> installs or verifies the CLI. It checks <code>lark-cli.exe</code> on PATH first and uses Node.js and npm only if the executable is absent. If the active local or agent workspace already has a <code>config.json</code>, ChatUp preserves its binding and only installs or verifies the CLI unless you provide configuration arguments or <code>-i</code>.</li>
+<li>With explicit <code>--install-only</code>, <code>claude</code>, <code>codex</code> and <code>opencode</code> skip loading account settings and ChatEnv credentials. Add <code>-I</code> to check an existing launcher on PATH with <code>--version</code>. A working launcher skips npm, and a failed check stops setup. Adding <code>--plugin</code> to <code>opencode</code> still reads the OpenCode configuration file and updates its plugin list.</li>
+<li><code>cursor-agent --install-only</code> runs <code>--version</code> by default and reports a failed check. Use <code>--no-verify</code> to skip verification. <code>hermes --install-only</code> looks for a launcher on PATH or under the Hermes home’s <code>bin</code> directory. An empty directory does not count as an installation.</li>
+</ul>
 <h2 id="all">Full Command Selector<a class="headerlink" href="#all" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chatup<span class="w"> </span>all
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>chatup<span class="w"> </span>all<span class="w"> </span>--list
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>setup<span class="w"> </span>--only<span class="w"> </span>uv<span class="w"> </span>--dry-run<span class="w"> </span>-I
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>uv<span class="w"> </span>--only<span class="w"> </span>chrome<span class="w"> </span>--dry-run<span class="w"> </span>-I
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'chrome-for-testing install'</span><span class="w"> </span>-i
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatup<span class="w"> </span>all
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chatup<span class="w"> </span>all<span class="w"> </span>--list
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>setup<span class="w"> </span>--only<span class="w"> </span>uv<span class="w"> </span>--dry-run<span class="w"> </span>-I
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>uv<span class="w"> </span>--only<span class="w"> </span>chrome<span class="w"> </span>--dry-run<span class="w"> </span>-I
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'chrome-for-testing install'</span><span class="w"> </span>-i
 </code></pre></div>
 <p><code>chatup all</code> reads the registered Click command tree and filters by OS, architecture and the original command's read-only platform selectors on macOS, Windows and Linux. It offers runtimes, desktops, Agent/account tools, services, workspace setup and browser-management leaves such as <code>chrome-for-testing install</code>. Only <code>all</code> itself and non-actionable group headings are omitted. <code>--list</code> shows every supported action without a TTY or writes. Checkboxes start unselected: Space toggles, Enter runs, Ctrl-C cancels. Without a TTY, repeat <code>--only 'COMMAND PATH'</code> explicitly. Unsupported/unknown paths fail before changes. <code>--dry-run</code> shows the selected paths and the default WinGet commands for <code>windows</code> without invoking any installers.</p>
 <p>Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as <code>remove</code>/<code>gc</code> are listed, but <code>all --yes</code> does not approve deletion; use the direct command for an exact version or mandatory confirmation. Selecting both <code>setup</code> and <code>uv</code> prepares the environment once. Only Ubuntu and Debian offer <code>linux</code>, which receives both <code>--sudo</code> and <code>--yes</code> when selected. Chrome, UU Remote, Docker and Linux Computer Use also receive <code>--sudo</code>. Chrome, Snipaste and ChatGPT also receive <code>--yes</code>. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting <code>macos</code> retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.</p>
 <h2 id="windows">Windows tools<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-list</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-package</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-dry-run</span> <span class="n">-I</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="n">-i</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-app</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-yes</span> <span class="n">-I</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-list</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-package</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-dry-run</span> <span class="n">-I</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="n">-i</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-app</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-yes</span> <span class="n">-I</span>
 </code></pre></div>
 <p><code>--list</code> shows selections and WinGet IDs. <code>--dry-run</code> shows the commands that would run for missing tools. Both work offline on any platform without starting WinGet. Installation requires Windows x64 or ARM64 and <a href="https://aka.ms/getwinget">WinGet</a>.</p>
 <ul>
@@ -1398,13 +1438,13 @@
 <p>On supported Windows hosts, <code>chatup all --only windows --dry-run -I</code> previews the WinGet commands for the three defaults. <code>all</code> forwards <code>--yes</code> to the selected <code>windows</code> action and omits <code>--sudo</code>. For a custom selection, use <code>chatup windows --app NAME</code> directly.</p>
 <h2 id="macos">macOS Apps<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h2>
 <p><code>chatup macos</code> is macOS-only. Apple Silicon offers Snipaste, iTerm2, Google Chrome and Blender, all selected by default; Intel retains the first three apps.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatup<span class="w"> </span>macos
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>snipaste
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>iterm<span class="w"> </span>--app<span class="w"> </span>chrome
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>blender
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>chatup<span class="w"> </span>macos<span class="w"> </span>-I
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--dry-run
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>chatup<span class="w"> </span>macos<span class="w"> </span>-i<span class="w"> </span>--dry-run
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>macos
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>snipaste
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>iterm<span class="w"> </span>--app<span class="w"> </span>chrome
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--app<span class="w"> </span>blender
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>chatup<span class="w"> </span>macos<span class="w"> </span>-I
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>chatup<span class="w"> </span>macos<span class="w"> </span>--dry-run
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>chatup<span class="w"> </span>macos<span class="w"> </span>-i<span class="w"> </span>--dry-run
 </code></pre></div>
 <table>
 <thead>
@@ -1445,13 +1485,13 @@
 <p>Apps install sequentially in selection order. An error stops subsequent installations; earlier successes remain and are reused on the next run. Other operating systems fail before installation, even when only Chrome is selected.</p>
 <h2 id="remotion">Remotion Video Projects<a class="headerlink" href="#remotion" title="Permanent link">&para;</a></h2>
 <p><code>chatup remotion PROJECT_DIR</code> creates a Remotion 4.0.530 / React 19.1.0 project with a complete npm lockfile and a renderable 3-second 720p example. Existing Node.js &gt;=18.12 and npm &gt;=9 are checked before installation; the system runtime is not replaced.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>--dry-run<span class="w"> </span>-I
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>-I
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>-I<span class="w">  </span><span class="c1"># Verify the existing project and preserve source edits</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>--browser-executable<span class="w"> </span>/path/to/chrome<span class="w"> </span>-I
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nb">cd</span><span class="w"> </span>my-video
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>npm<span class="w"> </span>run<span class="w"> </span>studio
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>npm<span class="w"> </span>run<span class="w"> </span>render<span class="w"> </span>--<span class="w"> </span>--browser-executable<span class="o">=</span><span class="s1">'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>--dry-run<span class="w"> </span>-I
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>-I
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>-I<span class="w">  </span><span class="c1"># Verify the existing project and preserve source edits</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>chatup<span class="w"> </span>remotion<span class="w"> </span>./my-video<span class="w"> </span>--browser-executable<span class="w"> </span>/path/to/chrome<span class="w"> </span>-I
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nb">cd</span><span class="w"> </span>my-video
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>npm<span class="w"> </span>run<span class="w"> </span>studio
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>npm<span class="w"> </span>run<span class="w"> </span>render<span class="w"> </span>--<span class="w"> </span>--browser-executable<span class="o">=</span><span class="s1">'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'</span>
 </code></pre></div>
 <p>Without a directory, a terminal prompt suggests <code>remotion-video</code> under the current directory. An explicit directory skips automatic prompting. <code>-i</code> forces the prompt; <code>-I</code> disables it. Missing input fails without a terminal or when <code>CHATARCH_AUTO_PROMPT=0</code>. <code>--dry-run</code> only previews: no Node/npm execution, network requests or directory creation. <code>--log-level</code> accepts <code>DEBUG|INFO|WARNING|ERROR</code>, defaulting to <code>INFO</code>.</p>
 <p>New projects are staged beside the target. ChatUp runs <code>npm ci --ignore-scripts --include=optional --no-audit --no-fund</code>, verifies the four direct dependency versions and then renames the project into place. Dependencies stay local and their lifecycle scripts do not run. Failures clean staging. Existing unrelated directories, files and symlink targets are rejected. The <code>.chatup-remotion.json</code> marker identifies managed projects; repeated runs verify them without reinstalling dependencies or replacing source edits. Missing or changed dependencies cause an error for the user to repair inside the project, never an automatic overwrite.</p>
@@ -1495,15 +1535,15 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chatup<span class="w"> </span>chrome
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>chatup<span class="w"> </span>snipaste
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>chatup<span class="w"> </span>iterm
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--dry-run
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>chatup<span class="w"> </span>snipaste<span class="w"> </span>--dry-run
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>chatup<span class="w"> </span>iterm<span class="w"> </span>--dry-run
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--sudo<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># Linux: allow sudo and package confirmation</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--yes<span class="w">          </span><span class="c1"># Windows: accept source and package agreements</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>chatup<span class="w"> </span>snipaste<span class="w"> </span>--yes<span class="w">        </span><span class="c1"># Windows: accept source and package agreements</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>chrome
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>chatup<span class="w"> </span>snipaste
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>chatup<span class="w"> </span>iterm
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--dry-run
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>chatup<span class="w"> </span>snipaste<span class="w"> </span>--dry-run
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>chatup<span class="w"> </span>iterm<span class="w"> </span>--dry-run
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--sudo<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># Linux: allow sudo and package confirmation</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>chatup<span class="w"> </span>chrome<span class="w"> </span>--yes<span class="w">          </span><span class="c1"># Windows: accept source and package agreements</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>chatup<span class="w"> </span>snipaste<span class="w"> </span>--yes<span class="w">        </span><span class="c1"># Windows: accept source and package agreements</span>
 </code></pre></div>
 <p>All three commands accept <code>--log-level DEBUG|INFO|WARNING|ERROR</code>. There are no required inputs or input prompts. <code>--dry-run</code> only reads local platform/paths and prints the plan, without network requests, installer processes or directory writes.</p>
 <p>macOS reuses existing apps in <code>/Applications</code> or <code>~/Applications</code>. New apps go to writable <code>/Applications</code>, falling back to <code>~/Applications</code>. Downloads are checked for bundle ID, version, executable and minimum macOS version, then copied into staging without resource forks or extended attributes, retaining quarantine information. The staged copy must pass strict, deep official Developer ID signature verification before being renamed into place. This handles Finder metadata shipped in the official Chrome DMG without changing the read-only image or weakening signature checks. Invalid existing apps cause an error and are not overwritten. Commands do not upgrade, launch, log in, or change browser/terminal defaults. Temporary downloads use <code>~/.chatarch/cache/desktop</code> (respecting <code>CHATARCH_HOME</code>); staging is cleaned and DMGs detached afterward.</p>
@@ -1511,46 +1551,53 @@
 <p>Desktop installers do not write CFT/ChromeDriver/Playwright metadata, browser profiles or cookies. Automation artifacts retain their independent backends.</p>
 <p>Sources: <a href="https://www.google.com/chrome/">Google Chrome</a>, <a href="https://www.snipaste.com/">Snipaste</a>, <a href="https://iterm2.com/downloads.html">iTerm2 downloads</a>.</p>
 <h2 id="wetype">WeType<a class="headerlink" href="#wetype" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>chatup<span class="w"> </span>wetype<span class="w"> </span>--dry-run
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>chatup<span class="w"> </span>wetype
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup<span class="w"> </span>wetype<span class="w"> </span>--dry-run
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>chatup<span class="w"> </span>wetype
 </code></pre></div>
 <p><code>chatup wetype</code> supports Intel and Apple Silicon macOS. It uses the official universal 3.0.0 (build 670) ZIP advertised by the <a href="https://z.weixin.qq.com/">WeType website</a> through its <a href="https://download.weread.qq.com/app/wxkb/mac/3.0.0/install_info_3.0.0_670.json">InstallInfo manifest</a>, without Homebrew. Options are <code>--dry-run</code> and <code>--log-level DEBUG|INFO|WARNING|ERROR</code>. A dry run performs no network requests, subprocesses or filesystem writes.</p>
 <p>Existing <code>/Library/Input Methods/WeType.app</code> or <code>~/Library/Input Methods/WeType.app</code> bundles are verified and reused, including newer versions. Fresh installs use the writable system Input Methods directory or fall back to the user's directory, without sudo. Before staged copying and atomic placement, verify bundle ID <code>com.tencent.inputmethod.wetype</code>, version, executable, minimum macOS, Tencent Developer ID Team <code>88L2Q4487U</code>, and Gatekeeper notarization. Invalid existing bundles are never overwritten. Temporary downloads follow <code>CHATARCH_HOME</code> and are cleaned after success or failure.</p>
 <p>Add WeType under System Settings &gt; Keyboard &gt; Text Input &gt; Edit &gt; + (Chinese, Simplified); log out and back in if it is not listed. Default voice shortcuts: hold <code>Fn</code> to talk and release to finish, or <code>Fn + Space</code> for continuous input and any key to finish. Customize shortcuts in WeType Settings &gt; Voice Input and allow microphone access when prompted on first use. The command prints these instructions without launching the app, selecting an input source, granting permissions or changing shortcuts. It does not change the <code>chatup macos</code> default apps. Windows and Linux currently return explicit unsupported-platform errors.</p>
 <h2 id="doubao">Doubao Desktop App<a class="headerlink" href="#doubao" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup<span class="w"> </span>doubao<span class="w"> </span>--dry-run
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>chatup<span class="w"> </span>doubao
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>doubao<span class="w"> </span>--dry-run
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>chatup<span class="w"> </span>doubao
 </code></pre></div>
 <p><code>chatup doubao</code> supports Apple Silicon and Intel Macs running macOS 12+. It uses official 2.34.6 DMGs advertised by the <a href="https://www.doubao.com/download">Doubao website</a> through its <a href="https://www.doubao.com/service/settings/v3/?device_platform=web&amp;brand=doubao&amp;aid=582465">update settings API</a>. The release is pinned: <code>arm64</code> / <code>aarch64</code> use the Arm64 package and <code>x86_64</code> / <code>amd64</code> use X64, without Homebrew. Options are <code>--dry-run</code> and <code>--log-level DEBUG|INFO|WARNING|ERROR</code>. A dry run only reads local platform and paths, without network requests, subprocesses or directory writes. Unsupported systems, architectures or macOS versions fail before downloading.</p>
 <p>Existing <code>/Applications/Doubao.app</code> and <code>~/Applications/Doubao.app</code> bundles are verified and reused, including newer versions. Invalid apps and broken symlinks cause errors and are never overwritten; an invalid system app is not bypassed by installing a user copy. Fresh installs use writable <code>/Applications</code>, falling back to <code>~/Applications</code> without sudo. Bundle ID <code>com.bot.pc.doubao</code>, version, executable, minimum macOS, Developer ID Team <code>96L78H6LMH</code>, and Gatekeeper notarization are verified before staged copying and atomic placement, followed by installed-bundle readback. Download or verification failures exit nonzero, preserve existing apps, clean staging and detach the DMG. A still-mounted image retains its cache with a warning showing the path instead of recursively removing mounted contents.</p>
 <p>Temporary downloads use <code>~/.chatarch/cache/desktop</code> (respecting <code>CHATARCH_HOME</code>); native application data remains app-owned. The command does not upgrade, launch, log in, grant permissions, enable startup items or add Doubao to <code>chatup macos</code> defaults.</p>
 <h2 id="uuremote">UU Remote<a class="headerlink" href="#uuremote" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup<span class="w"> </span>uuremote<span class="w"> </span>--dry-run
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>chatup<span class="w"> </span>uuremote<span class="w"> </span>--sudo
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>chatup<span class="w"> </span>uuremote<span class="w"> </span>--dry-run
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>chatup<span class="w"> </span>uuremote<span class="w"> </span>--sudo
 </code></pre></div>
 <p>On macOS 11+ Apple Silicon/Intel, download the pinned 4.46.0 pkg from the <a href="https://uuyc.163.com/">UU website</a> through its <a href="https://api.nrd.nie.163.com/api/v1/release/dl/4?channel=gwqd">official release API</a>. Fresh installation requires explicit <code>--sudo</code> (or root): the vendor package writes <code>/Applications/UURemote.app</code>, system LaunchAgent/Daemon and a CLI link, and launches the app. A user-only application folder is not equivalent. The installer verifies the SHA-256, Apple Developer ID Installer Team <code>PU9BNSBJW7</code> and notarization before invoking the system installer, then verifies the app signature/version and Gatekeeper result. Existing valid apps are reused; orphan receipts/legacy components block destructive replacement. If the vendor updates the official download, the pinned checksum fails closed until ChatUp is updated. Signing in, granting Accessibility/Screen Recording and enabling remote control require user action.</p>
 <h2 id="cc-switch">CC Switch<a class="headerlink" href="#cc-switch" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>chatup<span class="w"> </span>cc-switch<span class="w"> </span>--dry-run
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>chatup<span class="w"> </span>cc-switch
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>cc-switch<span class="w"> </span>--dry-run<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chatup<span class="w"> </span>cc-switch<span class="w"> </span>--dry-run
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>chatup<span class="w"> </span>cc-switch
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span>cc-switch<span class="w"> </span>--dry-run<span class="w"> </span>-I
 </code></pre></div>
-<p><code>chatup cc-switch</code> supports Apple Silicon and Intel Macs running macOS 12+. It downloads the pinned official <a href="https://github.com/farion1231/cc-switch/releases/tag/v4.0.58">farion1231/cc-switch</a> Universal DMG (<code>CC-Switch-v4.0.58-macOS.dmg</code>) directly, without Homebrew. Options are <code>--dry-run</code> and <code>--log-level DEBUG|INFO|WARNING|ERROR</code>. A dry run only reads local platform and target paths without network requests, subprocesses or directory writes. Unsupported operating systems, architectures or macOS versions below 12.0 fail before downloading.</p>
+<p>Use <code>chatup cc-switch --dry-run</code> to preview the plan offline without downloading files, starting subprocesses or writing to disk. Set verbosity with <code>--log-level DEBUG|INFO|WARNING|ERROR</code>. Linux, unsupported CPU architectures and macOS versions below 12.0 fail before downloading.</p>
+<p><strong>Windows x64 and ARM64</strong></p>
+<p><code>chatup all --only CC-SWITCH --dry-run -I</code> shows the same offline plan, including the existing version and path if found, the MSI URL for the host architecture, the pinned SHA-256 digest and the install command.</p>
+<p>ChatUp checks the current user's installation directory recorded under <code>HKCU\Software\ccswitch\CC Switch</code>, then <code>%LOCALAPPDATA%\Programs\CC Switch</code>, <code>%LOCALAPPDATA%\CC Switch</code> and common Program Files locations. It reads the product name, company name and version from <code>cc-switch.exe</code> without running it. A valid installation is reused at its existing version. An incomplete or unverifiable installation stops the command and leaves existing files intact.</p>
+<p>Only a missing installation requires the <a href="https://github.com/farion1231/cc-switch/releases/tag/v4.0.59">official 4.0.59 MSI</a>. The x64 package is <code>CC-Switch-v4.0.59-Windows.msi</code> and the ARM64 package is <code>CC-Switch-v4.0.59-Windows-arm64.msi</code>. ChatUp verifies SHA-256, checks that the application is still absent, runs <code>msiexec.exe /i &lt;MSI&gt; /qn /norestart</code> and then verifies the installed executable and version. Exit code <code>3010</code> triggers a restart reminder. ChatUp never restarts Windows.</p>
+<p><strong>macOS 12+</strong></p>
+<p>Apple Silicon and Intel Macs use the <a href="https://github.com/farion1231/cc-switch/releases/tag/v4.0.58">official 4.0.58 Universal DMG</a> (<code>CC-Switch-v4.0.58-macOS.dmg</code>) without Homebrew.</p>
 <p>Existing <code>/Applications/CC Switch.app</code> and <code>~/Applications/CC Switch.app</code> bundles are verified and reused, including newer versions; invalid apps and broken symlinks fail closed without overwriting. Fresh installs target writable <code>/Applications</code>, falling back to <code>~/Applications</code> without <code>sudo</code>. Downloads are verified against the pinned SHA-256 (<code>7675b661c2d4d519ae762e3b070e3dedb71b367172eb8d2b571365ff42b4b536</code>), bundle ID <code>com.ccswitch.desktop</code>, version <code>4.0.58</code>, executable, Developer ID Team <code>R8UR22V2F9</code> signature and Apple notarization (Gatekeeper) before staged copying, atomic placement and installed-bundle readback. Failures exit nonzero, preserve existing apps, clean staging and detach the DMG.</p>
-<p>The command does not launch the app, sign in, enable local proxy or failover mode, or add CC Switch to <code>chatup macos</code> defaults. Windows and Linux currently return explicit unsupported-platform errors.</p>
-<p>Python callers can reuse the same workflow directly:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.desktop</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_desktop_install</span><span class="p">,</span> <span class="n">setup_desktop_app</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_desktop_install</span><span class="p">(</span><span class="s2">"doubao"</span><span class="p">)</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_desktop_app</span><span class="p">(</span><span class="s2">"doubao"</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Actual installation: setup_desktop_app("doubao")</span>
+<p><strong>Both platforms</strong></p>
+<p>ChatUp does not launch CC Switch, sign in or change provider, proxy or failover settings. CC Switch is excluded from the <code>chatup windows</code> and <code>chatup macos</code> defaults.</p>
+<p>The same preview is available in Python.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.desktop</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_desktop_install</span><span class="p">,</span> <span class="n">setup_desktop_app</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_desktop_install</span><span class="p">(</span><span class="s2">"cc-switch"</span><span class="p">)</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_desktop_app</span><span class="p">(</span><span class="s2">"cc-switch"</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># To install, call setup_desktop_app("cc-switch")</span>
 </code></pre></div>
 <p>Plans include <code>app</code>, <code>platform</code>, <code>url</code>, <code>path</code> and verification requirements. Install results add <code>status</code> (<code>planned</code> / <code>already_installed</code> / <code>installed</code>) and <code>verified</code>, with <code>version</code> and <code>binary</code> after successful verification. Failures raise <code>RuntimeError</code> and produce a nonzero CLI exit.</p>
 <h2 id="gemini">Gemini CLI and Desktop<a class="headerlink" href="#gemini" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli<span class="w"> </span>--dry-run
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop<span class="w"> </span>--dry-run
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli<span class="w"> </span>--dry-run
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop<span class="w"> </span>--dry-run
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
 </code></pre></div>
 <p><code>chatup gemini cli</code> installs Google's official npm package <code>@google/gemini-cli</code>, providing the <code>gemini</code> command on macOS, Linux and Windows with Node.js 20+. It uses ChatUp's shared Node/npm helpers: POSIX hosts without a suitable runtime receive <code>chatup nodejs</code> guidance; Windows can bootstrap the official portable Node under ChatArch home using the existing runtime rules. It installs the current stable package with <code>npm install -g @google/gemini-cli</code> and requires a successful <code>gemini --version</code> readback. A valid existing Gemini CLI is verified and reused without a forced upgrade. No authentication or model settings are written; complete sign-in manually on first use.</p>
 <p>Existing <code>gemini</code> launchers must also resolve to the official <code>@google/gemini-cli</code> package, including alternate npm or Homebrew prefixes. Unrecognized same-name wrappers are preserved and rejected. Success requires a callable <code>gemini</code> launcher on the selected Node runtime PATH. An installed package with a missing or unreachable launcher is preserved with repair guidance; repair a missing launcher with the suggested <code>npm install -g @google/gemini-cli</code>, or add its bin directory to PATH, then retry.</p>
@@ -1559,12 +1606,12 @@
 <p>Both leaves offer offline <code>--dry-run</code> without downloads, processes or installation-cache writes. <code>chatup all</code> lists <code>gemini cli</code> and <code>gemini desktop</code> separately according to host support. Gemini app / <code>@google/gemini-cli</code> (<code>gemini</code>) and <a href="#antigravity">Antigravity App / <code>agy</code></a> are separate products with independent installation and configuration; these commands do not share or migrate their authentication, runtime or settings.</p>
 <p>Sources: <a href="https://gemini.google/desktop/">Gemini Desktop</a>, <a href="https://geminicli.com/docs/get-started/installation/">official Gemini CLI installation</a>.</p>
 <h2 id="antigravity">Antigravity CLI and Desktop<a class="headerlink" href="#antigravity" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--dry-run
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--install-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/tools/bin"</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop<span class="w"> </span>--dry-run
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--dry-run
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--install-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/tools/bin"</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop<span class="w"> </span>--dry-run
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
 </code></pre></div>
 <p><code>chatup antigravity cli</code> installs Google's official Antigravity terminal client (<code>agy</code>) on macOS, Linux and Windows x64/arm64. It downloads and runs <code>https://antigravity.google/cli/install.sh</code> with Bash on macOS/Linux, or <code>https://antigravity.google/cli/install.ps1</code> with PowerShell on Windows. The default binary is <code>~/.local/bin/agy</code>, or <code>%LOCALAPPDATA%\agy\bin\agy.exe</code> on Windows; <code>--install-dir PATH</code> selects another directory. Temporary bootstrappers use <code>cache/antigravity/install-*/</code> under the effective ChatArch home and are cleaned after execution. Google's installer selects the current release, verifies the manifest SHA512 and configures the user's shell/PATH. The official CLI owns its own cache and update behavior. Existing target binaries are verified with <code>--version</code> and reused; invalid targets fail without replacement. A successful version readback is required after installation. Complete account sign-in and first-run interaction manually.</p>
 <p><code>chatup antigravity desktop</code> installs <strong>Antigravity App</strong>, using pinned 2.36.0 DMGs advertised by the <a href="https://antigravity.google/download">official download page</a>, rather than the separate Antigravity IDE. It supports macOS 13+: <code>arm64</code> / <code>aarch64</code> select <code>darwin-arm</code>, and <code>x86_64</code> / <code>amd64</code> select <code>darwin-x64</code>, from <code>https://storage.googleapis.com/antigravity-public/antigravity-hub/2.36.0-5596661662220288/&lt;platform&gt;/Antigravity.dmg</code>. For Windows/Linux Desktop use Google's downloads; this command rejects unsupported hosts, architectures and macOS versions before downloading. Desktop accepts <code>--log-level DEBUG|INFO|WARNING|ERROR</code>.</p>
@@ -1600,19 +1647,19 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--dry-run<span class="w">  </span><span class="c1"># Show the download/path or Store command; no network/download</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>chatup<span class="w"> </span>chatgpt<span class="w">            </span><span class="c1"># Install the desktop app</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--yes<span class="w">      </span><span class="c1"># Windows: explicitly accept Store source/package agreements</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--dry-run<span class="w">  </span><span class="c1"># Show the download/path or Store command; no network/download</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>chatup<span class="w"> </span>chatgpt<span class="w">            </span><span class="c1"># Install the desktop app</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--yes<span class="w">      </span><span class="c1"># Windows: explicitly accept Store source/package agreements</span>
 </code></pre></div>
 <p>On macOS, Apple Silicon uses <code>https://persistent.oaistatic.com/codex-app-prod/Codex.dmg</code>; Intel uses <code>https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg</code>. Download and stage the official <code>ChatGPT.app</code>, exclude resource forks/Finder metadata while retaining quarantine, then verify bundle ID <code>com.openai.codex</code>, executable, version, minimum macOS, OpenAI Developer ID Team <code>2DC432GLL2</code>, strict deep signature and Gatekeeper notarization before placement. Prefer writable <code>/Applications</code>, falling back to <code>~/Applications</code>. Verify and reuse valid existing apps, including manually installed apps and newer versions. Invalid or Classic bundles are preserved and rejected. Temporary downloads use <code>~/.chatarch/cache/desktop</code>, respecting <code>CHATARCH_HOME</code>, and are cleaned with the mounted DMG after success or failure.</p>
 <p>Windows installation is non-interactive. Use <code>--yes</code> when first-time Store agreements need acceptance; this flag does not change macOS behavior. Missing WinGet produces installation guidance. Registered Store installations are skipped, not upgraded (<code>--no-upgrade</code>).</p>
 <p>Success means the package manager installation record was read back, not that the app was launched or authenticated. Homebrew/Microsoft Store and the official app own application paths, caches and runtime data using native layouts (typically <code>/Applications/ChatGPT.app</code> on macOS), rather than ChatArch service directories. ChatUp does not write desktop login state or change Codex CLI configuration. Open ChatGPT and sign in manually after installation.</p>
 <p>Call the Python API without shelling out to the CLI:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.chatgpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_chatgpt_install</span><span class="p">,</span> <span class="n">setup_chatgpt</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_chatgpt_install</span><span class="p">()</span>  <span class="c1"># Pure plan; no package manager required</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_chatgpt</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1"># Actual installation: setup_chatgpt(yes=True)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.chatgpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_chatgpt_install</span><span class="p">,</span> <span class="n">setup_chatgpt</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_chatgpt_install</span><span class="p">()</span>  <span class="c1"># Pure plan; no package manager required</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_chatgpt</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Actual installation: setup_chatgpt(yes=True)</span>
 </code></pre></div>
 <p>Results include <code>app</code>, <code>platform</code>, <code>manager</code>, <code>status</code> (<code>planned</code> / <code>already_installed</code> / <code>installed</code>) and <code>verified</code>. macOS plans add <code>url</code>, <code>path</code>, bundle/publisher requirements and <code>method="macos"</code>; verified installs add <code>version</code> and <code>binary</code>. Windows plans retain <code>package</code>, <code>command</code> and <code>verify_command</code>. Failures/timeouts raise <code>RuntimeError</code> and produce a nonzero CLI exit. Check Store state before retrying a Windows timeout.</p>
 <p>Sources: <a href="https://chatgpt.com/download/">OpenAI downloads</a>, <a href="https://github.com/openai/codex/blob/main/codex-rs/cli/src/desktop_app/mac.rs">native Codex app installer</a>, <a href="https://learn.chatgpt.com/docs/windows/windows-app">official Windows instructions</a>.</p>
@@ -1629,19 +1676,19 @@
 <li>Verify a model channel through Codex itself, for example <code>chatup codex -e apple -I</code> followed by <code>codex exec ...</code>; direct curl success is not enough for Codex routing.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>apple<span class="w"> </span>-I
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>~/.chatarch/envs/OpenAI/.env<span class="w"> </span>-I
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>chatup<span class="w"> </span>codex<span class="w"> </span>--api-key<span class="w"> </span><span class="s2">"</span><span class="nv">$OPENAI_API_KEY</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span>https://example.invalid/openai/v1<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>apple<span class="w"> </span>-I
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>~/.chatarch/envs/OpenAI/.env<span class="w"> </span>-I
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>chatup<span class="w"> </span>codex<span class="w"> </span>--api-key<span class="w"> </span><span class="s2">"</span><span class="nv">$OPENAI_API_KEY</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span>https://example.invalid/openai/v1<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>-I
 </code></pre></div>
 <h2 id="native-windows-setup-and-boundaries">Native Windows setup and boundaries<a class="headerlink" href="#native-windows-setup-and-boundaries" title="Permanent link">&para;</a></h2>
 <p>On Windows 10/11, prepare an independent Python environment with ChatUV bootstrap first; ChatUp itself requires Python &gt;=3.10. After installing ChatUp:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">chatup</span> <span class="n">nodejs</span> <span class="n">-I</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">chatup</span> <span class="n">codex</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">chatup</span> <span class="n">opencode</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">chatup</span> <span class="n">cursor-agent</span> <span class="p">-</span><span class="n">-install-only</span> <span class="n">-I</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">chatup</span> <span class="n">nodejs</span> <span class="n">-I</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">chatup</span> <span class="n">codex</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">chatup</span> <span class="n">opencode</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">chatup</span> <span class="n">cursor-agent</span> <span class="p">-</span><span class="n">-install-only</span> <span class="n">-I</span>
 </code></pre></div>
 <p><code>chatup nodejs</code> reuses Node &gt;=20/npm on PATH; otherwise it downloads an official LTS Windows ZIP, verifies SHA-256, safely extracts under effective <code>CHATARCH_HOME</code>, and updates the current user's PATH for the managed Node directory and npm prefix. It does not modify the system PATH. Direct Codex/OpenCode and other npm-backed setup commands also persist those user PATH entries; a prior <code>chatup nodejs</code> is not required. The current process prepends managed directories while preserving Python and system PATH. Runtime selection excludes candidates without runnable npm before comparing versions. Fresh terminals can read the persisted user PATH. Shared npm execution uses <code>node.exe + npm-cli.js</code> rather than directly launching <code>npm.cmd</code>; Codex, OpenCode, Claude, CC Connect, Lark CLI, Playwright, and Remotion reuse this foundation.</p>
-<p>Cursor Agent uses its official Windows PowerShell installer. Hermes uses the ChatArch fork's Windows <code>install.ps1</code>, first checking the resolved home/install targets and then installing noninteractively; no gateway or WebUI is started by default. The current official Cursor installer recreates <code>%LOCALAPPDATA%\\cursor-agent</code>. ChatUp refuses to launch it if that directory already exists, preventing deletion of existing user data; migrate and confirm it yourself before retrying. ChatUp does not read or migrate existing credentials. The native acceptance gates cover the hosted Windows test matrix, managed Node/Codex/OpenCode smoke, and a read-only Hermes path probe—not live user sign-in or model calls.</p>
+<p>Cursor Agent uses its official Windows PowerShell installer. The installer recreates <code>%LOCALAPPDATA%\cursor-agent</code>, so ChatUp refuses to run it if that directory already exists. Hermes uses the ChatArch fork's <code>install.ps1</code>, checks its home and install paths and installs noninteractively. It leaves the gateway and WebUI stopped by default. Windows checks cover the hosted test matrix, managed Node/Codex/OpenCode installation and a read-only Hermes path check. They exclude user sign-in and model requests.</p>
 <p><code>iterm</code>, <code>wetype</code>, <code>doubao</code> and <code>macos</code> are macOS-only; <code>zsh</code> is POSIX-only; <code>crs</code> is currently a POSIX service path; <code>glance</code> currently ships a Linux amd64 release asset only. Windows binary/configuration support for Gitea, MySQL, Twikoo, and NGINX does not imply support for their systemd service/start operations. Discourse/Zulip Docker configuration is not Docker Desktop service acceptance. See the capability map for the per-command boundary.</p>
 <h2 id="cursor-agent-command-contract">Cursor Agent Command Contract<a class="headerlink" href="#cursor-agent-command-contract" title="Permanent link">&para;</a></h2>
 <p><code>chatup cursor-agent</code> targets the Cursor Agent CLI, not the Cursor IDE GUI:</p>
@@ -1658,11 +1705,11 @@
 <li>Cursor's own login/config files are written with restrictive permissions; ChatEnv <code>CursorAgent</code> profiles are left to ChatEnv's native storage mechanism, and ChatUp does not chmod profile <code>.env</code> files.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--install-only<span class="w"> </span>-I
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-json<span class="w"> </span>./auth.json<span class="w"> </span>--cli-config<span class="w"> </span>./cli-config.json<span class="w"> </span>--agent-state<span class="w"> </span>./agent-cli-state.json<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>./cursor.env<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-env<span class="w"> </span>./cursor.env<span class="w"> </span>--save-profile<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--install-only<span class="w"> </span>-I
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-json<span class="w"> </span>./auth.json<span class="w"> </span>--cli-config<span class="w"> </span>./cli-config.json<span class="w"> </span>--agent-state<span class="w"> </span>./agent-cli-state.json<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>./cursor.env<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-env<span class="w"> </span>./cursor.env<span class="w"> </span>--save-profile<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
 </code></pre></div>
 <h2 id="local-services">Local Services<a class="headerlink" href="#local-services" title="Permanent link">&para;</a></h2>
 <table>
@@ -1735,19 +1782,19 @@
 <li><code>remove</code> requires <code>--yes</code>; <code>gc</code> defaults to dry-run and apply also requires <code>--yes</code>;</li>
 <li>neither backend modifies system Chrome or creates profile/cookie/account/extension state.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>path<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>doctor<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>path<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>doctor<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
 </code></pre></div>
 <p>See <a href="../cli-tree/">CLI Tree</a> for the full subcommand tree, ChatStyle behavior, and Python contract.</p>
 <h2 id="gitea-command-contract">Gitea Command Contract<a class="headerlink" href="#gitea-command-contract" title="Permanent link">&para;</a></h2>
 <p>Bare <code>chatup glance</code> is the installer. It resolves the latest stable maintained <code>ChatArch/glance</code> release by default, or accepts a strict <code>--version chatarch-vMAJOR.MINOR.PATCH</code>. The current release matrix is Linux amd64 only and unsupported platforms fail before writes. It downloads only the matching archive, <code>SHA256SUMS</code>, and <code>BUILDINFO.txt</code>; verifies archive and BUILDINFO hashes, tag, source SHA, platform and raw binary version; then delegates safe extraction and loopback resource initialization to ChatGlance portable APIs.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>chatup<span class="w"> </span>glance
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--version<span class="w"> </span>chatarch-v0.2.1<span class="w"> </span>--runtime-home<span class="w"> </span>~/.chatarch/glance<span class="w"> </span>-I
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--dry-run
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>chatup<span class="w"> </span>glance
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--version<span class="w"> </span>chatarch-v0.2.1<span class="w"> </span>--runtime-home<span class="w"> </span>~/.chatarch/glance<span class="w"> </span>-I
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>Output includes binary/config paths and the exact native start command. Setup does not start or enable a service, create a public endpoint, or add auth fixtures/plaintext passwords. Repeated setup only reuses exact provenance and preserves config, pages, notes, data, accounts and timers. If the installed release differs or provenance cannot be verified, setup refuses replacement and directs the operator to native <code>chatglance runtime update</code>.</p>
 <p><code>chatup gitea</code> aligns with ChatTea's local Gitea layout:</p>
@@ -1760,9 +1807,9 @@
 <li>Gitea binds to <code>127.0.0.1:3000</code> by default; public or local domain entry belongs to NGINX/public-entry.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--database-backend<span class="w"> </span>mysql<span class="w"> </span>--database-host<span class="w"> </span>~/.chatarch/chatdata/instances/mysql/default/run/mysql.sock
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--database-backend<span class="w"> </span>mysql<span class="w"> </span>--database-host<span class="w"> </span>~/.chatarch/chatdata/instances/mysql/default/run/mysql.sock
 </code></pre></div>
 <h2 id="mysql-command-contract">MySQL Command Contract<a class="headerlink" href="#mysql-command-contract" title="Permanent link">&para;</a></h2>
 <p><code>chatup mysql</code> reuses the first ChatData no-sudo runtime model:</p>
@@ -1776,10 +1823,10 @@
 <li><code>--smoke</code> and <code>--database</code> require <code>--start</code> to avoid delayed failures when the service is not running.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>chatup<span class="w"> </span>mysql
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--database<span class="w"> </span>gitea
-<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/chatdata<span class="w"> </span>--name<span class="w"> </span>default<span class="w"> </span>--port<span class="w"> </span><span class="m">3307</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>chatup<span class="w"> </span>mysql
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--database<span class="w"> </span>gitea
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/chatdata<span class="w"> </span>--name<span class="w"> </span>default<span class="w"> </span>--port<span class="w"> </span><span class="m">3307</span>
 </code></pre></div>
 <h2 id="twikoo-command-contract">Twikoo Command Contract<a class="headerlink" href="#twikoo-command-contract" title="Permanent link">&para;</a></h2>
 <p><code>chatup twikoo</code> targets no-Docker, multi-instance Twikoo comment-service installs:</p>
@@ -1795,9 +1842,9 @@
 <li>Local/public domain entry remains the responsibility of NGINX/public-entry.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span><span class="w"> </span>--start<span class="w"> </span>--smoke
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/twikoo<span class="w"> </span>--name<span class="w"> </span>another-blog<span class="w"> </span>--port<span class="w"> </span><span class="m">8893</span><span class="w"> </span>--no-start
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span><span class="w"> </span>--start<span class="w"> </span>--smoke
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/twikoo<span class="w"> </span>--name<span class="w"> </span>another-blog<span class="w"> </span>--port<span class="w"> </span><span class="m">8893</span><span class="w"> </span>--no-start
 </code></pre></div>
 <h2 id="nginx-command-contract">NGINX Command Contract<a class="headerlink" href="#nginx-command-contract" title="Permanent link">&para;</a></h2>
 <p><code>chatup nginx</code> prepares user-level NGINX by default instead of changing system NGINX:</p>
@@ -1810,15 +1857,15 @@
 <li>Default listener: <code>127.0.0.1:8080</code>.</li>
 <li>By default it writes a user-level systemd service; it does not write <code>/etc/nginx</code> or reload system services.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>chatup<span class="w"> </span>nginx
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/nginx<span class="w"> </span>--binary<span class="w"> </span>/usr/sbin/nginx<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--start<span class="w"> </span>--smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>chatup<span class="w"> </span>nginx
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/nginx<span class="w"> </span>--binary<span class="w"> </span>/usr/sbin/nginx<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--start<span class="w"> </span>--smoke
 </code></pre></div>
 <p><code>chatup nginx</code> also keeps template rendering mode:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--list
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>websocket-proxy<span class="w"> </span>./ws.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>ws.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
-<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>static-root<span class="w"> </span>./site.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>site.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">ROOT_DIR</span><span class="o">=</span>/srv/site
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--list
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>websocket-proxy<span class="w"> </span>./ws.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>ws.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>static-root<span class="w"> </span>./site.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>site.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">ROOT_DIR</span><span class="o">=</span>/srv/site
 </code></pre></div>
 <h2 id="crs-command-contract">CRS Command Contract<a class="headerlink" href="#crs-command-contract" title="Permanent link">&para;</a></h2>
 <p><code>chatup crs</code> targets local development by default:</p>
@@ -1830,8 +1877,8 @@
 <li>By default it starts the service and runs a smoke check.</li>
 </ul>
 <p>Common forms:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
 </code></pre></div>
 
 
