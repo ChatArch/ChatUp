@@ -59,6 +59,15 @@ chatup linux --app git --app jq --sudo --yes -I
 
 The first two commands list packages and preview the plan on any platform. The third installs only Git and jq on Ubuntu or Debian. Run `chatup linux --sudo -i` in a terminal to edit the 27 preselected packages. Preview the 30-package profile with `chatup linux --profile quicksetup --dry-run` before including `nginx`, `openssh-server` and `network-manager`, which can affect services and networking. See the [command reference](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#linux).
 
+## Windows tools
+
+```powershell
+chatup windows --list
+chatup windows --app git --app vscode --dry-run
+```
+
+On Windows x64 or ARM64, run `chatup windows -i` to choose tools. Git, 7-Zip and Windows Terminal are preselected. After confirmation, WinGet installs missing tools only. The list and preview above work offline on any platform. See [Windows tools](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#windows).
+
 ## macOS Apps
 
 ```bash
@@ -179,7 +188,7 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 
 | Capability group | Commands |
 | --- | --- |
-| Base runtime | `doctor`, `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
+| Base runtime | `doctor`, `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
 | Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` / `cc-switch` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |

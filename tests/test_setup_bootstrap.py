@@ -14,6 +14,8 @@ def isolate_environment(monkeypatch, tmp_path):
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.setenv("CHATARCH_HOME", str(tmp_path / "custom home"))
     monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+    monkeypatch.delenv("UV_PYTHON_PREFERENCE", raising=False)
+    monkeypatch.delenv("UV_PYTHON_DOWNLOADS", raising=False)
     monkeypatch.setattr(platforming, "WINDOWS", False)
     monkeypatch.setattr(uv.subprocess, "run", lambda *a, **kw: pytest.fail("unexpected subprocess"))
 

@@ -111,6 +111,7 @@ ChatUp 是 ChatArch 的独立安装与初始化 CLI，用来把一台机器整�
 chatup --help
 chatup setup --dry-run
 chatup linux --list
+chatup windows --list
 chatup chrome-for-testing --help
 chatup chromedriver --help
 chatup playwright --help

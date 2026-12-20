@@ -48,6 +48,8 @@ chatup setup
 
 The preview only prints the plan. Running `chatup setup` uses the same installation steps as `chatup uv`.
 
+On Windows, when `UV_PYTHON_PREFERENCE` is `system` or `only-system`, or when `UV_PYTHON_DOWNLOADS=never`, `setup` and `uv` skip the explicit `uv python install` step and let `uv venv` select the interpreter according to your settings.
+
 - Install or reuse `uv`.
 - Create or reuse a virtual environment with pip in `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`).
 - Use Python 3.12 by default.
@@ -69,6 +71,15 @@ To customize the target:
 ```bash
 chatup setup --venv-path ~/.chatarch/venvs/example --python-version 3.12 --no-shell-activate --dry-run
 ```
+
+## Windows tools
+
+```powershell
+chatup windows --list
+chatup windows --app git --app vscode --dry-run
+```
+
+The second command previews Git and VS Code only. On Windows x64 or ARM64 with WinGet installed, run `chatup windows --app git --app vscode` and confirm the source and package agreements to install them. To choose from the [full catalog](commands.en.md#windows), run `chatup windows -i`.
 
 ## Install common Ubuntu or Debian packages
 

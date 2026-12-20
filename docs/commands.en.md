@@ -25,6 +25,7 @@ chatup
 |-- all                 # Select the complete host-supported command tree
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
+|-- windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 |-- remotion            # Initialize a locked local video project
 |-- chrome-for-testing # Manage Google Chrome for Testing browsers
 |-- computer-use       # Preview Linux X11 Computer Use; --sudo applies
@@ -93,6 +94,7 @@ chatup
 | `chatup doctor` | Check that ChatUp is callable. |
 | `chatup setup` | [Prepare Python](#setup) with an optional uv path and offline preview. |
 | `chatup linux` | [Install common Ubuntu or Debian packages](#linux) by profile or individual selection. |
+| `chatup windows` | [Install Windows tools with WinGet](#windows) or list and preview them offline. |
 | `chatup uv` | Install `uv` and create the ChatArch Python runtime; `--activate / --no-activate` controls existing Bash/Zsh startup updates (enabled by default). See [Quick Start](quickstart.md). |
 | `chatup nodejs` | Install default LTS Node.js with nvm on POSIX; on Windows reuse a suitable PATH runtime or bootstrap an official SHA-256-verified portable LTS ZIP under ChatArch home. |
 | `chatup docker` | Check the Docker environment and show sudo guidance when needed. |
@@ -145,6 +147,7 @@ chatup setup --uv-path uv --venv-path ~/.chatarch/venvs/example --python-version
 
 - Set the directory with `--venv` or `--venv-path` and the Python version with `--python` or `--python-version` (for example, `3.12` or `3.12.13`). A program specified with `--uv-path` must be executable, even in preview mode.
 - `--dry-run` prints the plan without running commands or writing files. A matching environment is reused. For a version mismatch, select another directory or deactivate the environment and use `-f` / `--force` to recreate it. This clears installed packages from the target environment.
+- On Windows, when `UV_PYTHON_PREFERENCE` is `system` or `only-system`, or when `UV_PYTHON_DOWNLOADS=never`, `setup` and `uv` skip the explicit `uv python install` step and let `uv venv` select the interpreter according to your settings.
 - By default ChatUp updates the activation block in existing Bash and Zsh startup files. Use `--no-activate` or `--no-shell-activate` to skip the update. Windows skips this step. See [Quick Start](quickstart.md).
 
 ## Common packages on Ubuntu and Debian {#linux}
@@ -200,9 +203,26 @@ chatup all --only uv --only chrome --dry-run -I
 chatup all --only 'chrome-for-testing install' -i
 ```
 
-`chatup all` reads the registered Click command tree and filters by OS, architecture and the original command's read-only platform selectors on macOS, Windows and Linux. It offers runtimes, desktops, Agent/account tools, services, workspace setup and browser-management leaves such as `chrome-for-testing install`. Only `all` itself and non-actionable group headings are omitted. `--list` shows every supported action without a TTY or writes. Checkboxes start unselected: Space toggles, Enter runs, Ctrl-C cancels. Without a TTY, repeat `--only 'COMMAND PATH'` explicitly. Unsupported/unknown paths fail before changes. `--dry-run` prints selected paths only; it never invokes installers, including commands lacking their own preview mode.
+`chatup all` reads the registered Click command tree and filters by OS, architecture and the original command's read-only platform selectors on macOS, Windows and Linux. It offers runtimes, desktops, Agent/account tools, services, workspace setup and browser-management leaves such as `chrome-for-testing install`. Only `all` itself and non-actionable group headings are omitted. `--list` shows every supported action without a TTY or writes. Checkboxes start unselected: Space toggles, Enter runs, Ctrl-C cancels. Without a TTY, repeat `--only 'COMMAND PATH'` explicitly. Unsupported/unknown paths fail before changes. `--dry-run` shows the selected paths and the default WinGet commands for `windows` without invoking any installers.
 
 Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as `remove`/`gc` are listed, but `all --yes` does not approve deletion; use the direct command for an exact version or mandatory confirmation. Selecting both `setup` and `uv` prepares the environment once. Only Ubuntu and Debian offer `linux`, which receives both `--sudo` and `--yes` when selected. Chrome, UU Remote, Docker and Linux Computer Use also receive `--sudo`. Chrome, Snipaste and ChatGPT also receive `--yes`. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting `macos` retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.
+
+## Windows tools {#windows}
+
+```powershell
+chatup windows --list
+chatup windows --app git --package vscode --dry-run -I
+chatup windows -i
+chatup windows --app git --app vscode --yes -I
+```
+
+`--list` shows selections and WinGet IDs. `--dry-run` shows the commands that would run for missing tools. Both work offline on any platform without starting WinGet. Installation requires Windows x64 or ARM64 and [WinGet](https://aka.ms/getwinget).
+
+- The default selection is `git`, `7zip` and `terminal`. Also available are `vscode`, `ripgrep`, `powershell`, `everything`, `powertoys` and `notepad++`. Repeat `--app` or its alias `--package` to replace the defaults. Each selected tool is processed once.
+- Use `-i` for a checklist in a terminal. Clearing the selection exits without changes. Non-interactive installs require `--yes` (`-y`) to confirm installation and accept source and package agreements.
+- ChatUp checks exact IDs in the `winget` source, skips installed tools and verifies each new installation with a second lookup. Existing tools are never upgraded.
+
+On supported Windows hosts, `chatup all --only windows --dry-run -I` previews the WinGet commands for the three defaults. `all` forwards `--yes` to the selected `windows` action and omits `--sudo`. For a custom selection, use `chatup windows --app NAME` directly.
 
 ## macOS Apps {#macos}
 

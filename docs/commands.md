@@ -25,6 +25,7 @@ chatup
 |-- all                 # 复选当前系统支持的完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
 |-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+|-- windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
 |-- computer-use       # 预览 Linux X11 Computer Use，--sudo 才应用
@@ -93,6 +94,7 @@ chatup
 | `chatup doctor` | 检查 ChatUp 是否可调用。 |
 | `chatup setup` | [准备 Python 环境](#setup)，支持指定 uv 路径及离线预览。 |
 | `chatup linux` | [安装 Ubuntu 或 Debian 常用软件](#linux)，可选择清单或单个包。 |
+| `chatup windows` | [用 WinGet 安装 Windows 工具](#windows)，可离线查看清单和安装计划。 |
 | `chatup uv` | 安装 `uv` 并创建 ChatArch Python 运行环境；`--activate / --no-activate` 控制已有 Bash/Zsh 启动配置更新，默认开启。见[快速开始](quickstart.md)。 |
 | `chatup nodejs` | POSIX 使用 nvm 安装默认 LTS Node.js；Windows 复用合格 PATH runtime，或在 ChatArch home 内 bootstrap 经官方 SHA-256 校验的便携 LTS ZIP。 |
 | `chatup docker` | 检查 Docker 环境，并在需要时给出 sudo 相关建议。 |
@@ -145,6 +147,7 @@ chatup setup --uv-path uv --venv-path ~/.chatarch/venvs/example --python-version
 
 - 用 `--venv` 或 `--venv-path` 指定环境目录，用 `--python` 或 `--python-version` 指定 Python 版本，例如 `3.12` 或 `3.12.13`。`--uv-path` 指定的程序须可执行，预览时也会检查。
 - `--dry-run` 输出计划，不执行命令或修改文件。已有环境符合版本要求时会复用。版本不匹配时可另选目录，或在退出该虚拟环境后用 `-f` / `--force` 清空并重建。重建会删除该环境中已安装的包。
+- Windows 上，若 `UV_PYTHON_PREFERENCE` 为 `system` 或 `only-system`，或 `UV_PYTHON_DOWNLOADS=never`，`setup` 和 `uv` 会跳过显式的 `uv python install`，由 `uv venv` 按配置选择解释器。
 - 默认更新已有 Bash/Zsh 启动文件的自动激活块。`--no-activate` 和 `--no-shell-activate` 都会跳过更新。Windows 跳过这一步。详见[快速开始](quickstart.md)。
 
 ## Ubuntu 和 Debian 常用软件 {#linux}
@@ -200,9 +203,26 @@ chatup all --only uv --only chrome --dry-run -I
 chatup all --only 'chrome-for-testing install' -i
 ```
 
-`chatup all` 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；命令组显示实际子命令，例如 `chrome-for-testing install`。仅 `all` 本身和不可执行的组标题不作为选项。`--list` 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：`Space` 勾选、`Enter` 运行、`Ctrl-C` 取消；空选择不写入。无 TTY 必须重复 `--only 'COMMAND PATH'` 显式指定；不支持或未注册的选项在运行前报错。`--dry-run` 对所有命令都只列出将执行的路径，不运行其内部安装器（部分原命令没有自己的 dry-run）。
+`chatup all` 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；命令组显示实际子命令，例如 `chrome-for-testing install`。仅 `all` 本身和不可执行的组标题不作为选项。`--list` 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：`Space` 勾选、`Enter` 运行、`Ctrl-C` 取消；空选择不写入。无 TTY 必须重复 `--only 'COMMAND PATH'` 显式指定；不支持或未注册的选项在运行前报错。`--dry-run` 列出将执行的命令路径，选中 `windows` 时还会显示默认工具的 WinGet 计划。预览不会调用安装器。
 
 选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。`remove`/`gc` 等管理操作会显示在树中，但 `all --yes` 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 `setup` 和 `uv` 时只准备一次环境。仅 Ubuntu 和 Debian 提供 `linux`。选中 `linux` 时会透传 `--sudo` 和 `--yes`。`--sudo` 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，`--yes` 也可传给 Chrome、Snipaste 和 ChatGPT。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 `macos` 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。
+
+## Windows 常用工具 {#windows}
+
+```powershell
+chatup windows --list
+chatup windows --app git --package vscode --dry-run -I
+chatup windows -i
+chatup windows --app git --app vscode --yes -I
+```
+
+`--list` 显示勾选状态和 WinGet 包 ID。`--dry-run` 显示工具缺失时将执行的命令。两者均可跨平台离线使用，不调用 WinGet。安装需要 Windows x64 或 ARM64 和 [WinGet](https://aka.ms/getwinget)。
+
+- 默认勾选 `git`、`7zip`、`terminal`。另可选择 `vscode`、`ripgrep`、`powershell`、`everything`、`powertoys` 和 `notepad++`。重复使用 `--app` 或其别名 `--package` 可替换默认选择，重复项仅处理一次。
+- 在终端中用 `-i` 打开复选框，清空选择后退出。非交互安装须加 `--yes`（`-y`）确认安装并接受软件源和软件包协议。
+- ChatUp 在 `winget` 源按精确 ID 查询，跳过已安装的工具，安装后再次查询验证。已有工具不会升级。
+
+在支持的 Windows 主机上，`chatup all --only windows --dry-run -I` 会列出默认三项的 WinGet 计划。`all` 会将 `--yes` 传给选中的 `windows`，不会传递 `--sudo`。如需自选工具，直接用 `chatup windows --app NAME`。
 
 ## macOS 常用应用 {#macos}
 

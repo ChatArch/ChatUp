@@ -61,6 +61,15 @@ chatup linux --app git --app jq --sudo --yes -I
 
 前两条命令可在任意平台查看清单和预览计划。第三条只在 Ubuntu 和 Debian 上安装 Git 和 jq。终端中运行 `chatup linux --sudo -i` 可更改默认勾选的 27 项。若需要包含 `nginx`、`openssh-server` 和 `network-manager` 的 30 项清单，先用 `chatup linux --profile quicksetup --dry-run` 检查可能影响服务和网络的变更。详见[命令参考](https://arch.gh.wzhecnu.cn/ChatUp/commands/#linux)。
 
+## Windows 常用工具
+
+```powershell
+chatup windows --list
+chatup windows --app git --app vscode --dry-run
+```
+
+在 Windows x64 或 ARM64 上运行 `chatup windows -i` 可勾选工具，默认选择 Git、7-Zip 和 Windows Terminal。确认后，WinGet 只安装缺失项。上面的清单和预览在任何平台都可离线查看。详见[Windows 工具](https://arch.gh.wzhecnu.cn/ChatUp/commands/#windows)。
+
 ## macOS 常用应用
 
 ```bash
@@ -181,7 +190,7 @@ chatup chatgpt --yes  # Windows 首次安装时接受 Store 协议
 
 | 能力组 | 命令 |
 | --- | --- |
-| 基础运行环境 | `doctor`、`setup`、`uv`、`linux`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
+| 基础运行环境 | `doctor`、`setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
 | 工作区脚手架 | `workspace` |
 | 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选）、`chrome`、`snipaste`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote` / `cc-switch`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`gemini desktop`（Apple Silicon macOS 15+） |
 | Linux X11 Computer Use | `computer-use`（默认只读预览，`--sudo` 应用） |

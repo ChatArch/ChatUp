@@ -51,6 +51,7 @@ chatup
 ├── cc-switch           # Install CC Switch official DMG (macOS only, no Homebrew)
 ├── linux               # Install common Ubuntu or Debian packages with APT
 ├── macos               # Select supported macOS apps, including Blender on Apple Silicon
+├── windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 ├── remotion            # Initialize a locked local video project
 ├── chrome-for-testing  # Manage Google Chrome for Testing browsers
 ├── computer-use        # Preview Linux X11 Computer Use; --sudo applies
@@ -148,6 +149,14 @@ chatup linux
 ```
 
 `chatup linux --list` and `chatup linux --dry-run` work on any platform. The default `common` profile leaves `nginx`, `openssh-server` and `network-manager` unchecked. See [installation details](commands.en.md#linux).
+
+## Windows tools
+
+```text
+chatup windows [--app NAME | --package NAME]... [--list] [--dry-run] [--yes | -y] [-i | -I]
+```
+
+`chatup windows --list` shows selections and WinGet IDs. Use `chatup windows --dry-run` offline on any platform. Windows x64 and ARM64 also support `chatup all --only windows --dry-run -I` to preview the default tools. See [installation details](commands.en.md#windows).
 
 ## macOS Apps
 

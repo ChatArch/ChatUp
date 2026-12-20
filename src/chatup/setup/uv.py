@@ -156,7 +156,7 @@ def _check_recreation_target(target: Path) -> None:
 
 def _venv_commands(
     uv_bin: str, venv_path: Path, python_version: str, force: bool
-) -> tuple[list[str], list[str]]:
+) -> tuple[list[str] | None, list[str]]:
     command = [uv_bin, "venv", "--python", python_version, "--seed"]
     if force:
         # uv's own --force would also allow deleting a non-venv directory.
@@ -164,6 +164,13 @@ def _venv_commands(
     elif venv_path.exists():
         command.append("--allow-existing")
     command.append(str(venv_path))
+    # An explicit install always targets uv-managed Python. Let uv venv resolve
+    # the requested version itself when Windows is using a system interpreter.
+    if is_windows() and (
+        os.environ.get("UV_PYTHON_PREFERENCE") in {"system", "only-system"}
+        or os.environ.get("UV_PYTHON_DOWNLOADS") == "never"
+    ):
+        return None, command
     return [uv_bin, "python", "install", python_version], command
 
 
@@ -171,10 +178,11 @@ def create_chatarch_python_env(
     uv_bin: str, venv_path: Path, python_version: str, *, force: bool = False
 ) -> None:
     install, command = _venv_commands(uv_bin, venv_path, python_version, force)
-    install_result = _run_command(install)
-    if install_result.returncode != 0:
-        message = (install_result.stderr or install_result.stdout).strip()
-        raise click.ClickException(f"Failed to install Python {python_version} via uv: {message}")
+    if install is not None:
+        install_result = _run_command(install)
+        if install_result.returncode != 0:
+            message = (install_result.stderr or install_result.stdout).strip()
+            raise click.ClickException(f"Failed to install Python {python_version} via uv: {message}")
 
     if force:
         # Downloading Python may take a while. Check again just before clearing.
@@ -269,7 +277,8 @@ def _preview_setup(
     if target.exists() and not force:
         click.echo("Would reuse a matching environment with pip. Repair only if pip is missing.")
     for command in _venv_commands(uv_bin, target, python_version, force):
-        click.echo(f"Would run: {_display_command(command)}")
+        if command is not None:
+            click.echo(f"Would run: {_display_command(command)}")
     if not shell_activate:
         click.echo("Shell auto-activation disabled.")
     elif is_windows():

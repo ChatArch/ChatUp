@@ -25,6 +25,7 @@ chatup
 |-- all                 # Filter and select the complete command tree for this host
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
 |-- macos               # Select supported macOS apps, including Blender on Apple Silicon
+|-- windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 |-- remotion            # Initialize a locked local video project
 |-- chrome-for-testing # Manage Google Chrome for Testing browsers
 |-- computer-use       # Preview/apply same-user Linux X11 Computer Use
@@ -62,7 +63,7 @@ chatup
 
 - **Base Runtime**
 
-    `setup`, `uv`, `linux`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp`, `ffmpeg`, `git-lfs`, `tmux`, `ripgrep`, and `aria2` prepare common dependencies for a new machine. `doctor` is the minimum health check.
+    `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp`, `ffmpeg`, `git-lfs`, `tmux`, `ripgrep`, and `aria2` prepare common dependencies for a new machine. `doctor` is the minimum health check.
 
 - **Linux X11 Computer Use**
 
@@ -89,6 +90,7 @@ chatup doctor              # Check that the CLI is callable
 chatup setup --dry-run     # Preview Python 3.12, pip and uv installation
 chatup uv                  # Prepare the same Python environment
 chatup linux --list        # List common Ubuntu and Debian packages
+chatup windows --list      # List Windows tools and WinGet IDs
 chatup nodejs              # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
 chatup docker              # Check Docker daemon and current-user permissions
 chatup zsh                 # Configure zsh / oh-my-zsh / plugins / aliases
@@ -99,6 +101,8 @@ chatup frp                 # Install FRP Client/Server
 ```
 
 [`chatup setup`](commands.en.md#setup) prepares Python in `$CHATARCH_HOME/venv` (default `~/.chatarch/venv`). [`chatup linux`](commands.en.md#linux) installs missing packages through APT. The default `common` profile preselects 27 packages. The `quicksetup` profile adds `nginx`, `openssh-server` and `network-manager`. Preview on any platform with `chatup linux --dry-run`.
+
+[`chatup windows`](commands.en.md#windows) installs missing tools through WinGet. Git, 7-Zip and Windows Terminal are selected by default. Preview on any platform with `chatup windows --dry-run`.
 
 These commands only prepare the dependencies ChatArch commonly needs. They are not a general-purpose OS package-management layer. On Windows, `chatup nodejs` first reads a suitable Node/npm runtime from the current PATH; otherwise it installs an official Node.js LTS portable ZIP verified against the official SHA-256 manifest under `$CHATARCH_HOME/nodejs`, and npm runs through the detected `node.exe` and `npm-cli.js` argv list. Global packages installed through that managed runtime use `$CHATARCH_HOME/nodejs/npm`, not a system npm prefix. Running `chatup nodejs` or directly setting up Codex/OpenCode and other npm tools de-duplicates and saves the managed Node and npm directories in the current-user PATH, reads them back, and prepends them to the current process without dropping its Python/system entries; it does not modify system PATH. Fresh terminals can resolve the corresponding tools directly. A suitable existing Node installation is reused instead of forcibly replaced. `chatup chrome-for-testing` exposes a machine-readable browser descriptor for extension/CDP consumers such as ChatPost; `chatup chromedriver` exposes an independent driver descriptor for WebDriver consumers. `chatup playwright` pins the Playwright package, browser revision/version, and executable path. Profiles, accounts, and cookies remain consumer-owned.
 

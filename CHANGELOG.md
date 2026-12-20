@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.34
+
+### Added
+- Select Windows software with `chatup windows` on x64 and ARM64. List nine WinGet packages, preview commands offline or choose individual tools. The default selection includes Git, 7-Zip and Windows Terminal. Existing installations are skipped and new installations verified.
+- `chatup all` offers the Windows selector on supported hosts, previews its default packages and forwards installation consent without forwarding sudo.
+
+### Fixed
+- Windows `setup` and `uv` now respect system Python preferences and disabled interpreter downloads when creating environments. Preview and execution use the same plan.
+
 ## 0.2.33
 
 ### Added
