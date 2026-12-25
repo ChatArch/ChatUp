@@ -32,6 +32,7 @@ chatup
 ├── tmux                # Install standalone tmux (macOS/Linux, no Homebrew)
 ├── ripgrep             # Install official ripgrep (rg, no Homebrew)
 ├── aria2               # Install standalone aria2c (Linux/Windows x64, no Homebrew)
+├── pwgen               # Build and install pwgen from official source (macOS/Linux, no Homebrew)
 ├── nodejs              # Install default LTS Node.js (nvm on POSIX; ChatArch portable ZIP on Windows)
 ├── setup               # Prepare Python with uv and pip, with optional preview
 ├── uv                  # Install uv and configure the ChatArch Python environment
@@ -73,9 +74,10 @@ chatup git-lfs [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--for
 chatup tmux [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 chatup ripgrep [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 chatup aria2 [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup pwgen [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 ```
 
-Tools install to `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), enforce HTTPS plus SHA-256 verification, and reuse verified existing installs unless `--force` is passed. `git-lfs` never edits `~/.gitconfig`; `tmux` supports macOS/Linux only; `aria2` uses `abcfy2/aria2-static-build` for Linux and Windows x64 (macOS fails closed because upstream provides no prebuilt macOS binary). See [Command Reference](commands.en.md#standalone-cli-tools).
+Tools install to `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), enforce HTTPS plus SHA-256 verification, and reuse verified existing installs unless `--force` is passed. `git-lfs` never edits `~/.gitconfig`; `tmux` supports macOS/Linux only; `aria2` uses `abcfy2/aria2-static-build` for Linux and Windows x64 (macOS fails closed because upstream provides no prebuilt macOS binary). `pwgen` builds the pinned official `2.08` source tarball in a staging directory (macOS/Linux only; requires a C compiler and `make`). See [Command Reference](commands.en.md#standalone-cli-tools).
 
 ## Gemini CLI and Desktop
 

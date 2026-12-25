@@ -32,6 +32,7 @@ chatup
 ├── tmux                # 安装独立 tmux（macOS/Linux，无需 Homebrew）
 ├── ripgrep             # 安装官方 ripgrep（rg，无需 Homebrew）
 ├── aria2               # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
+├── pwgen               # 从官方源码编译安装 pwgen（macOS/Linux，无需 Homebrew）
 ├── nodejs              # 安装默认 LTS Node.js（POSIX 使用 nvm，Windows 使用 ChatArch 便携 ZIP）
 ├── setup               # 用 uv 准备带 pip 的 Python 环境，支持预览
 ├── uv                  # 安装 uv 并配置 ChatArch Python 环境
@@ -73,9 +74,10 @@ chatup git-lfs [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--for
 chatup tmux [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 chatup ripgrep [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 chatup aria2 [--version latest|TAG] [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
+chatup pwgen [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 ```
 
-默认安装到 POSIX 的 `~/.local/bin`（Windows 为 `%LOCALAPPDATA%\chatup\bin`），全程 HTTPS + SHA-256 校验，并复用已通过版本检查的既有安装。`git-lfs` 不会自动改写 `~/.gitconfig`；`tmux` 仅支持 macOS/Linux；`aria2` 使用 `abcfy2/aria2-static-build` 覆盖 Linux 与 Windows x64（macOS 因上游无官方预编译包而拒绝执行）。详见 [命令参考](commands.md#standalone-cli-tools)。
+默认安装到 POSIX 的 `~/.local/bin`（Windows 为 `%LOCALAPPDATA%\chatup\bin`），全程 HTTPS + SHA-256 校验，并复用已通过版本检查的既有安装。`git-lfs` 不会自动改写 `~/.gitconfig`；`tmux` 仅支持 macOS/Linux；`aria2` 使用 `abcfy2/aria2-static-build` 覆盖 Linux 与 Windows x64（macOS 因上游无官方预编译包而拒绝执行）。`pwgen` 从固定 SHA-256 的官方 `2.08` 源码包在暂存目录编译安装（仅 macOS/Linux，需要 C 编译器与 `make`）。详见 [命令参考](commands.md#standalone-cli-tools)。
 
 ## Gemini CLI 与桌面应用
 

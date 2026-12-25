@@ -37,6 +37,7 @@ chatup
 |-- tmux        # 安装独立 tmux（macOS/Linux，无需 Homebrew）
 |-- ripgrep     # 安装官方 ripgrep（rg，无需 Homebrew）
 |-- aria2       # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
+|-- pwgen       # 从官方源码编译安装 pwgen（macOS/Linux，无需 Homebrew）
 |-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
 |-- glance      # 安装已校验的 ChatArch Glance loopback runtime
 |-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
@@ -63,7 +64,7 @@ chatup
 
 - **基础运行环境**
 
-    `setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp`、`ffmpeg`、`git-lfs`、`tmux`、`ripgrep`、`aria2` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
+    `setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp`、`ffmpeg`、`git-lfs`、`tmux`、`ripgrep`、`aria2`、`pwgen` 面向一台新机器的基础依赖准备。`doctor` 用来做最小健康检查。
 
 - **Linux X11 Computer Use**
 

@@ -49,6 +49,8 @@ def _make_tar(path: Path, files: dict[str, bytes], mode: str = "w:gz") -> str:
         ("aria2", "Linux", "x86_64", ("aria2c",)),
         ("aria2", "Linux", "aarch64", ("aria2c",)),
         ("aria2", "Windows", "AMD64", ("aria2c.exe",)),
+        ("pwgen", "Darwin", "arm64", ("pwgen",)),
+        ("pwgen", "Linux", "x86_64", ("pwgen",)),
     ],
 )
 def test_plan_cli_tool_install_supported_platforms(tool, system, machine, expected_bins, tmp_path):
@@ -66,13 +68,20 @@ def test_plan_cli_tool_install_supported_platforms(tool, system, machine, expect
         ("tmux", "Windows", "AMD64", "not Windows"),
         ("aria2", "Darwin", "arm64", "no verified unpatched prebuilt macOS binary"),
         ("aria2", "Windows", "ARM64", "x86_64 only"),
+        ("pwgen", "Windows", "AMD64", "not Windows"),
+        ("pwgen", "Darwin", "arm64", "pinned 2.08 release"),
         ("ffmpeg", "Linux", "x86_64", "latest release"),
         ("git-lfs", "FreeBSD", "amd64", "Unsupported operating system"),
         ("ripgrep", "Linux", "riscv64", "Unsupported architecture"),
     ],
 )
 def test_plan_cli_tool_install_rejects_unsupported(tool, system, machine, match):
-    kwargs = {"version": "9.1"} if tool == "ffmpeg" else {}
+    if tool == "ffmpeg":
+        kwargs = {"version": "9.1"}
+    elif tool == "pwgen" and system != "Windows":
+        kwargs = {"version": "2.07"}
+    else:
+        kwargs = {}
     with pytest.raises(ValueError, match=match):
         cli_tools.plan_cli_tool_install(tool, system=system, machine=machine, **kwargs)
 
@@ -80,8 +89,8 @@ def test_plan_cli_tool_install_rejects_unsupported(tool, system, machine, match)
 @pytest.mark.parametrize(
     "system,machine,expected",
     [
-        ("Darwin", "arm64", {"ffmpeg", "git-lfs", "tmux", "ripgrep"}),
-        ("Linux", "x86_64", {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2"}),
+        ("Darwin", "arm64", {"ffmpeg", "git-lfs", "tmux", "ripgrep", "pwgen"}),
+        ("Linux", "x86_64", {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2", "pwgen"}),
         ("Windows", "AMD64", {"ffmpeg", "git-lfs", "ripgrep", "aria2"}),
         ("Windows", "ARM64", {"ffmpeg", "git-lfs", "ripgrep"}),
     ],
@@ -93,7 +102,7 @@ def test_all_command_filters_cli_tools_by_host(monkeypatch, system, machine, exp
     found = {
         path
         for path in batch.supported_items()
-        if path in {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2"}
+        if path in {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2", "pwgen"}
     }
     assert found == expected
 
@@ -104,11 +113,13 @@ def test_dry_run_never_downloads_or_creates_dir(monkeypatch, tmp_path):
     monkeypatch.setattr(cli_tools, "_fetch_json", lambda *a, **k: pytest.fail("network call"))
     monkeypatch.setattr(cli_tools, "_download_file", lambda *a, **k: pytest.fail("download call"))
     target = tmp_path / "missing-bin"
-    for cmd in ("ffmpeg", "git-lfs", "tmux", "ripgrep"):
+    for cmd in ("ffmpeg", "git-lfs", "tmux", "ripgrep", "pwgen"):
         res = CliRunner().invoke(main, [cmd, "--dry-run", "--install-dir", str(target), "-I"])
         assert res.exit_code == 0, (cmd, res.output)
         assert "Dry run: no download or installation performed." in res.output
         assert not target.exists()
+        if cmd == "pwgen":
+            assert "Version: 2.08" in res.output
 
 
 def test_checksum_manifest_and_digest_consistency():
@@ -282,3 +293,97 @@ def test_setup_cli_tool_rejects_bad_sha256_and_preserves_existing(monkeypatch, t
 def test_validate_https_url_rejects_http():
     with pytest.raises(ValueError, match="non-HTTPS"):
         cli_tools._validate_https_url("http://example.com/tool.zip")
+
+
+def test_extract_source_tarball_validates_entries(tmp_path):
+    good = tmp_path / "good.tar.gz"
+    _make_tar(good, {"pwgen-2.08/configure": b"#!/bin/sh\n", "pwgen-2.08/pwgen.c": b"int main(){}\n"})
+    src_dir = cli_tools._extract_source_tarball(good, tmp_path / "extract-good")
+    assert src_dir.name == "pwgen-2.08"
+    assert (src_dir / "configure").is_file()
+
+    bad_traversal = tmp_path / "traversal.tar.gz"
+    _make_tar(bad_traversal, {"../escape": b"bad"})
+    with pytest.raises(ValueError, match="Unsafe path"):
+        cli_tools._extract_source_tarball(bad_traversal, tmp_path / "extract-traversal")
+
+    bad_link = tmp_path / "link.tar.gz"
+    with tarfile.open(bad_link, "w:gz") as tar:
+        info = tarfile.TarInfo(name="pwgen-2.08/evil")
+        info.type = tarfile.SYMTYPE
+        info.linkname = "/etc/passwd"
+        tar.addfile(info)
+    with pytest.raises(ValueError, match="Refusing link entry"):
+        cli_tools._extract_source_tarball(bad_link, tmp_path / "extract-link")
+
+    bad_multi = tmp_path / "multi.tar.gz"
+    _make_tar(bad_multi, {"dir-a/a": b"a", "dir-b/b": b"b"})
+    with pytest.raises(ValueError, match="single top-level directory"):
+        cli_tools._extract_source_tarball(bad_multi, tmp_path / "extract-multi")
+
+
+def test_pwgen_smoke_probe_never_echoes_secret(monkeypatch, tmp_path):
+    binary = tmp_path / "pwgen"
+    binary.write_bytes(b"bin")
+    binary.chmod(0o755)
+    sample = "A1b2C3d4E5f6G7h8"
+
+    class OkProc:
+        returncode = 0
+        stdout = f"{sample}\n"
+        stderr = ""
+
+    monkeypatch.setattr(cli_tools.subprocess, "run", lambda cmd, **kwargs: OkProc())
+    probe = cli_tools._version_probe(binary)
+    assert sample not in probe
+    assert "verified" in probe
+
+    class BadProc:
+        returncode = 0
+        stdout = "not-a-valid-token\n"
+        stderr = ""
+
+    monkeypatch.setattr(cli_tools.subprocess, "run", lambda cmd, **kwargs: BadProc())
+    with pytest.raises(ValueError, match="Unexpected smoke-test output"):
+        cli_tools._version_probe(binary)
+
+
+def test_setup_pwgen_builds_verifies_and_reuses(monkeypatch, tmp_path):
+    monkeypatch.setattr(cli_tools.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(cli_tools.platform, "machine", lambda: "arm64")
+    monkeypatch.setenv("CHATARCH_HOME", str(tmp_path / "chatarch"))
+    tarball = tmp_path / "pwgen-2.08.tar.gz"
+    sha = _make_tar(tarball, {"pwgen-2.08/configure": b"#!/bin/sh\n"})
+    monkeypatch.setattr(cli_tools, "PWGEN_SHA256", sha)
+    monkeypatch.setattr(cli_tools, "_download_file", lambda url, dest: dest.write_bytes(tarball.read_bytes()))
+    monkeypatch.setattr(cli_tools.shutil, "which", lambda name: f"/usr/bin/{name}")
+    calls = []
+    sample = "Z9y8X7w6V5u4T3s2"
+
+    class FakeProc:
+        def __init__(self, stdout=""):
+            self.returncode = 0
+            self.stdout = stdout
+            self.stderr = ""
+
+    def fake_run(cmd, cwd=None, **kwargs):
+        calls.append((cmd, cwd))
+        if cmd[0].endswith("make"):
+            (Path(cwd) / "pwgen").write_bytes(b"built-pwgen")
+            return FakeProc()
+        if str(cmd[0]).endswith("pwgen"):
+            return FakeProc(f"{sample}\n")
+        return FakeProc()
+
+    monkeypatch.setattr(cli_tools.subprocess, "run", fake_run)
+    install_dir = tmp_path / "bin"
+    first = cli_tools.setup_cli_tool("pwgen", install_dir=install_dir)
+    assert first["status"] == "installed"
+    assert first["version"] == cli_tools.PWGEN_VERSION
+    assert sample not in "\n".join(cli_tools.format_install_result(first))
+    assert any("CFLAGS=-O2 -std=gnu17" in cmd for cmd, _ in calls)
+    assert (install_dir / "pwgen").read_bytes() == b"built-pwgen"
+
+    second = cli_tools.setup_cli_tool("pwgen", install_dir=install_dir)
+    assert second["status"] == "already_installed"
+    assert sample not in "\n".join(cli_tools.format_install_result(second))

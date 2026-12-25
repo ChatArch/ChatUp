@@ -37,6 +37,7 @@ chatup
 |-- tmux        # Install standalone tmux (macOS/Linux, no Homebrew)
 |-- ripgrep     # Install official ripgrep (rg, no Homebrew)
 |-- aria2       # Install standalone aria2c (Linux/Windows x64, no Homebrew)
+|-- pwgen       # Build and install pwgen from official source (macOS/Linux, no Homebrew)
 |-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
 |-- glance      # Install a verified loopback ChatArch Glance runtime (do not start)
 |-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
@@ -108,6 +109,7 @@ chatup
 | `chatup tmux` | [Install official `tmux/tmux-builds`](#standalone-cli-tools) (macOS/Linux only). |
 | `chatup ripgrep` | [Install official `ripgrep` (`rg`)](#standalone-cli-tools). |
 | `chatup aria2` | [Install `aria2c`](#standalone-cli-tools) (community static build, Linux/Windows x64 only). |
+| `chatup pwgen` | [Build and install `pwgen` from official source](#standalone-cli-tools) (macOS/Linux only). |
 | `chatup computer-use` | Plan same-user Linux X11 Computer Use; apply only with `--sudo`. |
 
 ## Standalone CLI Tools (No Homebrew) {#standalone-cli-tools}
@@ -118,6 +120,7 @@ chatup git-lfs --dry-run
 chatup tmux --dry-run
 chatup ripgrep --dry-run
 chatup aria2 --dry-run
+chatup pwgen --dry-run
 ```
 
 | Command | Source | Supported Platforms | Verification |
@@ -127,10 +130,12 @@ chatup aria2 --dry-run
 | `chatup tmux` | Official `tmux/tmux-builds` releases | macOS/Linux (`x64`/`arm64`) | GitHub digest (`sha256`) |
 | `chatup ripgrep` | Official `BurntSushi/ripgrep` releases | macOS/Linux/Windows (`x64`/`arm64`) | `.sha256` + GitHub digest |
 | `chatup aria2` | `abcfy2/aria2-static-build` (community static build) | Linux (`x64`/`arm64`), Windows (`x64`) | GitHub digest (`sha256`) |
+| `chatup pwgen` | Official SourceForge `pwgen-2.08.tar.gz` (compiled locally) | macOS/Linux (`x64`/`arm64`) | Pinned SHA-256 (`dab03dd3...`) |
 
 - Default install dir: `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), overridable via `--install-dir`.
 - All commands support offline `--dry-run` and `-f/--force`; `git-lfs`, `tmux`, `ripgrep`, and `aria2` also accept `--version`.
 - Valid existing installations are reused; invalid targets fail closed unless `--force` is provided.
+- `pwgen` compiles the pinned official `2.08` source tarball in a staging directory using a local C compiler (`cc`/`clang`/`gcc`) and `make`; since `pwgen 2.08` has no `--version` flag, verification smoke-tests random output without echoing the password. Windows fails closed and filters `pwgen` out of `chatup all`.
 - `git-lfs` never edits `~/.gitconfig`; run `git lfs install` separately if you want global LFS filter hooks.
 - Upstream `aria2/aria2` publishes no prebuilt macOS binaries, so `chatup aria2` fails closed on macOS and is filtered out of `chatup all`.
 
