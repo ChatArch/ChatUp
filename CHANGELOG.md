@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.36
+
+### Added
+- Add `chatup pwgen` for macOS and Linux (x64/arm64) to build and install the pinned official `pwgen-2.08` source tarball into `~/.local/bin` (or `--install-dir`) without Homebrew, exposed via `chatup all` on POSIX hosts only.
+- Verify the pinned SHA-256 (`dab03dd30ad5a58e578c5581241a6e87e184a18eb2c3b2e0fffa8a9cf105c97b`), reject unsafe archive entries (traversal, symlinks/hardlinks, special files), compile with `CC` and `CFLAGS=-O2 -std=gnu17` in a staging directory, smoke-check random output without echoing the password, support offline `--dry-run` / `-f/--force`, and reuse verified existing installs (Windows fails closed).
+
 ## 0.2.35
 
 ### Added

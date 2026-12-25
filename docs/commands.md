@@ -37,6 +37,7 @@ chatup
 |-- tmux        # 安装独立 tmux（macOS/Linux，无需 Homebrew）
 |-- ripgrep     # 安装官方 ripgrep（rg，无需 Homebrew）
 |-- aria2       # 安装独立 aria2c（Linux/Windows x64，无需 Homebrew）
+|-- pwgen       # 从官方源码编译安装 pwgen（macOS/Linux，无需 Homebrew）
 |-- gitea       # 安装 ChatTea-compatible Gitea runtime/config/service
 |-- glance      # 安装已校验的 ChatArch Glance loopback runtime（不启动）
 |-- discourse   # 准备 Discourse docker 配置和 ChatEnv 管理的管理员凭据
@@ -108,6 +109,7 @@ chatup
 | `chatup tmux` | [独立安装官方 `tmux/tmux-builds`](#standalone-cli-tools)（仅 macOS/Linux）。 |
 | `chatup ripgrep` | [独立安装官方 `ripgrep`（`rg`）](#standalone-cli-tools)。 |
 | `chatup aria2` | [独立安装 `aria2c`](#standalone-cli-tools)（社区静态构建，仅 Linux/Windows x64）。 |
+| `chatup pwgen` | [从官方源码编译安装 `pwgen`](#standalone-cli-tools)（仅 macOS/Linux）。 |
 | `chatup computer-use` | 规划同用户 Linux X11 Computer Use；仅 `--sudo` 应用。 |
 
 ## 独立 CLI 工具（无 Homebrew） {#standalone-cli-tools}
@@ -118,6 +120,7 @@ chatup git-lfs --dry-run
 chatup tmux --dry-run
 chatup ripgrep --dry-run
 chatup aria2 --dry-run
+chatup pwgen --dry-run
 ```
 
 | 命令 | 下载源 | 支持平台 | 校验方式 |
@@ -127,10 +130,12 @@ chatup aria2 --dry-run
 | `chatup tmux` | `tmux/tmux-builds` 官方 Release | macOS/Linux（`x64`/`arm64`） | GitHub digest（`sha256`） |
 | `chatup ripgrep` | `BurntSushi/ripgrep` 官方 Release | macOS/Linux/Windows（`x64`/`arm64`） | `.sha256` + GitHub digest |
 | `chatup aria2` | `abcfy2/aria2-static-build`（社区静态构建） | Linux（`x64`/`arm64`）、Windows（`x64`） | GitHub digest（`sha256`） |
+| `chatup pwgen` | SourceForge 官方 `pwgen-2.08.tar.gz`（本地编译） | macOS/Linux（`x64`/`arm64`） | 固定 SHA-256（`dab03dd3...`） |
 
 - 默认安装目录：POSIX 为 `~/.local/bin`，Windows 为 `%LOCALAPPDATA%\chatup\bin`，可用 `--install-dir` 覆盖。
 - 所有命令支持 `--dry-run`（离线预览）和 `-f/--force`（覆盖既有文件）；`git-lfs`/`tmux`/`ripgrep`/`aria2` 另支持 `--version`。
 - 既有文件若通过版本校验则直接复用；若校验失败且未传 `--force` 则拒绝覆盖。
+- `pwgen` 固定使用官方 `2.08` 源码包在暂存目录中用本地 C 编译器（`cc`/`clang`/`gcc`）与 `make` 编译安装；因 `pwgen 2.08` 无 `--version` 参数，校验仅检查随机生成退出码与输出格式且不回显密码；Windows 显式报错并在 `chatup all` 中过滤。
 - `git-lfs` 不会自动修改 `~/.gitconfig`；需要全局 LFS 过滤器时请自行运行 `git lfs install`。
 - `aria2` 上游未发布 macOS 预编译包，因此 macOS 会显式报错并在 `chatup all` 中自动过滤。
 

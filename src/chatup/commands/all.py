@@ -84,7 +84,7 @@ def _supported(path: str, system: str, machine: str) -> bool:
         elif name == "chatgpt":
             from chatup.setup.chatgpt import plan_chatgpt_install
             plan_chatgpt_install()
-        elif name in {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2"}:
+        elif name in {"ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2", "pwgen"}:
             from chatup.setup.cli_tools import plan_cli_tool_install
             plan_cli_tool_install(name, system=system, machine=machine)
         elif name == "glance":

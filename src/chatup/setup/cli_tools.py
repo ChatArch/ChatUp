@@ -30,8 +30,11 @@ GIT_LFS_REPO = "git-lfs/git-lfs"
 TMUX_BUILDS_REPO = "tmux/tmux-builds"
 RIPGREP_REPO = "BurntSushi/ripgrep"
 ARIA2_STATIC_REPO = "abcfy2/aria2-static-build"
+PWGEN_VERSION = "2.08"
+PWGEN_URL = f"https://downloads.sourceforge.net/project/pwgen/pwgen/{PWGEN_VERSION}/pwgen-{PWGEN_VERSION}.tar.gz"
+PWGEN_SHA256 = "dab03dd30ad5a58e578c5581241a6e87e184a18eb2c3b2e0fffa8a9cf105c97b"
 
-SUPPORTED_TOOLS = ("ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2")
+SUPPORTED_TOOLS = ("ffmpeg", "git-lfs", "tmux", "ripgrep", "aria2", "pwgen")
 
 
 @dataclass(frozen=True)
@@ -126,6 +129,8 @@ def _binary_names(tool: str, os_key: str) -> tuple[str, ...]:
         return (f"rg{ext}",)
     if tool == "aria2":
         return (f"aria2c{ext}",)
+    if tool == "pwgen":
+        return ("pwgen",)
     raise ValueError(f"Unknown CLI tool: {tool}")
 
 
@@ -292,6 +297,16 @@ def plan_cli_tool_install(
             raise ValueError("aria2 static Windows builds currently support x86_64 only.")
         source = f"https://github.com/{ARIA2_STATIC_REPO} (community static build of upstream aria2)"
         notes.append("Upstream aria2/aria2 does not publish prebuilt Linux binaries.")
+    elif tool == "pwgen":
+        if os_key == "windows":
+            raise ValueError(
+                "pwgen builds from POSIX C source and supports macOS and Linux only (not Windows)."
+            )
+        if requested not in {"latest", PWGEN_VERSION}:
+            raise ValueError(f"pwgen currently supports only the pinned {PWGEN_VERSION} release.")
+        requested = PWGEN_VERSION
+        source = f"{PWGEN_URL} (official {PWGEN_VERSION} source tarball; compiled locally)"
+        notes.append("Requires a POSIX C compiler (cc/clang/gcc) and make; no Homebrew required.")
     else:
         raise ValueError(f"Unsupported CLI tool: {tool}")
 
@@ -510,6 +525,21 @@ def _resolve_aria2_assets(plan: CliToolPlan) -> list[CliToolAsset]:
     ]
 
 
+def _resolve_pwgen_assets(plan: CliToolPlan) -> list[CliToolAsset]:
+    if plan.version != PWGEN_VERSION:
+        raise ValueError(f"pwgen currently supports only the pinned {PWGEN_VERSION} release.")
+    return [
+        CliToolAsset(
+            name=f"pwgen-{PWGEN_VERSION}.tar.gz",
+            url=PWGEN_URL,
+            sha256=PWGEN_SHA256,
+            archive_format="source-tar.gz",
+            version=PWGEN_VERSION,
+            binaries=plan.binaries,
+        )
+    ]
+
+
 def resolve_cli_tool_assets(plan: CliToolPlan) -> list[CliToolAsset]:
     """Resolve exact downloadable assets and SHA-256 checksums for a plan."""
     resolvers = {
@@ -518,6 +548,7 @@ def resolve_cli_tool_assets(plan: CliToolPlan) -> list[CliToolAsset]:
         "tmux": _resolve_tmux_assets,
         "ripgrep": _resolve_ripgrep_assets,
         "aria2": _resolve_aria2_assets,
+        "pwgen": _resolve_pwgen_assets,
     }
     return resolvers[plan.tool](plan)
 
@@ -597,8 +628,151 @@ def extract_binaries(
     return extracted
 
 
+def _extract_source_tarball(archive_path: Path, destination_dir: Path) -> Path:
+    """Safely extract a source .tar.gz archive and return its single top-level directory."""
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    root = destination_dir.resolve()
+    top_levels: set[str] = set()
+    with tarfile.open(archive_path, "r:gz") as tar:
+        for info in tar.getmembers():
+            if not _is_safe_member_path(info.name):
+                raise ValueError(f"Unsafe path in source archive: {info.name!r}")
+            if info.issym() or info.islnk():
+                raise ValueError(f"Refusing link entry in source archive: {info.name!r}")
+            if not (info.isreg() or info.isdir()):
+                raise ValueError(f"Refusing special entry in source archive: {info.name!r}")
+            rel = PurePosixPath(info.name.replace("\\", "/"))
+            if not rel.parts or rel.parts == (".",):
+                continue
+            top_levels.add(rel.parts[0])
+            target = (root / Path(*rel.parts)).resolve()
+            if not target.is_relative_to(root):
+                raise ValueError(f"Source archive path escapes destination: {info.name!r}")
+            if info.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tar.extractfile(info)
+                if src is None:
+                    raise ValueError(f"Could not read {info.name!r} from source archive")
+                with src, target.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                target.chmod(0o755 if (info.mode & 0o111) else 0o644)
+    if len(top_levels) != 1:
+        raise ValueError(
+            f"Expected a single top-level directory in source archive, found: {sorted(top_levels)}"
+        )
+    source_dir = root / next(iter(top_levels))
+    if not source_dir.is_dir():
+        raise ValueError(f"Source archive root is not a directory: {source_dir}")
+    return source_dir
+
+
+def _build_command_tail(result: subprocess.CompletedProcess[str]) -> str:
+    text = ((result.stderr or "") + "\n" + (result.stdout or "")).strip()
+    if not text:
+        return ""
+    lines = text.splitlines()
+    return "\n" + "\n".join(lines[-20:])
+
+
+def _build_pwgen_from_source(
+    archive_path: Path,
+    work_dir: Path,
+    binaries: tuple[str, ...],
+) -> dict[str, Path]:
+    """Compile pwgen from its verified POSIX source tarball inside a staging directory."""
+    if binaries != ("pwgen",):
+        raise ValueError(f"Unexpected pwgen binary targets: {binaries}")
+    sh_bin = shutil.which("sh")
+    compiler = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
+    make_bin = shutil.which("make")
+    missing = []
+    if not sh_bin:
+        missing.append("sh")
+    if not compiler:
+        missing.append("C compiler (cc/clang/gcc)")
+    if not make_bin:
+        missing.append("make")
+    if missing:
+        hint = (
+            "Install Xcode Command Line Tools (`xcode-select --install`)."
+            if platform.system().lower() == "darwin"
+            else "Install your distro build tools (for example `build-essential`)."
+        )
+        raise ValueError(f"Missing build tools for pwgen: {', '.join(missing)}. {hint}")
+
+    source_dir = _extract_source_tarball(archive_path, work_dir)
+    configure_script = source_dir / "configure"
+    if not configure_script.is_file() or configure_script.is_symlink():
+        raise ValueError("pwgen source archive is missing configure script")
+
+    try:
+        configure_res = subprocess.run(
+            [sh_bin, "./configure", f"CC={compiler}", "CFLAGS=-O2 -std=gnu17"],
+            cwd=source_dir,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError(f"pwgen configure failed: {exc}") from exc
+    if configure_res.returncode != 0:
+        raise ValueError(
+            f"pwgen configure exited with {configure_res.returncode}{_build_command_tail(configure_res)}"
+        )
+
+    try:
+        make_res = subprocess.run(
+            [make_bin],
+            cwd=source_dir,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError(f"pwgen make failed: {exc}") from exc
+    if make_res.returncode != 0:
+        raise ValueError(
+            f"pwgen make exited with {make_res.returncode}{_build_command_tail(make_res)}"
+        )
+
+    built = source_dir / "pwgen"
+    if not built.is_file() or built.is_symlink():
+        raise ValueError("pwgen build did not produce an executable pwgen binary")
+    chmod_executable(built)
+    return {"pwgen": built}
+
+
 def _version_probe(binary: Path) -> str:
     name = binary.stem.lower()
+    if name == "pwgen":
+        # pwgen 2.08 has no --version/-V flag; smoke-test generation without echoing the password.
+        try:
+            result = subprocess.run(
+                [str(binary), "-s", "-1", "16", "1"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError(f"Verification failed for {binary}: {exc}") from exc
+        if result.returncode != 0:
+            raise ValueError(f"Verification returned exit {result.returncode} for {binary}")
+        token = (result.stdout or "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9]{16}", token):
+            raise ValueError(f"Unexpected smoke-test output format from {binary}")
+        return "pwgen (verified; random output ok)"
+
     flag = "-version" if name in {"ffmpeg", "ffprobe"} else ("-V" if name == "tmux" else "--version")
     try:
         result = subprocess.run(
@@ -706,9 +880,17 @@ def setup_cli_tool(
                     f"SHA-256 verification failed for {asset.name}: "
                     f"expected {asset.sha256}, got {actual}"
                 )
-            extracted = extract_binaries(
-                archive_path, asset.archive_format, asset.binaries, work_dir / f"extract-{asset.name}"
-            )
+            if asset.archive_format == "source-tar.gz":
+                extracted = _build_pwgen_from_source(
+                    archive_path, work_dir / f"build-{asset.name}", asset.binaries
+                )
+            else:
+                extracted = extract_binaries(
+                    archive_path,
+                    asset.archive_format,
+                    asset.binaries,
+                    work_dir / f"extract-{asset.name}",
+                )
             extracted_all.update(extracted)
 
         for binary in plan.binaries:

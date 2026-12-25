@@ -37,6 +37,7 @@ chatup
 |-- tmux        # Install standalone tmux (macOS/Linux, no Homebrew)
 |-- ripgrep     # Install official ripgrep (rg, no Homebrew)
 |-- aria2       # Install standalone aria2c (Linux/Windows x64, no Homebrew)
+|-- pwgen       # Build and install pwgen from official source (macOS/Linux, no Homebrew)
 |-- gitea       # Install ChatTea-compatible Gitea runtime/config/service
 |-- glance      # Install a verified loopback ChatArch Glance runtime
 |-- discourse   # Prepare Discourse config and ChatEnv-managed admin credentials
@@ -63,7 +64,7 @@ chatup
 
 - **Base Runtime**
 
-    `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp`, `ffmpeg`, `git-lfs`, `tmux`, `ripgrep`, and `aria2` prepare common dependencies for a new machine. `doctor` is the minimum health check.
+    `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp`, `ffmpeg`, `git-lfs`, `tmux`, `ripgrep`, `aria2`, and `pwgen` prepare common dependencies for a new machine. `doctor` is the minimum health check.
 
 - **Linux X11 Computer Use**
 

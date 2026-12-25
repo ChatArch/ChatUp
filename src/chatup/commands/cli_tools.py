@@ -109,3 +109,18 @@ def aria2_cli(version: str, dry_run: bool, install_dir: Path | None, force: bool
     """Install standalone aria2c binary (Linux/Windows x64, no Homebrew)."""
     del interactive
     _run_tool("aria2", version=version, install_dir=install_dir, dry_run=dry_run, force=force)
+
+
+@click.command(name="pwgen")
+@click.option("--dry-run", is_flag=True, help="Show the plan without downloading or installing.")
+@click.option(
+    "--install-dir",
+    type=click.Path(path_type=Path, file_okay=False),
+    help="Target directory for pwgen (default: ~/.local/bin on POSIX).",
+)
+@click.option("-f", "--force", is_flag=True, help="Replace existing binary even if already installed.")
+@add_interactive_option
+def pwgen_cli(dry_run: bool, install_dir: Path | None, force: bool, interactive) -> None:
+    """Build and install pwgen from official source (macOS/Linux, no Homebrew)."""
+    del interactive
+    _run_tool("pwgen", install_dir=install_dir, dry_run=dry_run, force=force)
