@@ -154,6 +154,15 @@ chatup cc-switch
 
 可通过 `--dry-run` 离线预览。安装不会启动应用、登录账号或更改配置。`chatup windows` 和 `chatup macos` 均不默认安装 CC Switch。详见 [CC Switch 安装约定](https://arch.gh.wzhecnu.cn/ChatUp/commands/#cc-switch)。
 
+## T3 Code
+
+```sh
+chatup t3code --dry-run
+chatup t3code
+```
+
+macOS 和 Windows 默认安装桌面版。首次打开 T3 Code 后，在项目目录运行 `t3 app .` 即可打开项目。Linux 默认安装命令行。Apple 芯片 Mac 和 Linux 也可以用 `chatup t3code cli` 单独安装命令行。重复运行会验证并复用已有安装。
+
 ## Gemini CLI 与桌面应用
 
 ```bash
@@ -194,11 +203,11 @@ chatup chatgpt --yes  # Windows 首次安装时接受 Store 协议
 | --- | --- |
 | 基础运行环境 | `doctor`、`setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
 | 工作区脚手架 | `workspace` |
-| 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选）、`chrome`、`snipaste` / `cc-switch`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`gemini desktop`（Apple Silicon macOS 15+） |
+| 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选）、`chrome`、`snipaste` / `cc-switch`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`t3code desktop`（macOS/Windows）、`gemini desktop`（Apple Silicon macOS 15+） |
 | Linux X11 Computer Use | `computer-use`（默认只读预览，`--sudo` 应用） |
 | 视频项目 | `remotion` |
 | 本地服务安装 | `gitea`、`glance`、`discourse`、`zulip`、`mysql`、`nginx`、`crs` |
-| Agent 工具链 | `gemini cli`、`antigravity cli`、`cc-connect`、`claude`、`codex`、`cursor-agent`、`opencode`、`hermes`、`lark-cli` |
+| Agent 工具链 | `t3code cli`、`gemini cli`、`antigravity cli`、`cc-connect`、`claude`、`codex`、`cursor-agent`、`opencode`、`hermes`、`lark-cli` |
 
 `chatup glance` 裸命令安装 `ChatArch/glance` 最新稳定维护版到有效 ChatArch home 下的 `glance`。当前仅支持 Linux amd64；严格验证归档、`SHA256SUMS`、`BUILDINFO.txt`、source SHA 和原始二进制版本，复用 ChatGlance portable API 初始化 loopback 配置。它不启动服务、不建立公网入口、不写密码；重复运行保留配置和数据，版本变更请使用 `chatglance runtime update`。
 

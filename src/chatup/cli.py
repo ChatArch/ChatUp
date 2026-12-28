@@ -23,6 +23,7 @@ from chatup.commands.linux import linux_cli
 from chatup.commands.macos import macos_cli
 from chatup.commands.playwright import cli as playwright_cli
 from chatup.commands.remotion import remotion_cli
+from chatup.commands.t3code import t3code_cli
 from chatup.commands.windows import windows_cli
 from chatup.setup.cli import register_setup_commands
 from chatup.utils.platforming import is_windows
@@ -56,6 +57,7 @@ def doctor() -> None:
 register_setup_commands(main)
 main.add_command(antigravity_cli)
 main.add_command(gemini_cli)
+main.add_command(t3code_cli)
 main.add_command(chrome_for_testing_cli)
 main.add_command(computer_use_cli)
 main.add_command(chromedriver_cli)

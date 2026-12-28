@@ -152,6 +152,15 @@ chatup cc-switch
 
 Use `--dry-run` for an offline preview. ChatUp preserves accounts and settings without launching the app or signing in. CC Switch is optional and excluded from the `chatup windows` and `chatup macos` defaults. See the [CC Switch install contract](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#cc-switch).
 
+## T3 Code
+
+```sh
+chatup t3code --dry-run
+chatup t3code
+```
+
+On macOS and Windows the shortcut installs Desktop. Open T3 Code once, then run `t3 app .` from a project directory. Linux defaults to the standalone CLI. Use `chatup t3code cli` for the terminal client alone on Apple Silicon or Linux. Existing installations are verified and reused.
+
 ## Gemini CLI and Desktop
 
 ```bash
@@ -192,11 +201,11 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 | --- | --- |
 | Base runtime | `doctor`, `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
-| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` / `cc-switch` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `gemini desktop` (Apple Silicon macOS 15+) |
+| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` / `cc-switch` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `t3code desktop` (macOS/Windows), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |
 | Video projects | `remotion` |
 | Local service installers | `gitea`, `glance`, `mysql`, `nginx`, `crs` |
-| Agent toolchains | `gemini cli`, `antigravity cli`, `cc-connect`, `claude`, `codex`, `cursor-agent`, `opencode`, `hermes`, `lark-cli` |
+| Agent toolchains | `t3code cli`, `gemini cli`, `antigravity cli`, `cc-connect`, `claude`, `codex`, `cursor-agent`, `opencode`, `hermes`, `lark-cli` |
 
 Bare `chatup glance` installs the latest stable maintained `ChatArch/glance` release under `glance` in the effective ChatArch home. The current matrix is Linux amd64 only. It verifies the archive, `SHA256SUMS`, `BUILDINFO.txt`, source SHA and raw binary version, then reuses ChatGlance portable APIs for loopback initialization. It never starts a service, creates a public endpoint or writes passwords; repeated runs preserve configuration/data, and version changes belong to `chatglance runtime update`.
 

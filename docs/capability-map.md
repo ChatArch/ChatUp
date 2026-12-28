@@ -47,6 +47,7 @@ chatup
 |-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
 |-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
 |-- cc-connect  # 安装 CC Connect CLI 和运行依赖
+|-- t3code              # 安装 T3 Code 桌面版或 t3 命令行
 |-- gemini              # 安装官方 Gemini CLI / Desktop App
 |-- antigravity         # 安装 Google Antigravity CLI / Desktop App
 |-- claude      # 配置 Claude Code CLI 和配置文件
@@ -140,6 +141,8 @@ chatup crs                 # 准备本地 CRS、Redis、secret、admin SPA 和 s
 `chatup chrome` 按系统安装普通 Google Chrome；`chatup snipaste` 在 macOS 或 Windows 安装 Snipaste；`chatup iterm` 在 macOS 安装 iTerm2。三个命令支持 `--dry-run`，验证并复用已有安装，macOS 无需 Homebrew。Windows 通过 WinGet 的精确包 ID 验证。详见[安装约定](commands.md#chrome-iterm)。
 
 `chatup wetype` 将官方签名的微信输入法安装到 macOS Input Methods，验证并复用已有安装，显示启用与语音快捷键提示。支持 `--dry-run`，Windows/Linux 当前不支持。详见[微信输入法约定](commands.md#wetype)。
+
+[`chatup t3code`](commands.md#t3code) 在 macOS 和 Windows 上安装桌面版，在 Linux 上安装独立命令行。两项均支持离线预览，可在 `chatup all` 中分别选择。
 
 `chatup gemini cli` 安装官方 npm 包 `@google/gemini-cli`（命令 `gemini`，需要 Node.js 20+）；`chatup gemini desktop` 在 macOS 15+ Apple Silicon 安装 Google 官方原生 Gemini app，验证 bundle 身份、Google 签名与公证。两项可离线预览并复用有效已有安装，与独立的 Antigravity App / `agy` 各自配置。详见 [Gemini 约定](commands.md#gemini)。
 

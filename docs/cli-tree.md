@@ -22,6 +22,7 @@ chatup
 ├── twikoo              # 安装多实例 Twikoo 评论服务
 ├── nginx               # 准备 user-level NGINX
 ├── crs                 # 安装本地 Claude Relay Service + Redis
+├── t3code              # 安装 T3 Code 桌面版或 t3 命令行
 ├── gemini              # 安装官方 Gemini CLI / Desktop App
 ├── antigravity         # 安装 Google Antigravity CLI / Desktop App
 ├── claude              # 安装/配置 Claude Code
@@ -78,6 +79,16 @@ chatup pwgen [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 ```
 
 默认安装到 POSIX 的 `~/.local/bin`（Windows 为 `%LOCALAPPDATA%\chatup\bin`），全程 HTTPS + SHA-256 校验，并复用已通过版本检查的既有安装。`git-lfs` 不会自动改写 `~/.gitconfig`；`tmux` 仅支持 macOS/Linux；`aria2` 使用 `abcfy2/aria2-static-build` 覆盖 Linux 与 Windows x64（macOS 因上游无官方预编译包而拒绝执行）。`pwgen` 从固定 SHA-256 的官方 `2.08` 源码包在暂存目录编译安装（仅 macOS/Linux，需要 C 编译器与 `make`）。详见 [命令参考](commands.md#standalone-cli-tools)。
+
+## T3 Code
+
+```text
+chatup t3code [--dry-run] [--yes]
+├── cli [--dry-run]
+└── desktop [--dry-run] [--yes] [--log-level LOG-LEVEL]
+```
+
+省略子命令时，[T3 Code](commands.md#t3code) 在 macOS 和 Windows 上默认安装桌面版，在 Linux 上默认安装命令行。
 
 ## Gemini CLI 与桌面应用
 
