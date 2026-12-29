@@ -541,6 +541,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#t3code" class="md-nav__link">
+    <span class="md-ellipsis">
+      T3 Code
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gemini" class="md-nav__link">
     <span class="md-ellipsis">
       Gemini CLI 与桌面应用
@@ -953,6 +962,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#t3code" class="md-nav__link">
+    <span class="md-ellipsis">
+      T3 Code
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gemini" class="md-nav__link">
     <span class="md-ellipsis">
       Gemini CLI 与桌面应用
@@ -1150,15 +1168,16 @@
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- t3code              # 安装 T3 Code 桌面版或 t3 命令行
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 </code></pre></div>
 <h2 id="_2">命令分组速览<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -1398,6 +1417,10 @@
 </thead>
 <tbody>
 <tr>
+<td><code>chatup t3code</code></td>
+<td>安装 <a href="#t3code">T3 Code</a> 桌面版或 t3 命令行。</td>
+</tr>
+<tr>
 <td><code>chatup gemini cli</code></td>
 <td>安装并验证官方 <code>@google/gemini-cli</code>；Desktop 见 <a href="#gemini">Gemini</a>。</td>
 </tr>
@@ -1453,7 +1476,7 @@
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'chrome-for-testing install'</span><span class="w"> </span>-i
 </code></pre></div>
 <p><code>chatup all</code> 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；命令组显示实际子命令，例如 <code>chrome-for-testing install</code>。仅 <code>all</code> 本身和不可执行的组标题不作为选项。<code>--list</code> 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：<code>Space</code> 勾选、<code>Enter</code> 运行、<code>Ctrl-C</code> 取消；空选择不写入。无 TTY 必须重复 <code>--only 'COMMAND PATH'</code> 显式指定；不支持或未注册的选项在运行前报错。<code>--dry-run</code> 列出将执行的命令路径，选中 <code>windows</code> 时还会显示默认工具的 WinGet 计划。预览不会调用安装器。</p>
-<p>选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。<code>remove</code>/<code>gc</code> 等管理操作会显示在树中，但 <code>all --yes</code> 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 <code>setup</code> 和 <code>uv</code> 时只准备一次环境。仅 Ubuntu 和 Debian 提供 <code>linux</code>。选中 <code>linux</code> 时会透传 <code>--sudo</code> 和 <code>--yes</code>。<code>--sudo</code> 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，<code>--yes</code> 也可传给 Chrome、Snipaste 和 ChatGPT。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 <code>macos</code> 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。</p>
+<p>选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。<code>remove</code>/<code>gc</code> 等管理操作会显示在树中，但 <code>all --yes</code> 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 <code>setup</code> 和 <code>uv</code> 时只准备一次环境。仅 Ubuntu 和 Debian 提供 <code>linux</code>。选中 <code>linux</code> 时会透传 <code>--sudo</code> 和 <code>--yes</code>。<code>--sudo</code> 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，<code>--yes</code> 也可传给 Chrome、Snipaste、ChatGPT 和 <code>t3code desktop</code>。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 <code>macos</code> 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。</p>
 <h2 id="windows">Windows 常用工具<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-list</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">chatup</span> <span class="n">windows</span> <span class="p">-</span><span class="n">-app</span> <span class="n">git</span> <span class="p">-</span><span class="n">-package</span> <span class="n">vscode</span> <span class="p">-</span><span class="n">-dry-run</span> <span class="n">-I</span>
@@ -1623,12 +1646,26 @@
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># 确认安装时可调用 setup_desktop_app("cc-switch")</span>
 </code></pre></div>
 <p>计划含 <code>app</code>、<code>platform</code>、<code>url</code>、<code>path</code> 和验证要求；安装结果另含 <code>status</code>（<code>planned</code> / <code>already_installed</code> / <code>installed</code>）与 <code>verified</code>，验证成功时包含 <code>version</code> 和 <code>binary</code>。失败抛出 <code>RuntimeError</code>，CLI 非零退出。</p>
+<h2 id="t3code">T3 Code<a class="headerlink" href="#t3code" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>t3code<span class="w"> </span>--dry-run
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>chatup<span class="w"> </span>t3code
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>chatup<span class="w"> </span>t3code<span class="w"> </span>desktop<span class="w"> </span>--dry-run
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>chatup<span class="w"> </span>t3code<span class="w"> </span>cli<span class="w"> </span>--dry-run
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'t3code desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
+</code></pre></div>
+<p>执行 <code>chatup t3code</code> 即可在 macOS 或 Windows 上安装桌面版，在 Linux 上安装独立命令行。<code>--dry-run</code> 放在子命令前后均可离线预览。<code>chatup all --list</code> 会按本机支持情况列出可选项。</p>
+<ul>
+<li><strong>macOS 13 及以上</strong>。桌面版按 Apple 芯片或 Intel 选择<a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.16">官方 0.1.16 镜像</a>。挂载前核对 SHA-256，安装前验证应用标识 <code>com.t3tools.t3code</code>、版本、可执行文件、T3 Tools 签名（<code>ARK85ZXQ4Z</code>）和公证。优先安装至 <code>/Applications/T3 Code (Beta).app</code>，无写权限时放到 <code>~/Applications</code>。</li>
+<li><strong>Windows x64 和 ARM64</strong>。桌面版通过 WinGet 精确匹配 <code>T3Tools.T3Code</code>。仅在接受软件包及来源协议时传入 <code>--yes</code>。</li>
+<li><strong>命令行</strong>。在 Apple 芯片 Mac 和 Linux x64/arm64 上，<code>chatup t3code cli</code> 使用官方 0.1.16 安装脚本，安装后回读 <code>~/.local/bin/t3 --version</code>。Intel Mac 可从桌面版获得自带的命令行。</li>
+</ul>
+<p>首次打开桌面版后，可在项目目录运行 <code>t3 app .</code>。安装器复用已有有效安装，遇到异常文件会保留并报错。登录及启动服务由用户自行操作。详见<a href="https://t3.codes/docs/install">官方安装指南</a>。</p>
 <h2 id="gemini">Gemini CLI 与桌面应用<a class="headerlink" href="#gemini" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli<span class="w"> </span>--dry-run
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop<span class="w"> </span>--dry-run
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli<span class="w"> </span>--dry-run
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>cli
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop<span class="w"> </span>--dry-run
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>chatup<span class="w"> </span>gemini<span class="w"> </span>desktop
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'gemini desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
 </code></pre></div>
 <p><code>chatup gemini cli</code> 安装 Google 官方 npm 包 <code>@google/gemini-cli</code>，提供 <code>gemini</code> 命令，支持 macOS、Linux、Windows，需要 Node.js 20+。使用 ChatUp 的共享 Node/npm 运行时：POSIX 缺少合格 Node 时提示先运行 <code>chatup nodejs</code>；Windows 可按现有运行时规则在 ChatArch home 内安装官方便携 Node。通过 <code>npm install -g @google/gemini-cli</code> 安装当前稳定版，并成功回读 <code>gemini --version</code> 才报告完成。已有有效 Gemini CLI 直接验证并复用，不主动升级、不写入认证或模型设置。登录由用户在首次使用时完成。</p>
 <p>已有 <code>gemini</code> 启动入口还需验证其官方 <code>@google/gemini-cli</code> 包身份，支持其他 npm 或 Homebrew 安装前缀；无法识别的同名包装程序会保留并报错。成功要求 <code>gemini</code> 在所选 Node 运行环境的 PATH 中可调用。若包已安装但启动入口缺失或不可达，命令会保留包并给出修复提示；按提示使用 <code>npm install -g @google/gemini-cli</code> 修复缺失入口，或将对应 bin 目录加入 PATH 后重试。</p>
@@ -1637,12 +1674,12 @@
 <p>两个子命令都支持离线 <code>--dry-run</code>，不下载、不运行进程、不写安装缓存；<code>chatup all</code> 按本机支持情况分别列出 <code>gemini cli</code> 与 <code>gemini desktop</code>。Gemini app / <code>@google/gemini-cli</code>（<code>gemini</code>）和 <a href="#antigravity">Antigravity App / <code>agy</code></a> 是不同产品，各自安装与配置；此入口不共享或迁移两者认证、运行时与设置。</p>
 <p>来源：<a href="https://gemini.google/desktop/">Gemini Desktop</a>、<a href="https://geminicli.com/docs/get-started/installation/">Gemini CLI 官方安装说明</a>。</p>
 <h2 id="antigravity">Antigravity CLI 与桌面应用<a class="headerlink" href="#antigravity" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--dry-run
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--install-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/tools/bin"</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop<span class="w"> </span>--dry-run
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--dry-run
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>cli<span class="w"> </span>--install-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/tools/bin"</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop<span class="w"> </span>--dry-run
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>chatup<span class="w"> </span>antigravity<span class="w"> </span>desktop
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>chatup<span class="w"> </span>all<span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity cli'</span><span class="w"> </span>--only<span class="w"> </span><span class="s1">'antigravity desktop'</span><span class="w"> </span>--dry-run<span class="w"> </span>-I
 </code></pre></div>
 <p><code>chatup antigravity cli</code> 安装 Google 官方 Antigravity CLI（<code>agy</code>），支持 macOS、Linux、Windows 的 x64/arm64。macOS/Linux 下载并运行官方 <code>https://antigravity.google/cli/install.sh</code>；Windows 使用 <code>https://antigravity.google/cli/install.ps1</code> 和 PowerShell。默认位置为 <code>~/.local/bin/agy</code>，Windows 为 <code>%LOCALAPPDATA%\agy\bin\agy.exe</code>；<code>--install-dir PATH</code> 可自定义。临时 bootstrapper 放入有效 ChatArch home 的 <code>cache/antigravity/install-*/</code>，执行后清理。官方安装器负责选择当前版本、按 manifest 校验 SHA512 和配置用户 shell/PATH；其自身缓存与更新行为仍由官方 CLI 管理。已有目标只校验 <code>--version</code> 并复用，不覆盖或主动升级；无效已有目标会报错。安装后必须成功读回版本才报告完成。账户登录和首次交互配置由用户完成。</p>
 <p><code>chatup antigravity desktop</code> 安装 <strong>Antigravity App</strong>，使用<a href="https://antigravity.google/download">官方下载页</a>公布的固定 2.36.0 DMG，而非另一个 Antigravity IDE 下载。支持 macOS 13+：<code>arm64</code> / <code>aarch64</code> 选择 <code>darwin-arm</code>，<code>x86_64</code> / <code>amd64</code> 选择 <code>darwin-x64</code>，地址为 <code>https://storage.googleapis.com/antigravity-public/antigravity-hub/2.36.0-5596661662220288/&lt;平台&gt;/Antigravity.dmg</code>。Windows/Linux Desktop 当前请使用官方下载页；此命令在不支持的平台、架构或 macOS 版本上于下载前报错。支持 <code>--log-level DEBUG|INFO|WARNING|ERROR</code>。</p>
@@ -1678,19 +1715,19 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--dry-run<span class="w">  </span><span class="c1"># 只显示下载地址/路径或 Store 命令，不联网、不下载</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>chatup<span class="w"> </span>chatgpt<span class="w">            </span><span class="c1"># 安装桌面应用</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--yes<span class="w">      </span><span class="c1"># Windows：明确接受 Microsoft Store 来源和包协议</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--dry-run<span class="w">  </span><span class="c1"># 只显示下载地址/路径或 Store 命令，不联网、不下载</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>chatup<span class="w"> </span>chatgpt<span class="w">            </span><span class="c1"># 安装桌面应用</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>chatup<span class="w"> </span>chatgpt<span class="w"> </span>--yes<span class="w">      </span><span class="c1"># Windows：明确接受 Microsoft Store 来源和包协议</span>
 </code></pre></div>
 <p>macOS 的 Apple Silicon 使用 <code>https://persistent.oaistatic.com/codex-app-prod/Codex.dmg</code>，Intel 使用 <code>https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg</code>。下载并暂存官方 <code>ChatGPT.app</code>，复制时排除资源叉/Finder 元数据并保留 quarantine，验证 bundle ID <code>com.openai.codex</code>、可执行文件、版本、最低 macOS、OpenAI Developer ID Team <code>2DC432GLL2</code>、严格递归签名与 Gatekeeper 公证后才安装。优先使用可写的 <code>/Applications</code>，否则回退到 <code>~/Applications</code>。已有有效应用直接验证并复用，包括手动安装与更新版本；无效应用或 Classic 保留并报错。安装缓存暂存于 <code>~/.chatarch/cache/desktop</code>（遵循 <code>CHATARCH_HOME</code>），成功或失败后清理暂存并卸载 DMG。</p>
 <p>Windows 使用非交互安装；首次安装若需要接受 Store 协议，请使用 <code>--yes</code>，macOS 上该标志不改变安装行为。缺少 WinGet 时返回安装指引。已有 Store 登记的安装会跳过，不自动升级（<code>--no-upgrade</code>）。</p>
 <p>成功表示包管理器安装记录已经回读确认，不代表应用已启动或登录。应用目录、下载缓存和运行数据由 Homebrew/Microsoft Store 与官方应用管理，使用原生平台布局（macOS 通常为 <code>/Applications/ChatGPT.app</code>），而不是 ChatArch 服务目录。ChatUp 不写桌面应用登录态，不更改 Codex CLI 配置；安装后请手动打开 ChatGPT 并登录。</p>
 <p>Python 调用不需要经由 CLI：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.chatgpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_chatgpt_install</span><span class="p">,</span> <span class="n">setup_chatgpt</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_chatgpt_install</span><span class="p">()</span>  <span class="c1"># 纯计划，不要求本机已有包管理器</span>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_chatgpt</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># 真正安装：setup_chatgpt(yes=True)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatup.setup.chatgpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_chatgpt_install</span><span class="p">,</span> <span class="n">setup_chatgpt</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_chatgpt_install</span><span class="p">()</span>  <span class="c1"># 纯计划，不要求本机已有包管理器</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">setup_chatgpt</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1"># 真正安装：setup_chatgpt(yes=True)</span>
 </code></pre></div>
 <p>返回值含 <code>app</code>、<code>platform</code>、<code>manager</code>、<code>status</code>（<code>planned</code> / <code>already_installed</code> / <code>installed</code>）和 <code>verified</code>。macOS 计划另含 <code>url</code>、<code>path</code>、应用/开发者验证要求与 <code>method="macos"</code>，验证后包含 <code>version</code> 和 <code>binary</code>；Windows 保留 <code>package</code>、<code>command</code>、<code>verify_command</code>。失败或超时抛出 <code>RuntimeError</code>，CLI 非零退出；Windows 超时后先检查 Store 状态再重试。</p>
 <p>来源：<a href="https://chatgpt.com/download/">OpenAI 下载页</a>、<a href="https://github.com/openai/codex/blob/main/codex-rs/cli/src/desktop_app/mac.rs">Codex 原生安装器</a>、<a href="https://learn.chatgpt.com/docs/windows/windows-app">Windows 官方安装指引</a>。</p>
@@ -1707,16 +1744,16 @@
 <li>模型渠道要通过 Codex 本身验证，例如先 <code>chatup codex -e apple -I</code>，再 <code>codex exec ...</code>；只 curl API 成功不等于 Codex 路由可用。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>apple<span class="w"> </span>-I
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>~/.chatarch/envs/OpenAI/.env<span class="w"> </span>-I
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>chatup<span class="w"> </span>codex<span class="w"> </span>--api-key<span class="w"> </span><span class="s2">"</span><span class="nv">$OPENAI_API_KEY</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span>https://example.invalid/openai/v1<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>apple<span class="w"> </span>-I
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>chatup<span class="w"> </span>codex<span class="w"> </span>-e<span class="w"> </span>~/.chatarch/envs/OpenAI/.env<span class="w"> </span>-I
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>chatup<span class="w"> </span>codex<span class="w"> </span>--api-key<span class="w"> </span><span class="s2">"</span><span class="nv">$OPENAI_API_KEY</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span>https://example.invalid/openai/v1<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>-I
 </code></pre></div>
 <h2 id="windows_2">Windows 原生安装与边界<a class="headerlink" href="#windows_2" title="Permanent link">&para;</a></h2>
 <p>Windows 10/11 的独立 Python 环境准备请先使用 ChatUV bootstrap；<code>chatup</code> 本身需要 Python &gt;=3.10。安装 ChatUp 后：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">chatup</span> <span class="n">nodejs</span> <span class="n">-I</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">chatup</span> <span class="n">codex</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">chatup</span> <span class="n">opencode</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="n">chatup</span> <span class="n">cursor-agent</span> <span class="p">-</span><span class="n">-install-only</span> <span class="n">-I</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">chatup</span> <span class="n">nodejs</span> <span class="n">-I</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">chatup</span> <span class="n">codex</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="n">chatup</span> <span class="n">opencode</span> <span class="n">-e</span> <span class="n">work</span> <span class="n">-I</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="n">chatup</span> <span class="n">cursor-agent</span> <span class="p">-</span><span class="n">-install-only</span> <span class="n">-I</span>
 </code></pre></div>
 <p><code>chatup nodejs</code> 检测到已有 Node &gt;=20/npm 时复用；缺少时下载官方 LTS Windows ZIP，校验 SHA-256，安全解压至有效 <code>CHATARCH_HOME</code> 下，并把受管 Node 与 npm prefix 写入当前用户 PATH（不改系统 PATH）。直接运行 Codex/OpenCode 等 npm 工具安装命令也会完成用户 PATH 写入，不必先执行 <code>chatup nodejs</code>。现有进程仅前置受管目录，保留 Python 和系统 PATH。运行时选择先排除无法调用 npm 的候选，再比较版本；新终端可读取持久化的用户 PATH。通过共享的 <code>node.exe + npm-cli.js</code> 运行 npm，避免直接执行 <code>npm.cmd</code> 造成路径/参数错误；Codex、OpenCode、Claude、CC Connect、Lark CLI、Playwright 和 Remotion 使用此共享能力。</p>
 <p>Cursor Agent 使用官方 Windows PowerShell 安装器。该安装器会重建 <code>%LOCALAPPDATA%\cursor-agent</code>，因此目录已存在时 ChatUp 会拒绝执行安装器，保护原有数据。Hermes 使用 ChatArch fork 的 <code>install.ps1</code>，先检查主目录和安装路径，再非交互安装，默认不启动 gateway 或 WebUI。Windows 验收覆盖 CI 矩阵、受管 Node/Codex/OpenCode 安装和 Hermes 路径只读检查，不包括用户登录或模型请求。</p>
@@ -1736,11 +1773,11 @@
 <li>写入 Cursor 自身登录态/配置文件时会使用受限权限；ChatEnv <code>CursorAgent</code> profile 由 ChatEnv 自己的存储机制维护，ChatUp 不额外改 profile <code>.env</code> 权限。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--install-only<span class="w"> </span>-I
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-json<span class="w"> </span>./auth.json<span class="w"> </span>--cli-config<span class="w"> </span>./cli-config.json<span class="w"> </span>--agent-state<span class="w"> </span>./agent-cli-state.json<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>./cursor.env<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-env<span class="w"> </span>./cursor.env<span class="w"> </span>--save-profile<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--install-only<span class="w"> </span>-I
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-json<span class="w"> </span>./auth.json<span class="w"> </span>--cli-config<span class="w"> </span>./cli-config.json<span class="w"> </span>--agent-state<span class="w"> </span>./agent-cli-state.json<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>./cursor.env<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>--auth-env<span class="w"> </span>./cursor.env<span class="w"> </span>--save-profile<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>chatup<span class="w"> </span>cursor-agent<span class="w"> </span>-e<span class="w"> </span>work<span class="w"> </span>--credential-store<span class="w"> </span>file-wrapper<span class="w"> </span>-I
 </code></pre></div>
 <h2 id="_4">本地服务<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
@@ -1813,19 +1850,19 @@
 <li><code>remove</code> 需要 <code>--yes</code>，<code>gc</code> 默认 dry-run，apply 同时需要 <code>--yes</code>；</li>
 <li>不修改系统 Chrome、不创建 Profile/Cookie，也不管理账号或扩展。</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>path<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>doctor<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>install<span class="w"> </span>--channel<span class="w"> </span>stable<span class="w"> </span>-I
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>chatup<span class="w"> </span>chrome-for-testing<span class="w"> </span>path<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>install<span class="w"> </span>--match-cft-version<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>-I
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>chatup<span class="w"> </span>chromedriver<span class="w"> </span>doctor<span class="w"> </span><span class="m">145</span>.0.7632.6<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span>-I
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>chatup<span class="w"> </span>playwright<span class="w"> </span>path<span class="w"> </span><span class="m">1</span>.61.1<span class="w"> </span>-I
 </code></pre></div>
 <p>完整子命令、ChatStyle 行为和 Python contract 见 <a href="../cli-tree/">CLI 树</a>。</p>
 <h2 id="gitea">Gitea 命令约定<a class="headerlink" href="#gitea" title="Permanent link">&para;</a></h2>
 <p><code>chatup glance</code> 裸命令就是安装入口：默认解析 <code>ChatArch/glance</code> 最新稳定维护版，也可用 <code>--version chatarch-vMAJOR.MINOR.PATCH</code> 严格固定版本。当前发布矩阵仅含 Linux amd64；安装前会拒绝其他平台。安装器只下载对应归档、<code>SHA256SUMS</code>、<code>BUILDINFO.txt</code>，验证归档与 BUILDINFO 摘要、tag、source SHA、平台和二进制原始版本，再由 ChatGlance portable API 安全解包并初始化 loopback 配置。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>chatup<span class="w"> </span>glance
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--version<span class="w"> </span>chatarch-v0.2.1<span class="w"> </span>--runtime-home<span class="w"> </span>~/.chatarch/glance<span class="w"> </span>-I
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--dry-run
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>chatup<span class="w"> </span>glance
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--version<span class="w"> </span>chatarch-v0.2.1<span class="w"> </span>--runtime-home<span class="w"> </span>~/.chatarch/glance<span class="w"> </span>-I
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>chatup<span class="w"> </span>glance<span class="w"> </span>--dry-run
 </code></pre></div>
 <p>结果会打印 binary、config 和精确原生启动命令。安装器不自动启动/启用服务或建立公网入口，不生成认证 fixture/明文密码。重复执行只复用精确 provenance；保留 config、pages、notes、data、accounts 和 timers。已有版本不匹配或来源不可验证时拒绝替换，请显式使用原生 <code>chatglance runtime update</code>。</p>
 <p><code>chatup gitea</code> 对齐 ChatTea 的本地 Gitea 布局：</p>
@@ -1838,24 +1875,24 @@
 <li>Gitea 默认监听 <code>127.0.0.1:3000</code>，公网或本地域名入口交给 NGINX/public-entry 层。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--database-backend<span class="w"> </span>mysql<span class="w"> </span>--database-host<span class="w"> </span>~/.chatarch/chatdata/instances/mysql/default/run/mysql.sock
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--force
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--service<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:3000
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>chatup<span class="w"> </span>gitea<span class="w"> </span>--init<span class="w"> </span>--database-backend<span class="w"> </span>mysql<span class="w"> </span>--database-host<span class="w"> </span>~/.chatarch/chatdata/instances/mysql/default/run/mysql.sock
 </code></pre></div>
 <h2 id="discourse-zulip">Discourse / Zulip 命令约定<a class="headerlink" href="#discourse-zulip" title="Permanent link">&para;</a></h2>
 <p><code>chatup discourse</code> 和 <code>chatup zulip</code> 面向 ChatArch 社区服务安装，不在命令输出中打印管理员密码。管理员凭据统一来自 ChatEnv：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>DISCOURSE_ADMIN_USERNAME
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>DISCOURSE_ADMIN_EMAIL
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>DISCOURSE_ADMIN_PASSWORD
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>ZULIP_ADMIN_USERNAME
-<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>ZULIP_ADMIN_EMAIL      # 或兼容 ZULIP_ADMIN_MAIL
-<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>ZULIP_ADMIN_PASSWORD
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>DISCOURSE_ADMIN_USERNAME
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>DISCOURSE_ADMIN_EMAIL
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>DISCOURSE_ADMIN_PASSWORD
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>ZULIP_ADMIN_USERNAME
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>ZULIP_ADMIN_EMAIL      # 或兼容 ZULIP_ADMIN_MAIL
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>ZULIP_ADMIN_PASSWORD
 </code></pre></div>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>chatup<span class="w"> </span>discourse<span class="w"> </span>-e<span class="w"> </span>discourse-prod<span class="w"> </span>--hostname<span class="w"> </span>discourse.public.wzhecnu.cn
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>chatup<span class="w"> </span>discourse<span class="w"> </span>-e<span class="w"> </span>./discourse-admin.env<span class="w"> </span>--clone<span class="w"> </span>--force
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>chatup<span class="w"> </span>zulip<span class="w"> </span>-e<span class="w"> </span>zulip-prod<span class="w"> </span>--external-host<span class="w"> </span>zulip.public.wzhecnu.cn<span class="w"> </span>--port<span class="w"> </span><span class="m">3095</span>
-<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>chatup<span class="w"> </span>zulip<span class="w"> </span>-e<span class="w"> </span>./zulip-admin.env<span class="w"> </span>--pull<span class="w"> </span>--start
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>chatup<span class="w"> </span>discourse<span class="w"> </span>-e<span class="w"> </span>discourse-prod<span class="w"> </span>--hostname<span class="w"> </span>discourse.public.wzhecnu.cn
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>chatup<span class="w"> </span>discourse<span class="w"> </span>-e<span class="w"> </span>./discourse-admin.env<span class="w"> </span>--clone<span class="w"> </span>--force
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>chatup<span class="w"> </span>zulip<span class="w"> </span>-e<span class="w"> </span>zulip-prod<span class="w"> </span>--external-host<span class="w"> </span>zulip.public.wzhecnu.cn<span class="w"> </span>--port<span class="w"> </span><span class="m">3095</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>chatup<span class="w"> </span>zulip<span class="w"> </span>-e<span class="w"> </span>./zulip-admin.env<span class="w"> </span>--pull<span class="w"> </span>--start
 </code></pre></div>
 <p>默认行为：</p>
 <ul>
@@ -1876,10 +1913,10 @@
 <li><code>--smoke</code> 和 <code>--database</code> 需要 <code>--start</code>，避免在未启动服务时延迟失败。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>chatup<span class="w"> </span>mysql
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--database<span class="w"> </span>gitea
-<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/chatdata<span class="w"> </span>--name<span class="w"> </span>default<span class="w"> </span>--port<span class="w"> </span><span class="m">3307</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>chatup<span class="w"> </span>mysql
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--smoke
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--start<span class="w"> </span>--database<span class="w"> </span>gitea
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>chatup<span class="w"> </span>mysql<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/chatdata<span class="w"> </span>--name<span class="w"> </span>default<span class="w"> </span>--port<span class="w"> </span><span class="m">3307</span>
 </code></pre></div>
 <h2 id="twikoo">Twikoo 命令约定<a class="headerlink" href="#twikoo" title="Permanent link">&para;</a></h2>
 <p><code>chatup twikoo</code> 面向 Twikoo 评论服务的 no-Docker、多实例安装：</p>
@@ -1895,9 +1932,9 @@
 <li>local/public 域名入口仍由 NGINX/public-entry 管理。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span><span class="w"> </span>--start<span class="w"> </span>--smoke
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/twikoo<span class="w"> </span>--name<span class="w"> </span>another-blog<span class="w"> </span>--port<span class="w"> </span><span class="m">8893</span><span class="w"> </span>--no-start
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--name<span class="w"> </span>chatblog<span class="w"> </span>--port<span class="w"> </span><span class="m">8892</span><span class="w"> </span>--start<span class="w"> </span>--smoke
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>chatup<span class="w"> </span>twikoo<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/twikoo<span class="w"> </span>--name<span class="w"> </span>another-blog<span class="w"> </span>--port<span class="w"> </span><span class="m">8893</span><span class="w"> </span>--no-start
 </code></pre></div>
 <h2 id="nginx">NGINX 命令约定<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h2>
 <p><code>chatup nginx</code> 默认准备 user-level NGINX，而不是修改系统 NGINX：</p>
@@ -1910,15 +1947,15 @@
 <li>默认监听：<code>127.0.0.1:8080</code>。</li>
 <li>默认写入 user-level systemd service；不会写 <code>/etc/nginx</code>，不会重载系统服务。</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>chatup<span class="w"> </span>nginx
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/nginx<span class="w"> </span>--binary<span class="w"> </span>/usr/sbin/nginx<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--start<span class="w"> </span>--smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>chatup<span class="w"> </span>nginx
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--home<span class="w"> </span>~/.chatarch/nginx<span class="w"> </span>--binary<span class="w"> </span>/usr/sbin/nginx<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--start<span class="w"> </span>--smoke
 </code></pre></div>
 <p><code>chatup nginx</code> 也保留模板生成模式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--list
-<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
-<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>websocket-proxy<span class="w"> </span>./ws.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>ws.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
-<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>static-root<span class="w"> </span>./site.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>site.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">ROOT_DIR</span><span class="o">=</span>/srv/site
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>--list
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>proxy-pass<span class="w"> </span>./gitea-local.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>gitea.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>websocket-proxy<span class="w"> </span>./ws.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>ws.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">PROXY_PASS</span><span class="o">=</span>http://127.0.0.1:3000
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>chatup<span class="w"> </span>nginx<span class="w"> </span>static-root<span class="w"> </span>./site.conf<span class="w"> </span>--set<span class="w"> </span><span class="nv">SERVER_NAME</span><span class="o">=</span>site.local.example.invalid<span class="w"> </span>--set<span class="w"> </span><span class="nv">ROOT_DIR</span><span class="o">=</span>/srv/site
 </code></pre></div>
 <h2 id="crs">CRS 命令约定<a class="headerlink" href="#crs" title="Permanent link">&para;</a></h2>
 <p><code>chatup crs</code> 的默认目标是本地开发环境：</p>
@@ -1930,8 +1967,8 @@
 <li>默认会启动服务并运行 smoke check。</li>
 </ul>
 <p>常用形式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--install-dir<span class="w"> </span>~/.chatarch/crs/local<span class="w"> </span>--port<span class="w"> </span><span class="m">12392</span><span class="w"> </span>--redis-port<span class="w"> </span><span class="m">6379</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>chatup<span class="w"> </span>crs<span class="w"> </span>--no-start<span class="w"> </span>--no-smoke
 </code></pre></div>
 
 

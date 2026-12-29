@@ -670,15 +670,16 @@
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>|-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>|-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>|-- cc-connect  # 安装 CC Connect CLI 和运行依赖
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>|-- t3code              # 安装 T3 Code 桌面版或 t3 命令行
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>|-- gemini              # 安装官方 Gemini CLI / Desktop App
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>|-- antigravity         # 安装 Google Antigravity CLI / Desktop App
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>|-- claude      # 配置 Claude Code CLI 和配置文件
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>|-- chatgpt      # 安装新版 ChatGPT 桌面应用（含 Codex）
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>|-- codex       # 配置 Codex CLI 和配置文件（设置时使用 CODEX_HOME）
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>|-- cursor-agent # 配置 Cursor Agent CLI 登录态和配置文件
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>|-- opencode    # 配置 OpenCode CLI 和配置文件
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>|-- hermes      # 安装 Hermes Agent 和可选 WebUI
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>`-- lark-cli    # 安装、验证 lark-cli 或复用 ChatEnv 飞书配置
 </code></pre></div>
 <h2 id="_2">能力分组<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -783,6 +784,7 @@
 <p><code>chatup remotion PROJECT_DIR</code> 创建带锁定依赖和可渲染示例的视频项目，要求已有 Node/npm，保护已有目录并检测本机浏览器。它使用项目目录，可配合 macOS 的 Chrome/Blender 安装入口。详见<a href="../commands/#remotion">Remotion 约定</a>。</p>
 <p><code>chatup chrome</code> 按系统安装普通 Google Chrome；<code>chatup snipaste</code> 在 macOS 或 Windows 安装 Snipaste；<code>chatup iterm</code> 在 macOS 安装 iTerm2。三个命令支持 <code>--dry-run</code>，验证并复用已有安装，macOS 无需 Homebrew。Windows 通过 WinGet 的精确包 ID 验证。详见<a href="../commands/#chrome-iterm">安装约定</a>。</p>
 <p><code>chatup wetype</code> 将官方签名的微信输入法安装到 macOS Input Methods，验证并复用已有安装，显示启用与语音快捷键提示。支持 <code>--dry-run</code>，Windows/Linux 当前不支持。详见<a href="../commands/#wetype">微信输入法约定</a>。</p>
+<p><a href="../commands/#t3code"><code>chatup t3code</code></a> 在 macOS 和 Windows 上安装桌面版，在 Linux 上安装独立命令行。两项均支持离线预览，可在 <code>chatup all</code> 中分别选择。</p>
 <p><code>chatup gemini cli</code> 安装官方 npm 包 <code>@google/gemini-cli</code>（命令 <code>gemini</code>，需要 Node.js 20+）；<code>chatup gemini desktop</code> 在 macOS 15+ Apple Silicon 安装 Google 官方原生 Gemini app，验证 bundle 身份、Google 签名与公证。两项可离线预览并复用有效已有安装，与独立的 Antigravity App / <code>agy</code> 各自配置。详见 <a href="../commands/#gemini">Gemini 约定</a>。</p>
 <p><code>chatup antigravity cli</code> 通过官方安装器安装并验证 macOS/Linux/Windows x64/arm64 的 <code>agy</code>；<code>chatup antigravity desktop</code> 在 macOS 13+ 安装官方 Antigravity App 2.36.0，验证 Google 签名与公证。两项都支持离线 <code>--dry-run</code>、已有安装复用和 <code>chatup all</code> 分别选择。详见 <a href="../commands/#antigravity">Antigravity 约定</a>。</p>
 <p><code>chatup chatgpt</code> 在 macOS 13+ 直接下载按架构选择的 OpenAI 官方 DMG，无需 Homebrew；Windows 使用官方 Microsoft Store 精确 ID，安装含 Codex 的新版 ChatGPT 桌面应用。<code>--dry-run</code> 无副作用。macOS 校验应用身份、OpenAI 签名与公证，复用已有有效应用，并清理 ChatArch 缓存中的临时下载；Windows 回读 Store 登记。不启动应用、不登录、不改 Codex CLI 配置，也不自动安装 Linux preview。详见<a href="../commands/#chatgpt-desktop">桌面安装约定</a>。</p>
