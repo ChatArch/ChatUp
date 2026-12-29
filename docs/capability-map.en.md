@@ -47,6 +47,7 @@ chatup
 |-- nginx       # Prepare user-level NGINX runtime and entry templates
 |-- crs         # Install local Claude Relay Service + Redis + smoke check
 |-- cc-connect  # Install CC Connect CLI and runtime dependencies
+|-- t3code              # Install T3 Code Desktop or the t3 CLI
 |-- gemini              # Install official Gemini CLI / Desktop App
 |-- antigravity         # Install Google Antigravity CLI / Desktop App
 |-- claude      # Configure Claude Code CLI and config files
@@ -136,6 +137,8 @@ Local-service commands use user-level layouts by default:
 `chatup chrome` installs regular Google Chrome for the current OS. `chatup snipaste` installs Snipaste on macOS or Windows. `chatup iterm` installs iTerm2 on macOS. All three support `--dry-run` and reuse verified existing installations; macOS does not require Homebrew and Windows verifies exact WinGet package IDs. See the [install contract](commands.md#chrome-iterm).
 
 `chatup wetype` installs the signed official macOS input method in Input Methods, reuses verified existing installations and prints activation/voice shortcut guidance. Supports `--dry-run`; Windows and Linux are not supported. See the [WeType contract](commands.md#wetype).
+
+[`chatup t3code`](commands.en.md#t3code) installs Desktop on macOS and Windows or the standalone CLI on Linux. Both commands support offline previews and separate selection in `chatup all`.
 
 `chatup gemini cli` installs the official npm package `@google/gemini-cli` (command `gemini`, Node.js 20+). `chatup gemini desktop` installs Google's native Gemini app on Apple Silicon macOS 15+, verifying bundle identity, Google signature and notarization. Both offer offline previews and verified existing-install reuse, with configuration independent of Antigravity App / `agy`. See the [Gemini contract](commands.en.md#gemini).
 

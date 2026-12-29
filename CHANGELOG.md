@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.37
+
+### Added
+- Add `chatup t3code` for T3 Code Desktop on macOS and Windows or the standalone `t3` CLI on Linux. Offer separate `desktop` and `cli` actions with offline previews, verification, existing-install reuse and host filtering in `chatup all`.
+
 ## 0.2.36
 
 ### Added

@@ -91,6 +91,8 @@ def mac_install(desktop, monkeypatch, tmp_path):
         **desktop.MAC_APPS["blender"],
         "sha256": hashlib.sha256(b"disk image fixture").hexdigest(),
     })
+    monkeypatch.setitem(desktop.MAC_APPS["t3code"]["architecture_sha256"], "arm64",
+                        hashlib.sha256(b"disk image fixture").hexdigest())
     apps = tmp_path / "Applications"
     apps.mkdir()
     user_apps = tmp_path / "user" / "Applications"
@@ -130,7 +132,7 @@ def mac_install(desktop, monkeypatch, tmp_path):
     shutil.rmtree(tmp_path)
 
 
-@pytest.mark.parametrize("app", ["chrome", "chatgpt", "iterm", "snipaste", "blender", "wetype", "doubao"])
+@pytest.mark.parametrize("app", ["chrome", "chatgpt", "iterm", "snipaste", "blender", "wetype", "doubao", "t3code"])
 def test_mac_install_verifies_and_is_idempotent(desktop, mac_install, monkeypatch, app):
     apps, _, cache, calls = mac_install
     if app == "chatgpt":

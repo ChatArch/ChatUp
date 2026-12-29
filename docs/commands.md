@@ -47,6 +47,7 @@ chatup
 |-- nginx       # 准备 user-level NGINX runtime，并生成入口模板
 |-- crs         # 安装本地 Claude Relay Service + Redis + smoke check
 |-- cc-connect  # 安装 CC Connect CLI 和运行依赖
+|-- t3code              # 安装 T3 Code 桌面版或 t3 命令行
 |-- gemini              # 安装官方 Gemini CLI / Desktop App
 |-- antigravity         # 安装 Google Antigravity CLI / Desktop App
 |-- claude      # 配置 Claude Code CLI 和配置文件
@@ -188,6 +189,7 @@ ChatUp 先用 `dpkg-query` 检查已安装的包。全部已安装时跳过 APT 
 
 | 命令 | 当前能力 |
 |---|---|
+| `chatup t3code` | 安装 [T3 Code](#t3code) 桌面版或 t3 命令行。 |
 | `chatup gemini cli` | 安装并验证官方 `@google/gemini-cli`；Desktop 见 [Gemini](#gemini)。 |
 | `chatup antigravity cli` | 安装并验证官方 Antigravity CLI；Desktop 见 [Antigravity](#antigravity)。 |
 | `chatup claude` | 配置 Claude Code CLI 和配置文件。 |
@@ -223,7 +225,7 @@ chatup all --only 'chrome-for-testing install' -i
 
 `chatup all` 在 macOS、Windows、Linux 上读取真实注册的 Click 命令树，按操作系统、架构和原命令的只读支持检查筛选，覆盖基础环境、桌面、Agent、服务、工作区及浏览器管理；命令组显示实际子命令，例如 `chrome-for-testing install`。仅 `all` 本身和不可执行的组标题不作为选项。`--list` 不需要 TTY，可只读回看当前机器能选的全部命令。复选框默认全不选：`Space` 勾选、`Enter` 运行、`Ctrl-C` 取消；空选择不写入。无 TTY 必须重复 `--only 'COMMAND PATH'` 显式指定；不支持或未注册的选项在运行前报错。`--dry-run` 列出将执行的命令路径，选中 `windows` 时还会显示默认工具的 WinGet 计划。预览不会调用安装器。
 
-选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。`remove`/`gc` 等管理操作会显示在树中，但 `all --yes` 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 `setup` 和 `uv` 时只准备一次环境。仅 Ubuntu 和 Debian 提供 `linux`。选中 `linux` 时会透传 `--sudo` 和 `--yes`。`--sudo` 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，`--yes` 也可传给 Chrome、Snipaste 和 ChatGPT。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 `macos` 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。
+选中后依次调用原命令，不修改其认证和必填参数规则；不足的输入在可交互终端沿用原命令提示，非交互会报错。`remove`/`gc` 等管理操作会显示在树中，但 `all --yes` 不代替其删除确认；若需要特定版本或必须的确认标志，直接使用相应的独立命令。同时选择 `setup` 和 `uv` 时只准备一次环境。仅 Ubuntu 和 Debian 提供 `linux`。选中 `linux` 时会透传 `--sudo` 和 `--yes`。`--sudo` 还可传给 Chrome、UU 远程、Docker 和 Linux Computer Use，`--yes` 也可传给 Chrome、Snipaste、ChatGPT 和 `t3code desktop`。非 Linux 系统选 NGINX、MySQL、Twikoo 时只配置其支持的运行时，显式跳过 user-level systemd 服务。选 `macos` 会沿用其自身默认的多选/安装行为。任一操作失败会报告并继续其他项，最后非零退出；主动取消则停止批量流程。不自动安装全部、不为未选项写入、不替用户登录或输入秘密。
 
 ## Windows 常用工具 {#windows}
 
@@ -400,6 +402,24 @@ result = setup_desktop_app("cc-switch", dry_run=True)
 ```
 
 计划含 `app`、`platform`、`url`、`path` 和验证要求；安装结果另含 `status`（`planned` / `already_installed` / `installed`）与 `verified`，验证成功时包含 `version` 和 `binary`。失败抛出 `RuntimeError`，CLI 非零退出。
+
+## T3 Code {#t3code}
+
+```sh
+chatup t3code --dry-run
+chatup t3code
+chatup t3code desktop --dry-run
+chatup t3code cli --dry-run
+chatup all --only 't3code desktop' --dry-run -I
+```
+
+执行 `chatup t3code` 即可在 macOS 或 Windows 上安装桌面版，在 Linux 上安装独立命令行。`--dry-run` 放在子命令前后均可离线预览。`chatup all --list` 会按本机支持情况列出可选项。
+
+- **macOS 13 及以上**。桌面版按 Apple 芯片或 Intel 选择[官方 0.1.16 镜像](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16)。挂载前核对 SHA-256，安装前验证应用标识 `com.t3tools.t3code`、版本、可执行文件、T3 Tools 签名（`ARK85ZXQ4Z`）和公证。优先安装至 `/Applications/T3 Code (Beta).app`，无写权限时放到 `~/Applications`。
+- **Windows x64 和 ARM64**。桌面版通过 WinGet 精确匹配 `T3Tools.T3Code`。仅在接受软件包及来源协议时传入 `--yes`。
+- **命令行**。在 Apple 芯片 Mac 和 Linux x64/arm64 上，`chatup t3code cli` 使用官方 0.1.16 安装脚本，安装后回读 `~/.local/bin/t3 --version`。Intel Mac 可从桌面版获得自带的命令行。
+
+首次打开桌面版后，可在项目目录运行 `t3 app .`。安装器复用已有有效安装，遇到异常文件会保留并报错。登录及启动服务由用户自行操作。详见[官方安装指南](https://t3.codes/docs/install)。
 
 ## Gemini CLI 与桌面应用 {#gemini}
 

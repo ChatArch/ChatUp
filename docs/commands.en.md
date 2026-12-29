@@ -47,6 +47,7 @@ chatup
 |-- nginx       # Prepare user-level NGINX runtime and entry templates
 |-- crs         # Install local Claude Relay Service + Redis + smoke check
 |-- cc-connect  # Install CC Connect CLI and runtime dependencies
+|-- t3code              # Install T3 Code Desktop or the t3 CLI
 |-- gemini              # Install official Gemini CLI / Desktop App
 |-- antigravity         # Install Google Antigravity CLI / Desktop App
 |-- claude      # Configure Claude Code CLI and config files
@@ -188,6 +189,7 @@ Installing disk tools such as `smartmontools` and `lvm2` may enable system monit
 
 | Command | Current capability |
 |---|---|
+| `chatup t3code` | Install [T3 Code](#t3code) Desktop or the t3 CLI. |
 | `chatup gemini cli` | Install and verify official `@google/gemini-cli`; see [Gemini](#gemini) for Desktop. |
 | `chatup antigravity cli` | Install and verify the official Antigravity CLI; see [Antigravity](#antigravity) for Desktop. |
 | `chatup claude` | Configure Claude Code CLI and config files. |
@@ -223,7 +225,7 @@ chatup all --only 'chrome-for-testing install' -i
 
 `chatup all` reads the registered Click command tree and filters by OS, architecture and the original command's read-only platform selectors on macOS, Windows and Linux. It offers runtimes, desktops, Agent/account tools, services, workspace setup and browser-management leaves such as `chrome-for-testing install`. Only `all` itself and non-actionable group headings are omitted. `--list` shows every supported action without a TTY or writes. Checkboxes start unselected: Space toggles, Enter runs, Ctrl-C cancels. Without a TTY, repeat `--only 'COMMAND PATH'` explicitly. Unsupported/unknown paths fail before changes. `--dry-run` shows the selected paths and the default WinGet commands for `windows` without invoking any installers.
 
-Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as `remove`/`gc` are listed, but `all --yes` does not approve deletion; use the direct command for an exact version or mandatory confirmation. Selecting both `setup` and `uv` prepares the environment once. Only Ubuntu and Debian offer `linux`, which receives both `--sudo` and `--yes` when selected. Chrome, UU Remote, Docker and Linux Computer Use also receive `--sudo`. Chrome, Snipaste and ChatGPT also receive `--yes`. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting `macos` retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.
+Selected actions run through their original CLI contracts. Missing inputs use the original terminal prompts or fail without a TTY. Management leaves such as `remove`/`gc` are listed, but `all --yes` does not approve deletion; use the direct command for an exact version or mandatory confirmation. Selecting both `setup` and `uv` prepares the environment once. Only Ubuntu and Debian offer `linux`, which receives both `--sudo` and `--yes` when selected. Chrome, UU Remote, Docker and Linux Computer Use also receive `--sudo`. Chrome, Snipaste, ChatGPT and `t3code desktop` also receive `--yes`. On non-Linux hosts, NGINX/MySQL/Twikoo setup skips user-level systemd services while retaining supported runtime/config steps. Selecting `macos` retains that command's own multi-app defaults. Errors are reported per item, subsequent items continue and the batch exits nonzero on partial failure; explicit cancellation stops the batch. Nothing is installed by default, and no login or secret entry is automated.
 
 ## Windows tools {#windows}
 
@@ -400,6 +402,24 @@ result = setup_desktop_app("cc-switch", dry_run=True)
 ```
 
 Plans include `app`, `platform`, `url`, `path` and verification requirements. Install results add `status` (`planned` / `already_installed` / `installed`) and `verified`, with `version` and `binary` after successful verification. Failures raise `RuntimeError` and produce a nonzero CLI exit.
+
+## T3 Code {#t3code}
+
+```sh
+chatup t3code --dry-run
+chatup t3code
+chatup t3code desktop --dry-run
+chatup t3code cli --dry-run
+chatup all --only 't3code desktop' --dry-run -I
+```
+
+Run `chatup t3code` to install Desktop on macOS and Windows or the standalone CLI on Linux. Use `--dry-run` before or after a subcommand for an offline preview. Run `chatup all --list` to see which actions are available.
+
+- **macOS 13+**. Desktop uses the [0.1.16 release](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) for Apple Silicon or Intel. ChatUp checks SHA-256 before mounting, then verifies the bundle ID `com.t3tools.t3code`, version, executable, T3 Tools signature (`ARK85ZXQ4Z`) and notarization. It places `T3 Code (Beta).app` in `/Applications` or falls back to `~/Applications`.
+- **Windows x64 and ARM64**. Desktop uses the exact WinGet package `T3Tools.T3Code`. Pass `--yes` only if you accept the package and source agreements.
+- **CLI**. On Apple Silicon and Linux x64/arm64, `chatup t3code cli` uses the official 0.1.16 installer and verifies `~/.local/bin/t3 --version`. On Intel Macs, use Desktop to get the bundled CLI.
+
+Open Desktop once to set up `t3`, then run `t3 app .` in a project directory. The installer reuses valid installations, preserves invalid targets and leaves sign-in and server startup to you. See the [official setup guide](https://t3.codes/docs/install).
 
 ## Gemini CLI and Desktop {#gemini}
 

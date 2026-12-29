@@ -22,6 +22,7 @@ chatup
 ├── twikoo              # Install multi-instance Twikoo comment services
 ├── nginx               # Prepare user-level NGINX
 ├── crs                 # Install local Claude Relay Service plus Redis
+├── t3code              # Install T3 Code Desktop or the t3 CLI
 ├── gemini              # Install official Gemini CLI / Desktop App
 ├── antigravity         # Install Google Antigravity CLI / Desktop App
 ├── claude              # Install/configure Claude Code
@@ -78,6 +79,16 @@ chatup pwgen [--dry-run] [--install-dir PATH] [-f|--force] [-i|-I]
 ```
 
 Tools install to `~/.local/bin` on POSIX (`%LOCALAPPDATA%\chatup\bin` on Windows), enforce HTTPS plus SHA-256 verification, and reuse verified existing installs unless `--force` is passed. `git-lfs` never edits `~/.gitconfig`; `tmux` supports macOS/Linux only; `aria2` uses `abcfy2/aria2-static-build` for Linux and Windows x64 (macOS fails closed because upstream provides no prebuilt macOS binary). `pwgen` builds the pinned official `2.08` source tarball in a staging directory (macOS/Linux only; requires a C compiler and `make`). See [Command Reference](commands.en.md#standalone-cli-tools).
+
+## T3 Code
+
+```text
+chatup t3code [--dry-run] [--yes]
+├── cli [--dry-run]
+└── desktop [--dry-run] [--yes] [--log-level LOG-LEVEL]
+```
+
+Without a subcommand, [T3 Code](commands.en.md#t3code) selects Desktop on macOS and Windows or the CLI on Linux.
 
 ## Gemini CLI and Desktop
 

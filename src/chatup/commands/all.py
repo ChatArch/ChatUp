@@ -64,7 +64,10 @@ def _supported(path: str, system: str, machine: str) -> bool:
     if name == "nodejs" and system == "Windows":
         return machine in {"amd64", "x86_64", "x64", "arm64", "aarch64"}
     try:
-        if name == "gemini":
+        if path == "t3code cli":
+            from chatup.setup.t3code import plan_t3code_cli_install
+            plan_t3code_cli_install()
+        elif name == "gemini":
             if path == "gemini desktop":
                 from chatup.setup.desktop import plan_desktop_install
                 plan_desktop_install("gemini")
@@ -78,7 +81,7 @@ def _supported(path: str, system: str, machine: str) -> bool:
             else:
                 from chatup.setup.antigravity import plan_antigravity_cli_install
                 plan_antigravity_cli_install()
-        elif name in {"chrome", "snipaste", "iterm", "wetype", "doubao", "uuremote", "cc-switch"}:
+        elif name in {"chrome", "snipaste", "iterm", "wetype", "doubao", "uuremote", "cc-switch", "t3code"}:
             from chatup.setup.desktop import plan_desktop_install
             plan_desktop_install(name)
         elif name == "chatgpt":
@@ -126,7 +129,7 @@ def _selected_args(path: str, *, sudo: bool, yes: bool, interactive: bool | None
     # Never forward --yes to remove/gc, and never elevate an unselected action.
     if sudo and name in {"chrome", "uuremote", "computer-use", "docker", "linux"}:
         parts.append("--sudo")
-    if yes and name in {"chrome", "snipaste", "chatgpt", "linux", "windows"}:
+    if yes and path in {"chrome", "snipaste", "chatgpt", "linux", "windows", "t3code desktop"}:
         parts.append("--yes")
     if platform.system() != "Linux" and name in {"nginx", "mysql", "twikoo"}:
         parts.append("--no-service")

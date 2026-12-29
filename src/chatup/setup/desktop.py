@@ -18,11 +18,33 @@ import urllib.request
 
 from chatup.runtime._managed_artifact import safe_extract_zip, sha256_file
 from chatup.setup import windows_cc_switch
+from chatup.setup.t3code import T3CODE_VERSION
 from chatup.utils.custom_logger import setup_logger
 
 logger = logging.getLogger(__name__)
+_T3_DMG = f"https://github.com/pingdotgg/t3code/releases/download/v{T3CODE_VERSION}/T3-Code-{T3CODE_VERSION}"
 
 MAC_APPS = {
+    "t3code": {
+        "app": "T3 Code",
+        "winget_id": "T3Tools.T3Code",
+        "bundle": "T3 Code (Beta).app",
+        "bundle_id": "com.t3tools.t3code",
+        "team_id": "ARK85ZXQ4Z",
+        "url": f"{_T3_DMG}-arm64.dmg",
+        "architecture_urls": {
+            "arm64": f"{_T3_DMG}-arm64.dmg",
+            "x86_64": f"{_T3_DMG}-x64.dmg",
+        },
+        "architecture_sha256": {
+            "arm64": "d4225bddd776ae8bb5fa1bde427b5289a15313f2bda5cba86378a24942c3a9e6",
+            "x86_64": "b57c5daeef1161302fd9de5c6b1c44ad06640fa2154c51073429292456728480",
+        },
+        "format": "dmg",
+        "download_version": T3CODE_VERSION,
+        "minimum_macos": "13.0",
+        "notarized": True,
+    },
     "gemini": {
         "app": "Gemini",
         "bundle": "Gemini.app",
@@ -192,7 +214,7 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
     plan = {"app": spec["app"], "platform": system}
     if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
-    if system not in {"Darwin", "Windows"} and app in {"snipaste", "cc-switch"}:
+    if system not in {"Darwin", "Windows"} and app in {"snipaste", "cc-switch", "t3code"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS and Windows only; current platform: {system}.")
     if system == "Darwin":
         if platform.machine().lower() not in {"arm64", "aarch64", "x86_64", "amd64"}:
@@ -207,6 +229,8 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
             machine = platform.machine().lower()
             architecture = "arm64" if machine in {"arm64", "aarch64"} else "x86_64"
             spec = {**spec, "url": spec["architecture_urls"][architecture]}
+            if spec.get("architecture_sha256"):
+                spec["sha256"] = spec["architecture_sha256"][architecture]
         directories = _mac_input_method_dirs() if app == "wetype" else _mac_app_dirs()
         existing = next((d / spec["bundle"] for d in directories
                          if (d / spec["bundle"]).exists() or (d / spec["bundle"]).is_symlink()), None)
@@ -216,6 +240,8 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
     if system == "Windows":
         if app == "cc-switch":
             return {**plan, **windows_cc_switch.plan_msi(platform.machine())}
+        if app == "t3code" and platform.machine().lower() not in {"x86_64", "amd64", "x64", "arm64", "aarch64"}:
+            raise RuntimeError(f"Unsupported T3 Code Windows architecture: {platform.machine()}.")
         package_id = spec.get("winget_id")
         if not package_id:
             raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
