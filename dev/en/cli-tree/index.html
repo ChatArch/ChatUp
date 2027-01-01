@@ -1000,7 +1000,7 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>├── uuremote            # Install UU Remote (macOS only)
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>├── cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>├── linux               # Install common Ubuntu or Debian packages with APT
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>├── macos               # Select supported macOS apps, including Blender on Apple Silicon
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>├── macos               # Select macOS apps, including optional OBS Studio and Apple Silicon Blender
 <a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>├── windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 <a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>├── remotion            # Initialize a locked local video project
 <a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>├── chrome-for-testing  # Manage Google Chrome for Testing browsers
@@ -1080,9 +1080,9 @@
 </code></pre></div>
 <p><code>chatup windows --list</code> shows selections and WinGet IDs. Use <code>chatup windows --dry-run</code> offline on any platform. Windows x64 and ARM64 also support <code>chatup all --only windows --dry-run -I</code> to preview the default tools. See <a href="../commands/#windows">installation details</a>.</p>
 <h2 id="macos-apps">macOS Apps<a class="headerlink" href="#macos-apps" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup macos [--app snipaste|iterm|chrome|blender]... [--dry-run] [--log-level LEVEL] [-i|-I]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup macos [--app snipaste|iterm|chrome|blender|obs]... [--dry-run] [--log-level LEVEL] [-i|-I]
 </code></pre></div>
-<p>macOS only, with Snipaste, iTerm2, Chrome and Blender checked by default on Apple Silicon; Intel retains the first three. Space toggles and Enter installs. Repeat <code>--app</code> to select a subset, use <code>-I</code> to skip prompts, or <code>--dry-run</code> to preview. See the <a href="../commands/#macos">macOS install contract</a>.</p>
+<p>macOS only, with Snipaste, iTerm2, Chrome and Blender checked by default on Apple Silicon; Intel retains the first three. OBS Studio is optional on macOS 13+. Space toggles and Enter installs. Repeat <code>--app</code> to select a subset, use <code>-I</code> to skip prompts, or <code>--dry-run</code> to preview. See the <a href="../commands/#macos">macOS install contract</a>.</p>
 <h2 id="remotion-video-projects">Remotion Video Projects<a class="headerlink" href="#remotion-video-projects" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup remotion [PROJECT_DIR] [--browser-executable PATH] [--dry-run] [--log-level LEVEL] [-i|-I]
 </code></pre></div>

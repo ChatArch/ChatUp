@@ -1000,7 +1000,7 @@
 <a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>├── uuremote            # 安装 UU 远程（仅限 macOS）
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>├── cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender，OBS Studio 可选
 <a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>├── windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 <a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>├── remotion            # 初始化带锁定依赖的本地视频项目
 <a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>├── chrome-for-testing  # 管理 Google Chrome for Testing 浏览器
@@ -1080,9 +1080,9 @@
 </code></pre></div>
 <p><code>chatup windows --list</code> 显示选择状态和 WinGet 包 ID。<code>chatup windows --dry-run</code> 在任意平台离线预览，Windows x64 和 ARM64 还可用 <code>chatup all --only windows --dry-run -I</code> 预览默认工具。详见<a href="../commands/#windows">安装说明</a>。</p>
 <h2 id="macos">macOS 常用应用<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup macos [--app snipaste|iterm|chrome|blender]... [--dry-run] [--log-level LEVEL] [-i|-I]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chatup macos [--app snipaste|iterm|chrome|blender|obs]... [--dry-run] [--log-level LEVEL] [-i|-I]
 </code></pre></div>
-<p>仅限 macOS，Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。空格切换、回车安装；可重复 <code>--app</code> 选择子集，<code>-I</code> 不询问，<code>--dry-run</code> 只预览。详见<a href="../commands/#macos">macOS 安装约定</a>。</p>
+<p>仅限 macOS，Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。OBS Studio 是 macOS 13+ 的可选项。空格切换、回车安装；可重复 <code>--app</code> 选择子集，<code>-I</code> 不询问，<code>--dry-run</code> 只预览。详见<a href="../commands/#macos">macOS 安装约定</a>。</p>
 <h2 id="remotion">Remotion 视频项目<a class="headerlink" href="#remotion" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>chatup remotion [PROJECT_DIR] [--browser-executable PATH] [--dry-run] [--log-level LEVEL] [-i|-I]
 </code></pre></div>
