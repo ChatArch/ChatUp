@@ -24,7 +24,7 @@ chatup
 |-- cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 |-- all                 # Select the complete host-supported command tree
 |-- linux               # Select and install common Ubuntu or Debian packages with APT
-|-- macos               # Select supported macOS apps, including Blender on Apple Silicon
+|-- macos               # Select macOS apps, including optional OBS Studio and Apple Silicon Blender
 |-- windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 |-- remotion            # Initialize a locked local video project
 |-- chrome-for-testing # Manage Google Chrome for Testing browsers
@@ -246,7 +246,7 @@ On supported Windows hosts, `chatup all --only windows --dry-run -I` previews th
 
 ## macOS Apps {#macos}
 
-`chatup macos` is macOS-only. Apple Silicon offers Snipaste, iTerm2, Google Chrome and Blender, all selected by default; Intel retains the first three apps.
+`chatup macos` is macOS-only. Apple Silicon defaults to Snipaste, iTerm2, Google Chrome and Blender; Intel defaults to the first three. OBS Studio is optional on macOS 13+.
 
 ```bash
 chatup macos
@@ -261,7 +261,7 @@ chatup macos -i --dry-run
 | Option / context | Behavior |
 | --- | --- |
 | Terminal without `--app` | Show all supported apps checked; Space toggles, Enter confirms, Ctrl-C cancels. Deselecting everything exits successfully without installation. |
-| `--app snipaste\|iterm\|chrome\|blender` | Install only the named apps; repeat to select several. Duplicates are removed and no prompt appears by default. Blender requires Apple Silicon. |
+| `--app snipaste\|iterm\|chrome\|blender\|obs` | Install only the named apps; repeat to select several. Duplicates are removed and no prompt appears by default. Blender requires Apple Silicon. OBS Studio is optional. |
 | `-i` | Force the menu, using explicit `--app` values as preselection; fail before installation if no terminal is available. |
 | `-I`, no terminal, or `CHATARCH_AUTO_PROMPT=0` | Skip prompts and install explicit selections, or every app supported on the current architecture. |
 | `--dry-run` | Skip automatic prompting and preview selected sources/paths. Add `-i` to choose first. No network, installer execution, or directory writes. |
@@ -271,7 +271,20 @@ Snipaste uses the [macOS DMG download](https://dl.snipaste.com/mac) linked by it
 
 Blender uses the pinned [official 5.2.2 LTS Apple Silicon DMG](https://download.blender.org/release/Blender5.2/blender-5.2.2-macos-arm64.dmg), checked against its [official SHA-256](https://download.blender.org/release/Blender5.2/blender-5.2.2.sha256) before mounting, followed by version, publisher signature and Gatekeeper notarization checks. Existing Blender installations are verified and preserved, without overwrites or downgrades. Explicit Blender selection on Intel fails before installing any selected app; Intel installation is not implemented in this release.
 
+OBS Studio uses the [official 33.1.0 macOS DMGs](https://github.com/obsproject/obs-studio/releases/tag/33.1.0), with SHA-256 `c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2` for Apple Silicon and `44f0ffbff2dab3c8f77360498943d6fcb7c608a9f501298dc10e55727794dfa3` for Intel. ChatUp then checks `com.obsproject.obs-studio`, version, executable, Wizards of OBS LLC Team ID `2MMRE5MTB8` and Gatekeeper notarization. Existing OBS Studio installations are verified and preserved, without automatic upgrades or launch.
+
 Apps install sequentially in selection order. An error stops subsequent installations; earlier successes remain and are reused on the next run. Other operating systems fail before installation, even when only Chrome is selected.
+
+## OBS Studio {#obs}
+
+```bash
+chatup macos --app obs --dry-run -I
+chatup macos --app obs -I
+```
+
+OBS Studio is supported on macOS 13 and later. ChatUp selects the [official OBS Studio 33.1.0 DMG](https://github.com/obsproject/obs-studio/releases/tag/33.1.0) for Apple Silicon or Intel, verifies the architecture-specific SHA-256, bundle ID `com.obsproject.obs-studio`, version, executable, Wizards of OBS LLC Team ID `2MMRE5MTB8` and Apple notarization. The installer uses native macOS tools without Homebrew or sudo.
+
+ChatUp installs `OBS.app` in `/Applications`, falling back to `~/Applications` if needed. Valid existing installations are verified and reused. Invalid apps are preserved and rejected. The command does not upgrade, launch or grant screen-recording, camera or microphone permissions.
 
 ## Remotion Video Projects {#remotion}
 

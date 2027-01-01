@@ -76,9 +76,10 @@ chatup macos --app snipaste         # Install only Snipaste
 chatup macos --app blender          # Install Blender 5.2.2 LTS (Apple Silicon)
 chatup macos -I                    # Install all supported apps without prompting
 chatup macos --dry-run             # Preview the installation plan
+chatup macos --app obs --dry-run  # Preview OBS Studio installation
 ```
 
-macOS only. Apple Silicon selects Snipaste, iTerm2, Chrome and Blender by default; Intel retains the first three. In a terminal, use Space to toggle apps and Enter to install; deselecting all apps exits without installation. Repeat `--app snipaste|iterm|chrome|blender` to select several apps. Official downloads require no Homebrew, and verified existing apps are reused. See the [macOS install command](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#macos).
+macOS only. Apple Silicon selects Snipaste, iTerm2, Chrome and Blender by default; Intel retains the first three. In a terminal, use Space to toggle apps and Enter to install; deselecting all apps exits without installation. Repeat `--app snipaste|iterm|chrome|blender|obs` to select several apps. OBS Studio is optional and unchecked by default. Official downloads require no Homebrew, and verified existing apps are reused. See the [macOS install command](https://arch.gh.wzhecnu.cn/ChatUp/en/commands/#macos).
 
 ## Full Command Selector
 
@@ -201,7 +202,7 @@ Installs the official new ChatGPT desktop app including Codex. On macOS 13+ (App
 | --- | --- |
 | Base runtime | `doctor`, `setup`, `uv`, `linux`, `windows`, `nodejs`, `docker`, `zsh`, `chrome-for-testing`, `chromedriver`, `playwright`, `frp` |
 | Workspace scaffold | `workspace` |
-| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection), `chrome`, `snipaste` / `cc-switch` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `t3code desktop` (macOS/Windows), `gemini desktop` (Apple Silicon macOS 15+) |
+| Full selector and desktop apps | `all` (host-filtered complete CLI tree), `macos` (Snipaste/iTerm2/Chrome/Blender selection with optional OBS Studio), `chrome`, `snipaste` / `cc-switch` (macOS/Windows), `iterm` / `wetype` / `doubao` / `uuremote` (macOS only), `chatgpt` (includes Codex), `antigravity desktop` (macOS), `t3code desktop` (macOS/Windows), `gemini desktop` (Apple Silicon macOS 15+) |
 | Linux X11 Computer Use | `computer-use` (read-only preview by default; `--sudo` applies) |
 | Video projects | `remotion` |
 | Local service installers | `gitea`, `glance`, `mysql`, `nginx`, `crs` |

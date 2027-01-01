@@ -78,9 +78,10 @@ chatup macos --app snipaste         # 只安装 Snipaste
 chatup macos --app blender          # 安装 Blender 5.2.2 LTS（Apple Silicon）
 chatup macos -I                    # 不询问，安装当前机器支持的全部选项
 chatup macos --dry-run             # 只预览安装计划
+chatup macos --app obs --dry-run  # 预览 OBS Studio 安装计划
 ```
 
-仅限 macOS。Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。终端中用空格切换勾选，回车安装；取消全部勾选则直接退出。可重复传入 `--app snipaste|iterm|chrome|blender` 选择多个应用。直接使用官方安装包，无需 Homebrew，已有应用验证后复用。详见[macOS 安装入口](https://arch.gh.wzhecnu.cn/ChatUp/commands/#macos)。
+仅限 macOS。Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。终端中用空格切换勾选，回车安装；取消全部勾选则直接退出。可重复传入 `--app snipaste|iterm|chrome|blender|obs` 选择多个应用。OBS Studio 默认不勾选。直接使用官方安装包，无需 Homebrew，已有应用验证后复用。详见[macOS 安装入口](https://arch.gh.wzhecnu.cn/ChatUp/commands/#macos)。
 
 ## 全命令复选入口
 
@@ -203,7 +204,7 @@ chatup chatgpt --yes  # Windows 首次安装时接受 Store 协议
 | --- | --- |
 | 基础运行环境 | `doctor`、`setup`、`uv`、`linux`、`windows`、`nodejs`、`docker`、`zsh`、`chrome-for-testing`、`chromedriver`、`playwright`、`frp` |
 | 工作区脚手架 | `workspace` |
-| 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选）、`chrome`、`snipaste` / `cc-switch`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`t3code desktop`（macOS/Windows）、`gemini desktop`（Apple Silicon macOS 15+） |
+| 全命令入口与桌面应用 | `all`（按系统筛选完整 CLI 树）、`macos`（Snipaste/iTerm2/Chrome/Blender 多选，OBS Studio 可选）、`chrome`、`snipaste` / `cc-switch`（macOS/Windows）、`iterm` / `wetype` / `doubao` / `uuremote`（仅 macOS）、`chatgpt`（含 Codex）、`antigravity desktop`（macOS）、`t3code desktop`（macOS/Windows）、`gemini desktop`（Apple Silicon macOS 15+） |
 | Linux X11 Computer Use | `computer-use`（默认只读预览，`--sudo` 应用） |
 | 视频项目 | `remotion` |
 | 本地服务安装 | `gitea`、`glance`、`discourse`、`zulip`、`mysql`、`nginx`、`crs` |

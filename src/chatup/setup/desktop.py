@@ -23,6 +23,8 @@ from chatup.utils.custom_logger import setup_logger
 
 logger = logging.getLogger(__name__)
 _T3_DMG = f"https://github.com/pingdotgg/t3code/releases/download/v{T3CODE_VERSION}/T3-Code-{T3CODE_VERSION}"
+_OBS_VERSION = "33.1.0"
+_OBS_RELEASE = f"https://github.com/obsproject/obs-studio/releases/download/{_OBS_VERSION}"
 
 MAC_APPS = {
     "t3code": {
@@ -42,6 +44,25 @@ MAC_APPS = {
         },
         "format": "dmg",
         "download_version": T3CODE_VERSION,
+        "minimum_macos": "13.0",
+        "notarized": True,
+    },
+    "obs": {
+        "app": "OBS Studio",
+        "bundle": "OBS.app",
+        "bundle_id": "com.obsproject.obs-studio",
+        "team_id": "2MMRE5MTB8",
+        "url": f"{_OBS_RELEASE}/OBS-Studio-{_OBS_VERSION}-macOS-Apple.dmg",
+        "architecture_urls": {
+            "arm64": f"{_OBS_RELEASE}/OBS-Studio-{_OBS_VERSION}-macOS-Apple.dmg",
+            "x86_64": f"{_OBS_RELEASE}/OBS-Studio-{_OBS_VERSION}-macOS-Intel.dmg",
+        },
+        "architecture_sha256": {
+            "arm64": "c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2",
+            "x86_64": "44f0ffbff2dab3c8f77360498943d6fcb7c608a9f501298dc10e55727794dfa3",
+        },
+        "format": "dmg",
+        "download_version": _OBS_VERSION,
         "minimum_macos": "13.0",
         "notarized": True,
     },
@@ -212,7 +233,7 @@ def plan_desktop_install(app: str, *, sudo: bool = False, yes: bool = False) -> 
     spec = MAC_APPS[app]
     system = platform.system()
     plan = {"app": spec["app"], "platform": system}
-    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote"}:
+    if system != "Darwin" and app in {"gemini", "antigravity", "chatgpt", "iterm", "blender", "wetype", "doubao", "uuremote", "obs"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS only; current platform: {system}.")
     if system not in {"Darwin", "Windows"} and app in {"snipaste", "cc-switch", "t3code"}:
         raise RuntimeError(f"{spec['app']} is supported on macOS and Windows only; current platform: {system}.")

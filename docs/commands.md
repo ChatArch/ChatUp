@@ -24,7 +24,7 @@ chatup
 |-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 |-- all                 # 复选当前系统支持的完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
-|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender，OBS Studio 可选
 |-- windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
@@ -246,7 +246,7 @@ chatup windows --app git --app vscode --yes -I
 
 ## macOS 常用应用 {#macos}
 
-`chatup macos` 仅限 macOS。Apple Silicon 提供 Snipaste、iTerm2、Google Chrome、Blender 四个选项，默认全部勾选；Intel 只提供前三项。
+`chatup macos` 仅限 macOS。Apple Silicon 默认勾选 Snipaste、iTerm2、Google Chrome、Blender，Intel 默认勾选前三项。macOS 13+ 可另选 OBS Studio。
 
 ```bash
 chatup macos
@@ -261,7 +261,7 @@ chatup macos -i --dry-run
 | 参数 / 场景 | 行为 |
 | --- | --- |
 | 终端中不传 `--app` | 显示默认全选菜单；空格切换、回车确认、Ctrl-C 取消。全部取消勾选后正常退出，不安装。 |
-| `--app snipaste\|iterm\|chrome\|blender` | 只安装指定应用；可重复，自动去重，默认不再询问。Blender 仅支持 Apple Silicon。 |
+| `--app snipaste\|iterm\|chrome\|blender\|obs` | 只安装指定应用；可重复，自动去重，默认不再询问。Blender 仅支持 Apple Silicon，OBS Studio 为可选项。 |
 | `-i` | 强制显示菜单，显式 `--app` 作为预选项；没有终端时安装前报错。 |
 | `-I`、无终端或 `CHATARCH_AUTO_PROMPT=0` | 不询问；执行显式选择，未指定时安装当前架构支持的全部选项。 |
 | `--dry-run` | 默认不询问，只打印所选应用的来源和安装路径；可配合 `-i` 先勾选。不联网、不执行安装、不写目录。 |
@@ -271,7 +271,20 @@ Snipaste 从[官方网站](https://www.snipaste.com/)提供的 [macOS 下载地�
 
 Blender 固定使用[官方 5.2.2 LTS Apple Silicon DMG](https://download.blender.org/release/Blender5.2/blender-5.2.2-macos-arm64.dmg)，对照[官方 SHA-256](https://download.blender.org/release/Blender5.2/blender-5.2.2.sha256)校验后才挂载，再检查版本、开发者签名和 Gatekeeper 公证。已有 Blender 验证后保留，不覆盖或降级。Intel Mac 上显式选择 Blender 会在安装任何选项前报错；此版本未实现 Intel 安装。
 
+OBS Studio 使用[官方 33.1.0 macOS DMG](https://github.com/obsproject/obs-studio/releases/tag/33.1.0)，Apple Silicon 和 Intel 分别校验 SHA-256 `c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2` 与 `44f0ffbff2dab3c8f77360498943d6fcb7c608a9f501298dc10e55727794dfa3`，再检查 `com.obsproject.obs-studio`、版本、可执行文件、Wizards of OBS LLC Team ID `2MMRE5MTB8` 和 Gatekeeper 公证。已有 OBS Studio 验证后保留，不自动升级或启动。
+
 按选择顺序逐个安装；遇到错误立即停止，已完成的安装保留，再次运行会验证并复用。非 macOS 系统在任何安装前报错，即使只选择 Chrome。
+
+## OBS Studio {#obs}
+
+```bash
+chatup macos --app obs --dry-run -I
+chatup macos --app obs -I
+```
+
+OBS Studio 支持 macOS 13 及以上版本。ChatUp 按 Apple Silicon 或 Intel 选择[官方 OBS Studio 33.1.0 DMG](https://github.com/obsproject/obs-studio/releases/tag/33.1.0)，校验对应架构的 SHA-256、bundle ID `com.obsproject.obs-studio`、版本、可执行文件、Wizards of OBS LLC Team ID `2MMRE5MTB8` 和 Apple 公证。安装使用 macOS 原生工具，无需 Homebrew 或 sudo。
+
+ChatUp 安装 `OBS.app` 到 `/Applications`，不可写时改用 `~/Applications`。有效的已有安装会验证后复用，无效应用会保留并报错。命令不会自动升级、启动或授予屏幕录制、摄像头和麦克风权限。
 
 ## Remotion 视频项目 {#remotion}
 
