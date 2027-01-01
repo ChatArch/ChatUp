@@ -91,8 +91,9 @@ def mac_install(desktop, monkeypatch, tmp_path):
         **desktop.MAC_APPS["blender"],
         "sha256": hashlib.sha256(b"disk image fixture").hexdigest(),
     })
-    monkeypatch.setitem(desktop.MAC_APPS["t3code"]["architecture_sha256"], "arm64",
-                        hashlib.sha256(b"disk image fixture").hexdigest())
+    for app in ("t3code", "obs"):
+        monkeypatch.setitem(desktop.MAC_APPS[app]["architecture_sha256"], "arm64",
+                            hashlib.sha256(b"disk image fixture").hexdigest())
     apps = tmp_path / "Applications"
     apps.mkdir()
     user_apps = tmp_path / "user" / "Applications"
@@ -132,7 +133,7 @@ def mac_install(desktop, monkeypatch, tmp_path):
     shutil.rmtree(tmp_path)
 
 
-@pytest.mark.parametrize("app", ["chrome", "chatgpt", "iterm", "snipaste", "blender", "wetype", "doubao", "t3code"])
+@pytest.mark.parametrize("app", ["chrome", "chatgpt", "iterm", "snipaste", "blender", "wetype", "doubao", "t3code", "obs"])
 def test_mac_install_verifies_and_is_idempotent(desktop, mac_install, monkeypatch, app):
     apps, _, cache, calls = mac_install
     if app == "chatgpt":
@@ -153,7 +154,7 @@ def test_mac_install_verifies_and_is_idempotent(desktop, mac_install, monkeypatc
     if desktop.MAC_APPS[app]["format"] == "dmg":
         assert calls[-1][1] == "detach"
     calls.clear()
-    args = ["macos", "--app", app, "-I"] if app in {"snipaste", "blender"} else [app]
+    args = ["macos", "--app", app, "-I"] if app in {"snipaste", "blender", "obs"} else [app]
     repeated = CliRunner().invoke(main, args)
     assert repeated.exit_code == 0, repeated.output
     assert ("已安装" if app == "chatgpt" else "Already installed") in repeated.output
@@ -215,6 +216,23 @@ def test_blender_dry_run_has_pinned_official_digest(desktop, monkeypatch):
     assert result.exit_code == 0, result.output
     assert "blender-5.2.2-macos-arm64.dmg" in result.output
     assert "dc4125399b8bfefe283cc1624d6cfc7809d1cac20ace51072127eb371f31f210" in result.output
+
+
+@pytest.mark.parametrize("machine,arch,digest", [
+    ("arm64", "Apple", "c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2"),
+    ("x86_64", "Intel", "44f0ffbff2dab3c8f77360498943d6fcb7c608a9f501298dc10e55727794dfa3"),
+])
+def test_obs_dmg_matches_architecture_and_publisher(desktop, monkeypatch, machine, arch, digest):
+    monkeypatch.setattr(desktop.platform, "machine", lambda: machine)
+    monkeypatch.setattr(desktop.platform, "mac_ver", lambda: ("13.0", (), ""))
+    plan = desktop.plan_desktop_install("obs")
+    assert plan["bundle"] == "OBS.app" and plan["bundle_id"] == "com.obsproject.obs-studio"
+    assert plan["team_id"] == "2MMRE5MTB8" and plan["notarized"]
+    assert plan["download_version"] == "33.1.0"
+    result = CliRunner().invoke(main, ["macos", "--app", "obs", "--dry-run", "-I"])
+    assert result.exit_code == 0, result.output
+    assert f"OBS-Studio-33.1.0-macOS-{arch}.dmg" in result.output
+    assert digest in result.output
 
 
 @pytest.mark.parametrize("system,machine", [("Darwin", "x86_64"), ("Linux", "arm64"), ("Windows", "AMD64")])

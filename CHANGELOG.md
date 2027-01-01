@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.38
+
+### Added
+- Add optional `chatup macos --app obs` for OBS Studio 33.1.0 on macOS 13+, using official architecture-specific DMGs with SHA-256, bundle identity, publisher signature, notarization and existing-install reuse.
+
 ## 0.2.37
 
 ### Added

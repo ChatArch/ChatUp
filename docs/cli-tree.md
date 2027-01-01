@@ -52,7 +52,7 @@ chatup
 ├── uuremote            # 安装 UU 远程（仅限 macOS）
 ├── cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 ├── linux               # 用 APT 安装 Ubuntu 或 Debian 常用软件
-├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+├── macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender，OBS Studio 可选
 ├── windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 ├── remotion            # 初始化带锁定依赖的本地视频项目
 ├── chrome-for-testing  # 管理 Google Chrome for Testing 浏览器
@@ -174,10 +174,10 @@ chatup windows [--app NAME | --package NAME]... [--list] [--dry-run] [--yes | -y
 ## macOS 常用应用
 
 ```text
-chatup macos [--app snipaste|iterm|chrome|blender]... [--dry-run] [--log-level LEVEL] [-i|-I]
+chatup macos [--app snipaste|iterm|chrome|blender|obs]... [--dry-run] [--log-level LEVEL] [-i|-I]
 ```
 
-仅限 macOS，Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。空格切换、回车安装；可重复 `--app` 选择子集，`-I` 不询问，`--dry-run` 只预览。详见[macOS 安装约定](commands.md#macos)。
+仅限 macOS，Apple Silicon 默认勾选 Snipaste、iTerm2、Chrome、Blender；Intel 保持前三项。OBS Studio 是 macOS 13+ 的可选项。空格切换、回车安装；可重复 `--app` 选择子集，`-I` 不询问，`--dry-run` 只预览。详见[macOS 安装约定](commands.md#macos)。
 
 ## Remotion 视频项目
 

@@ -20,6 +20,12 @@ def macos(monkeypatch):
     return command, policy, calls
 
 
+def test_macos_help_lists_obs_selector():
+    result = CliRunner().invoke(main, ["macos", "--help"])
+    assert result.exit_code == 0, result.output
+    assert "[snipaste|iterm|chrome|blender|obs]" in result.output
+
+
 @pytest.mark.parametrize("args", [[], ["-I"], ["--dry-run"]])
 def test_default_selection_is_all_supported_apps_without_a_tty(macos, args):
     _, _, calls = macos
@@ -47,7 +53,7 @@ def test_tty_checkboxes_default_to_all_and_respect_deselection(macos, monkeypatc
 
     def choose(message, **kwargs):
         assert kwargs["default_values"] == ["snipaste", "iterm", "chrome", "blender"]
-        assert len(kwargs["choices"]) == 4
+        assert len(kwargs["choices"]) == 5
         return selection
 
     monkeypatch.setattr(command, "ask_checkbox", choose)
@@ -56,6 +62,29 @@ def test_tty_checkboxes_default_to_all_and_respect_deselection(macos, monkeypatc
     assert [app for app, _ in calls] == selection
     if not selection:
         assert "nothing installed" in result.output
+
+
+def test_obs_is_opt_in_and_available_on_macos_13(macos, monkeypatch):
+    command, policy, calls = macos
+    monkeypatch.setattr(command.platform, "mac_ver", lambda: ("13.0", (), ""))
+    monkeypatch.setattr(policy, "is_interactive_available", lambda: True)
+
+    def choose(message, **kwargs):
+        assert "OBS Studio" in [choice.title for choice in kwargs["choices"]]
+        return ["obs"]
+
+    monkeypatch.setattr(command, "ask_checkbox", choose)
+    result = CliRunner().invoke(main, ["macos"])
+    assert result.exit_code == 0, result.output
+    assert [app for app, _ in calls] == ["obs"]
+
+
+def test_obs_requires_macos_13_before_install(macos, monkeypatch):
+    command, _, calls = macos
+    monkeypatch.setattr(command.platform, "mac_ver", lambda: ("12.7", (), ""))
+    result = CliRunner().invoke(main, ["macos", "--app", "obs", "-I"])
+    assert result.exit_code != 0 and "macOS 13.0" in result.output
+    assert not calls
 
 
 def test_forced_interactive_uses_explicit_selection_as_defaults(macos, monkeypatch):

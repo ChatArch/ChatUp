@@ -24,7 +24,7 @@ chatup
 |-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 |-- all                 # 按系统筛选并复选完整命令树
 |-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
-|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender，OBS Studio 可选
 |-- windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 |-- remotion            # 初始化带锁定依赖的本地视频项目
 |-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
@@ -134,7 +134,7 @@ chatup crs                 # 准备本地 CRS、Redis、secret、admin SPA 和 s
 
 ## 桌面应用
 
-`chatup macos` 默认勾选所有支持的应用：Apple Silicon 提供 Snipaste、iTerm2、Chrome、Blender，Intel 提供前三项。支持 `--app` 子集、`-I` 非交互和 `--dry-run` 预览；使用官方安装包并验证签名，Blender 另校验固定版本的 SHA-256 与公证，无需 Homebrew。详见[macOS 安装入口](commands.md#macos)。
+`chatup macos` 在 Apple Silicon 上默认勾选 Snipaste、iTerm2、Chrome、Blender，在 Intel 上默认勾选前三项。OBS Studio 在 macOS 13+ 可选且默认不勾选。支持 `--app` 子集、`-I` 非交互和 `--dry-run` 预览；使用官方安装包并验证签名，Blender 和 OBS Studio 另校验固定版本的 SHA-256 与公证，无需 Homebrew。详见[macOS 安装入口](commands.md#macos)。
 
 `chatup remotion PROJECT_DIR` 创建带锁定依赖和可渲染示例的视频项目，要求已有 Node/npm，保护已有目录并检测本机浏览器。它使用项目目录，可配合 macOS 的 Chrome/Blender 安装入口。详见[Remotion 约定](commands.md#remotion)。
 

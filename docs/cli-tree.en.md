@@ -52,7 +52,7 @@ chatup
 ├── uuremote            # Install UU Remote (macOS only)
 ├── cc-switch           # Install CC Switch from the official Windows MSI or macOS DMG
 ├── linux               # Install common Ubuntu or Debian packages with APT
-├── macos               # Select supported macOS apps, including Blender on Apple Silicon
+├── macos               # Select macOS apps, including optional OBS Studio and Apple Silicon Blender
 ├── windows             # Install missing Windows tools with WinGet (x64 or ARM64)
 ├── remotion            # Initialize a locked local video project
 ├── chrome-for-testing  # Manage Google Chrome for Testing browsers
@@ -174,10 +174,10 @@ chatup windows [--app NAME | --package NAME]... [--list] [--dry-run] [--yes | -y
 ## macOS Apps
 
 ```text
-chatup macos [--app snipaste|iterm|chrome|blender]... [--dry-run] [--log-level LEVEL] [-i|-I]
+chatup macos [--app snipaste|iterm|chrome|blender|obs]... [--dry-run] [--log-level LEVEL] [-i|-I]
 ```
 
-macOS only, with Snipaste, iTerm2, Chrome and Blender checked by default on Apple Silicon; Intel retains the first three. Space toggles and Enter installs. Repeat `--app` to select a subset, use `-I` to skip prompts, or `--dry-run` to preview. See the [macOS install contract](commands.md#macos).
+macOS only, with Snipaste, iTerm2, Chrome and Blender checked by default on Apple Silicon; Intel retains the first three. OBS Studio is optional on macOS 13+. Space toggles and Enter installs. Repeat `--app` to select a subset, use `-I` to skip prompts, or `--dry-run` to preview. See the [macOS install contract](commands.md#macos).
 
 ## Remotion Video Projects
 

@@ -130,7 +130,7 @@ Local-service commands use user-level layouts by default:
 
 ## Desktop App
 
-`chatup macos` checks all supported apps by default: Snipaste, iTerm2, Chrome and Blender on Apple Silicon, or the first three on Intel. It supports explicit `--app` subsets, `-I` for scripts and `--dry-run` previews, using signed official downloads without Homebrew. Blender also checks the pinned artifact's SHA-256 and notarization. See the [macOS install command](commands.md#macos).
+`chatup macos` defaults to Snipaste, iTerm2, Chrome and Blender on Apple Silicon, or the first three on Intel. OBS Studio is optional on macOS 13+ and unchecked by default. It supports explicit `--app` subsets, `-I` for scripts and `--dry-run` previews, using signed official downloads without Homebrew. Blender and OBS Studio also check pinned artifacts' SHA-256 values and notarization. See the [macOS install command](commands.md#macos).
 
 `chatup remotion PROJECT_DIR` creates a local video project with locked dependencies and a renderable example. It requires existing Node/npm, protects existing directories and detects a local browser. Projects can use the Chrome/Blender tools prepared by the macOS installer. See the [Remotion contract](commands.md#remotion).
 
