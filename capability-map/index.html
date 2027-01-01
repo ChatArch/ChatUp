@@ -647,7 +647,7 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>|-- cc-switch           # 安装 CC Switch 官方 Windows MSI 或 macOS DMG
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>|-- all                 # 按系统筛选并复选完整命令树
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>|-- linux               # 通过 APT 选择并安装 Ubuntu 或 Debian 常用软件
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>|-- macos               # 勾选 macOS 应用，Apple Silicon 可选 Blender，OBS Studio 可选
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>|-- windows             # 用 WinGet 安装缺失的 Windows 工具（x64 或 ARM64）
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>|-- remotion            # 初始化带锁定依赖的本地视频项目
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>|-- chrome-for-testing # 管理 Google Chrome for Testing 浏览器
@@ -780,7 +780,7 @@
 </tbody>
 </table>
 <h2 id="_5">桌面应用<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p><code>chatup macos</code> 默认勾选所有支持的应用：Apple Silicon 提供 Snipaste、iTerm2、Chrome、Blender，Intel 提供前三项。支持 <code>--app</code> 子集、<code>-I</code> 非交互和 <code>--dry-run</code> 预览；使用官方安装包并验证签名，Blender 另校验固定版本的 SHA-256 与公证，无需 Homebrew。详见<a href="../commands/#macos">macOS 安装入口</a>。</p>
+<p><code>chatup macos</code> 在 Apple Silicon 上默认勾选 Snipaste、iTerm2、Chrome、Blender，在 Intel 上默认勾选前三项。OBS Studio 在 macOS 13+ 可选且默认不勾选。支持 <code>--app</code> 子集、<code>-I</code> 非交互和 <code>--dry-run</code> 预览；使用官方安装包并验证签名，Blender 和 OBS Studio 另校验固定版本的 SHA-256 与公证，无需 Homebrew。详见<a href="../commands/#macos">macOS 安装入口</a>。</p>
 <p><code>chatup remotion PROJECT_DIR</code> 创建带锁定依赖和可渲染示例的视频项目，要求已有 Node/npm，保护已有目录并检测本机浏览器。它使用项目目录，可配合 macOS 的 Chrome/Blender 安装入口。详见<a href="../commands/#remotion">Remotion 约定</a>。</p>
 <p><code>chatup chrome</code> 按系统安装普通 Google Chrome；<code>chatup snipaste</code> 在 macOS 或 Windows 安装 Snipaste；<code>chatup iterm</code> 在 macOS 安装 iTerm2。三个命令支持 <code>--dry-run</code>，验证并复用已有安装，macOS 无需 Homebrew。Windows 通过 WinGet 的精确包 ID 验证。详见<a href="../commands/#chrome-iterm">安装约定</a>。</p>
 <p><code>chatup wetype</code> 将官方签名的微信输入法安装到 macOS Input Methods，验证并复用已有安装，显示启用与语音快捷键提示。支持 <code>--dry-run</code>，Windows/Linux 当前不支持。详见<a href="../commands/#wetype">微信输入法约定</a>。</p>
